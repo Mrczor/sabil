@@ -37,8 +37,17 @@ jobs:
         run: pnpm test
 
       # Local Supabase in Docker: applies migrations + seed, like `pnpm supabase start` on a dev machine.
+      # Docker on CI runners sometimes fails to bind a port on the first try
+      # ("failed programming external connectivity"): stop cleanly and retry once.
       - name: Start local Supabase
-        run: pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+        run: |
+          EXCLUDE=studio,imgproxy,edge-runtime,logflare,vector,supavisor
+          pnpm exec supabase start -x "$EXCLUDE" || {
+            echo "::warning::Supabase did not start, retrying once"
+            pnpm exec supabase stop --no-backup || true
+            sleep 5
+            pnpm exec supabase start -x "$EXCLUDE"
+          }
 
       - name: Database tests (RLS, RPCs)
         run: pnpm test:db
