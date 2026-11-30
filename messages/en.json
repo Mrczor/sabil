@@ -3,11 +3,6 @@
     "title": "Sabil — a stop for prayer",
     "description": "A community map of places to pray: mosques, prayer halls, quiet rooms and more."
   },
-  "HomePage": {
-    "hello": "Hello",
-    "tagline": "{appName} — a stop for prayer",
-    "intro": "The map is coming soon. This page confirms the app works in your language."
-  },
   "LocaleSwitcher": {
     "label": "Language",
     "names": {
@@ -22,5 +17,121 @@
   "NotFound": {
     "title": "Page not found",
     "back": "Back to home"
+  },
+  "Categories": {
+    "mosque": "Mosque",
+    "musalla": "Prayer hall / association",
+    "restaurant_cafe": "Restaurant / café",
+    "shop_mall": "Shop / mall",
+    "university_school": "University / school",
+    "workplace": "Workplace",
+    "rest_area": "Rest area",
+    "transport_hub": "Station / airport",
+    "hospital": "Hospital",
+    "multifaith_room": "Multi-faith / quiet room",
+    "other": "Other"
+  },
+  "Wudu": {
+    "full": "Wudu room",
+    "sink_only": "Sink only",
+    "none": "No wudu facilities",
+    "unknown": "Wudu: unknown"
+  },
+  "Women": {
+    "separate": "Separate women’s area",
+    "shared": "Shared space, women welcome",
+    "none": "No space for women",
+    "unknown": "Women’s area: unknown"
+  },
+  "Capacity": {
+    "xs": "1–5 people",
+    "s": "6–15 people",
+    "m": "16–50 people",
+    "l": "51–200 people",
+    "xl": "More than 200 people",
+    "unknown": "Capacity unknown"
+  },
+  "Status": {
+    "verified": "Verified",
+    "verifiedAgo": "Verified · {ago}",
+    "unverified": "Unverified",
+    "maybe_closed": "May be closed",
+    "closed": "Permanently closed",
+    "hidden": "Hidden",
+    "stale": "Not confirmed for a long time"
+  },
+  "Open": {
+    "always": "Open 24/7",
+    "open": "Open",
+    "openUntil": "Open · until {time}",
+    "closed": "Closed",
+    "closedOpensToday": "Closed · opens at {time}",
+    "closedOpensOn": "Closed · opens {day} at {time}",
+    "unknown": "Hours unknown"
+  },
+  "Map": {
+    "label": "Map of prayer places",
+    "myLocation": "My location",
+    "locationUnavailable": "Location unavailable: the map is centred on Strasbourg.",
+    "dismiss": "Dismiss message",
+    "loading": "Loading places…",
+    "error": "Could not load places. Check your connection.",
+    "tooMany": "Zoom in to see every place in this area."
+  },
+  "List": {
+    "title": "Nearby places",
+    "count": "{count, plural, =0 {No places} one {# place} other {# places}}",
+    "empty": "No places nearby yet. Know one? Add it so others can benefit too.",
+    "emptyFiltered": "No places match these filters.",
+    "expand": "Show list",
+    "collapse": "Collapse list"
+  },
+  "Card": {
+    "close": "Close",
+    "directions": "Directions",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "details": "See details",
+    "access": "How to get in",
+    "noTranslation": "No translation in your language.",
+    "hours": "Opening hours",
+    "today": "Today",
+    "closedDay": "Closed",
+    "ratings": "Ratings",
+    "cleanliness": "Cleanliness",
+    "accessibility": "Accessibility",
+    "safety": "Feeling safe",
+    "ratingValue": "{value} out of 5",
+    "ratingCount": "{count, plural, one {# vote} other {# votes}}",
+    "noRatings": "No ratings yet.",
+    "notes": "Notes",
+    "photos": "Photos",
+    "addedBy": "Added by: {name}",
+    "volunteer": "Volunteer",
+    "lastUpdate": "Last updated: {date}"
+  },
+  "PlaceDetail": {
+    "loading": "Loading…",
+    "notFound": "This place doesn’t exist or was removed.",
+    "error": "Could not load this place. Check your connection.",
+    "backToMap": "Back to the map",
+    "showOnMap": "Show on map"
+  },
+  "Filters": {
+    "button": "Filters",
+    "buttonCount": "Filters ({count})",
+    "title": "Filters",
+    "categories": "Type of place",
+    "facilities": "Facilities",
+    "other": "Other",
+    "openNow": "Open now",
+    "wuduFull": "Wudu room",
+    "wuduAny": "Wudu possible",
+    "women": "Suitable for women",
+    "verifiedOnly": "Verified places only",
+    "includeClosed": "Show closed places",
+    "reset": "Reset",
+    "apply": "Show results",
+    "close": "Close filters"
   }
 }

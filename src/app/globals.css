@@ -168,3 +168,8 @@
     @apply font-sans;
   }
 }
+
+/* MapLibre controls sit below the floating top bar. */
+.maplibregl-ctrl-top-right {
+  inset-block-start: 4rem;
+}

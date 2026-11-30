@@ -46,3 +46,6 @@ next-env.d.ts
 /test-results/
 /blob-report/
 /playwright/.cache/
+
+# generated (scripts/copy-maplibre-worker.mjs)
+/public/vendor/

@@ -1,8 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { routing, type Locale } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
 import { LOCALE_STORAGE_KEY } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -15,15 +15,38 @@ function rememberLocale(locale: string) {
   }
 }
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({
+  variant = "full",
+}: {
+  variant?: "full" | "compact";
+}) {
   const t = useTranslations("LocaleSwitcher");
   const current = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
+
+  function switchTo(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    locale: Locale,
+  ) {
+    rememberLocale(locale);
+    // Keep filters and the selected place when changing language.
+    const query = Object.fromEntries(
+      new URLSearchParams(window.location.search),
+    );
+    if (Object.keys(query).length === 0) return; // plain link navigation is enough
+    event.preventDefault();
+    router.replace({ pathname, query }, { locale });
+  }
 
   return (
-    <nav aria-label={t("label")} className="flex flex-wrap gap-2">
+    <nav
+      aria-label={t("label")}
+      className={cn("flex", variant === "full" ? "flex-wrap gap-2" : "gap-0")}
+    >
       {routing.locales.map((locale) => {
         const active = locale === current;
+        const name = t(`names.${locale}`);
         return (
           <Link
             key={locale}
@@ -32,13 +55,24 @@ export function LocaleSwitcher() {
             hrefLang={locale}
             lang={locale}
             aria-current={active ? "page" : undefined}
-            onClick={() => rememberLocale(locale)}
-            className={cn(
-              buttonVariants({ variant: active ? "default" : "outline" }),
-              "h-11 min-w-11 px-4",
-            )}
+            aria-label={variant === "compact" ? name : undefined}
+            title={variant === "compact" ? name : undefined}
+            onClick={(e) => switchTo(e, locale)}
+            className={
+              variant === "full"
+                ? cn(
+                    buttonVariants({ variant: active ? "default" : "outline" }),
+                    "h-11 min-w-11 px-4",
+                  )
+                : cn(
+                    "inline-flex size-11 items-center justify-center rounded-full text-xs font-semibold",
+                    active
+                      ? "bg-primary text-primary-foreground"
+                      : "hover:bg-muted",
+                  )
+            }
           >
-            {t(`names.${locale}`)}
+            {variant === "full" ? name : locale.toUpperCase()}
           </Link>
         );
       })}

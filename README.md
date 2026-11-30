@@ -13,31 +13,38 @@ Next.js (App Router, **static export**) · TypeScript strict · Tailwind CSS + s
 
 - Node.js ≥ 24 (see `.nvmrc`)
 - pnpm (`npm install -g pnpm`)
-- Docker Desktop — only for the local Supabase stack
+- Docker Desktop (running) — for the local Supabase stack
 
 ## Getting started
 
 ```bash
 pnpm install
+pnpm supabase start    # first run downloads Docker images; applies migrations + seed
 cp .env.example .env.local
+# paste the "Publishable" key printed by `pnpm supabase status` into .env.local
 pnpm dev               # http://localhost:3000 → redirects to /fr, /tr or /en
 ```
 
+The seed (`supabase/seed.sql`) adds 18 **fictional** places around Strasbourg and Kehl, all marked "(démo)".
+Local Supabase Studio (database browser): http://127.0.0.1:54323
+
 ## Commands
 
-| Command                             | What it does                                                                     |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| `pnpm dev`                          | Dev server                                                                       |
-| `pnpm build`                        | Static export to `out/`                                                          |
-| `pnpm start`                        | Serves `out/` like Cloudflare Pages would (port 3000)                            |
-| `pnpm lint`                         | ESLint (also blocks hard-coded UI text in JSX)                                   |
-| `pnpm typecheck`                    | Generates route types, then `tsc --noEmit`                                       |
-| `pnpm format` / `pnpm format:check` | Prettier                                                                         |
-| `pnpm test`                         | Unit tests (Vitest)                                                              |
-| `pnpm test:e2e`                     | End-to-end tests (Playwright, desktop + mobile), against the built static export |
-| `pnpm supabase start`               | Local Supabase stack (needs Docker)                                              |
-| `pnpm supabase db reset`            | Re-applies migrations + seed data                                                |
-| `pnpm supabase stop`                | Stops the local stack                                                            |
+| Command                             | What it does                                                                                              |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                          | Dev server                                                                                                |
+| `pnpm build`                        | Static export to `out/`                                                                                   |
+| `pnpm start`                        | Serves `out/` like Cloudflare Pages would (port 3000)                                                     |
+| `pnpm lint`                         | ESLint (also blocks hard-coded UI text in JSX)                                                            |
+| `pnpm typecheck`                    | Generates route types, then `tsc --noEmit`                                                                |
+| `pnpm format` / `pnpm format:check` | Prettier                                                                                                  |
+| `pnpm test`                         | Unit tests (Vitest)                                                                                       |
+| `pnpm test:e2e`                     | End-to-end tests (Playwright, desktop + mobile), against the built static export (needs Supabase running) |
+| `pnpm test:db`                      | Database tests (pgTAP: RLS, RPCs)                                                                         |
+| `pnpm supabase start`               | Local Supabase stack (needs Docker)                                                                       |
+| `pnpm supabase db reset`            | Re-applies migrations + seed data                                                                         |
+| `pnpm icons`                        | Regenerates map pin icons after changing the category → icon mapping                                      |
+| `pnpm supabase stop`                | Stops the local stack                                                                                     |
 
 First-time Playwright setup: `pnpm exec playwright install chromium`.
 
@@ -51,11 +58,21 @@ src/app/[locale]/          localized pages (statically generated per locale)
 src/app/page.tsx           "/" — picks the language in the browser, then redirects
 src/i18n/                  next-intl routing and request config
 src/lib/                   shared logic (+ *.test.ts next to it)
+src/lib/places/            place schema (zod), filters, opening hours, API calls
+src/components/            map, list, card, filters, home screen
 src/components/ui/         shadcn/ui components
-supabase/                  local Supabase config; migrations go in supabase/migrations/
+supabase/migrations/       schema, RLS policies, RPCs (the only way to change the database)
+supabase/seed.sql          fictional demo places
+supabase/tests/database/   pgTAP tests
 scripts/serve-out.mjs      tiny static server for out/
+scripts/copy-maplibre-worker.mjs  copies MapLibre's web worker to public/vendor/ (runs with dev/build)
 tests/unit, tests/e2e      Vitest and Playwright tests
 ```
+
+## How place pages work (static export)
+
+- `/{locale}/place/{id}-{slug}` pages are generated at build time from Supabase (SEO), then refreshed in the browser.
+- Places added after the last build have no file yet: the host serves `404.html`, which recognises the place URL and renders the same page in the browser. Shared links always work.
 
 ## Supabase free plan note
 

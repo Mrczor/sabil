@@ -3,11 +3,6 @@
     "title": "Sabil — namaz için bir mola",
     "description": "Namaz kılınabilecek yerlerin topluluk haritası: camiler, mescitler, sessiz odalar ve daha fazlası."
   },
-  "HomePage": {
-    "hello": "Merhaba",
-    "tagline": "{appName} — namaz için bir mola",
-    "intro": "Harita yakında geliyor. Bu sayfa uygulamanın senin dilinde çalıştığını gösterir."
-  },
   "LocaleSwitcher": {
     "label": "Dil",
     "names": {
@@ -22,5 +17,121 @@
   "NotFound": {
     "title": "Sayfa bulunamadı",
     "back": "Ana sayfaya dön"
+  },
+  "Categories": {
+    "mosque": "Cami",
+    "musalla": "Mescit / dernek",
+    "restaurant_cafe": "Restoran / kafe",
+    "shop_mall": "Mağaza / AVM",
+    "university_school": "Üniversite / okul",
+    "workplace": "İş yeri",
+    "rest_area": "Dinlenme tesisi",
+    "transport_hub": "İstasyon / havalimanı",
+    "hospital": "Hastane",
+    "multifaith_room": "Çok inançlı / sessiz oda",
+    "other": "Diğer"
+  },
+  "Wudu": {
+    "full": "Abdesthane var",
+    "sink_only": "Sadece lavabo",
+    "none": "Abdest imkânı yok",
+    "unknown": "Abdest: bilinmiyor"
+  },
+  "Women": {
+    "separate": "Kadınlar bölümü var",
+    "shared": "Ortak alan, kadınlar da kılabilir",
+    "none": "Kadınlar için yer yok",
+    "unknown": "Kadınlar bölümü: bilinmiyor"
+  },
+  "Capacity": {
+    "xs": "1–5 kişi",
+    "s": "6–15 kişi",
+    "m": "16–50 kişi",
+    "l": "51–200 kişi",
+    "xl": "200 kişiden fazla",
+    "unknown": "Kapasite bilinmiyor"
+  },
+  "Status": {
+    "verified": "Doğrulandı",
+    "verifiedAgo": "Doğrulandı · {ago}",
+    "unverified": "Doğrulanmamış",
+    "maybe_closed": "Kapanmış olabilir",
+    "closed": "Kalıcı olarak kapandı",
+    "hidden": "Gizli",
+    "stale": "Uzun süredir doğrulanmadı"
+  },
+  "Open": {
+    "always": "7/24 açık",
+    "open": "Açık",
+    "openUntil": "Açık · kapanış {time}",
+    "closed": "Kapalı",
+    "closedOpensToday": "Kapalı · açılış {time}",
+    "closedOpensOn": "Kapalı · açılış {day} {time}",
+    "unknown": "Saatler bilinmiyor"
+  },
+  "Map": {
+    "label": "Namaz yerleri haritası",
+    "myLocation": "Konumum",
+    "locationUnavailable": "Konum alınamadı, harita Strasbourg merkezinde açıldı.",
+    "dismiss": "Mesajı kapat",
+    "loading": "Yerler yükleniyor…",
+    "error": "Yerler yüklenemedi. İnternet bağlantını kontrol et.",
+    "tooMany": "Bu bölgedeki tüm yerleri görmek için yakınlaştır."
+  },
+  "List": {
+    "title": "Yakındaki yerler",
+    "count": "{count, plural, =0 {Yer yok} other {# yer}}",
+    "empty": "Yakında kayıtlı yer yok. Bildiğin bir yer var mı? Ekle, başkalarına da faydası olsun.",
+    "emptyFiltered": "Bu filtrelere uyan yer yok.",
+    "expand": "Listeyi aç",
+    "collapse": "Listeyi küçült"
+  },
+  "Card": {
+    "close": "Kapat",
+    "directions": "Yol tarifi",
+    "share": "Paylaş",
+    "linkCopied": "Bağlantı kopyalandı",
+    "details": "Detayları gör",
+    "access": "Giriş tarifi",
+    "noTranslation": "Senin dilinde çeviri yok.",
+    "hours": "Açılış saatleri",
+    "today": "Bugün",
+    "closedDay": "Kapalı",
+    "ratings": "Puanlar",
+    "cleanliness": "Temizlik",
+    "accessibility": "Erişilebilirlik",
+    "safety": "Kendini güvende hissetme",
+    "ratingValue": "5 üzerinden {value}",
+    "ratingCount": "{count, plural, other {# oy}}",
+    "noRatings": "Henüz puan yok.",
+    "notes": "Notlar",
+    "photos": "Fotoğraflar",
+    "addedBy": "Ekleyen: {name}",
+    "volunteer": "Gönüllü",
+    "lastUpdate": "Son güncelleme: {date}"
+  },
+  "PlaceDetail": {
+    "loading": "Yükleniyor…",
+    "notFound": "Bu yer bulunamadı veya kaldırıldı.",
+    "error": "Bu yer yüklenemedi. İnternet bağlantını kontrol et.",
+    "backToMap": "Haritaya dön",
+    "showOnMap": "Haritada göster"
+  },
+  "Filters": {
+    "button": "Filtreler",
+    "buttonCount": "Filtreler ({count})",
+    "title": "Filtreler",
+    "categories": "Yer türü",
+    "facilities": "Olanaklar",
+    "other": "Diğer",
+    "openNow": "Şu an açık",
+    "wuduFull": "Abdesthane var",
+    "wuduAny": "Abdest imkânı var",
+    "women": "Kadınlar için uygun",
+    "verifiedOnly": "Yalnızca doğrulanmışlar",
+    "includeClosed": "Kapanmış yerleri göster",
+    "reset": "Sıfırla",
+    "apply": "Sonuçları göster",
+    "close": "Filtreleri kapat"
   }
 }

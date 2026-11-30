@@ -3,11 +3,6 @@
     "title": "Sabil — une halte pour la prière",
     "description": "Carte collaborative des lieux où prier : mosquées, salles de prière, salles de recueillement et plus encore."
   },
-  "HomePage": {
-    "hello": "Bonjour",
-    "tagline": "{appName} — une halte pour la prière",
-    "intro": "La carte arrive bientôt. Cette page confirme que l’application fonctionne dans votre langue."
-  },
   "LocaleSwitcher": {
     "label": "Langue",
     "names": {
@@ -22,5 +17,121 @@
   "NotFound": {
     "title": "Page introuvable",
     "back": "Retour à l’accueil"
+  },
+  "Categories": {
+    "mosque": "Mosquée",
+    "musalla": "Salle de prière / association",
+    "restaurant_cafe": "Restaurant / café",
+    "shop_mall": "Magasin / centre commercial",
+    "university_school": "Université / école",
+    "workplace": "Lieu de travail",
+    "rest_area": "Aire d’autoroute",
+    "transport_hub": "Gare / aéroport",
+    "hospital": "Hôpital",
+    "multifaith_room": "Salle multiconfessionnelle / de recueillement",
+    "other": "Autre"
+  },
+  "Wudu": {
+    "full": "Salle d’ablutions",
+    "sink_only": "Lavabo seulement",
+    "none": "Pas d’ablutions",
+    "unknown": "Ablutions : inconnu"
+  },
+  "Women": {
+    "separate": "Espace femmes séparé",
+    "shared": "Espace commun, femmes bienvenues",
+    "none": "Pas d’espace pour les femmes",
+    "unknown": "Espace femmes : inconnu"
+  },
+  "Capacity": {
+    "xs": "1–5 personnes",
+    "s": "6–15 personnes",
+    "m": "16–50 personnes",
+    "l": "51–200 personnes",
+    "xl": "Plus de 200 personnes",
+    "unknown": "Capacité inconnue"
+  },
+  "Status": {
+    "verified": "Vérifié",
+    "verifiedAgo": "Vérifié · {ago}",
+    "unverified": "Non vérifié",
+    "maybe_closed": "Peut-être fermé",
+    "closed": "Fermé définitivement",
+    "hidden": "Masqué",
+    "stale": "Pas confirmé depuis longtemps"
+  },
+  "Open": {
+    "always": "Ouvert 24h/24",
+    "open": "Ouvert",
+    "openUntil": "Ouvert · jusqu’à {time}",
+    "closed": "Fermé",
+    "closedOpensToday": "Fermé · ouvre à {time}",
+    "closedOpensOn": "Fermé · ouvre {day} à {time}",
+    "unknown": "Horaires inconnus"
+  },
+  "Map": {
+    "label": "Carte des lieux de prière",
+    "myLocation": "Ma position",
+    "locationUnavailable": "Position indisponible : la carte est centrée sur Strasbourg.",
+    "dismiss": "Fermer le message",
+    "loading": "Chargement des lieux…",
+    "error": "Impossible de charger les lieux. Vérifiez votre connexion.",
+    "tooMany": "Zoomez pour voir tous les lieux de cette zone."
+  },
+  "List": {
+    "title": "Lieux à proximité",
+    "count": "{count, plural, =0 {Aucun lieu} one {# lieu} other {# lieux}}",
+    "empty": "Aucun lieu enregistré à proximité. Vous en connaissez un ? Ajoutez-le, il servira à d’autres.",
+    "emptyFiltered": "Aucun lieu ne correspond à ces filtres.",
+    "expand": "Afficher la liste",
+    "collapse": "Réduire la liste"
+  },
+  "Card": {
+    "close": "Fermer",
+    "directions": "Itinéraire",
+    "share": "Partager",
+    "linkCopied": "Lien copié",
+    "details": "Voir la fiche",
+    "access": "Comment y accéder",
+    "noTranslation": "Pas de traduction dans votre langue.",
+    "hours": "Horaires",
+    "today": "Aujourd’hui",
+    "closedDay": "Fermé",
+    "ratings": "Avis",
+    "cleanliness": "Propreté",
+    "accessibility": "Accessibilité",
+    "safety": "Sentiment de sécurité",
+    "ratingValue": "{value} sur 5",
+    "ratingCount": "{count, plural, one {# avis} other {# avis}}",
+    "noRatings": "Pas encore d’avis.",
+    "notes": "Notes",
+    "photos": "Photos",
+    "addedBy": "Ajouté par : {name}",
+    "volunteer": "Bénévole",
+    "lastUpdate": "Dernière mise à jour : {date}"
+  },
+  "PlaceDetail": {
+    "loading": "Chargement…",
+    "notFound": "Ce lieu n’existe pas ou a été retiré.",
+    "error": "Impossible de charger ce lieu. Vérifiez votre connexion.",
+    "backToMap": "Retour à la carte",
+    "showOnMap": "Voir sur la carte"
+  },
+  "Filters": {
+    "button": "Filtres",
+    "buttonCount": "Filtres ({count})",
+    "title": "Filtres",
+    "categories": "Type de lieu",
+    "facilities": "Équipements",
+    "other": "Autres",
+    "openNow": "Ouvert maintenant",
+    "wuduFull": "Salle d’ablutions",
+    "wuduAny": "Possibilité d’ablutions",
+    "women": "Adapté aux femmes",
+    "verifiedOnly": "Lieux vérifiés uniquement",
+    "includeClosed": "Afficher les lieux fermés",
+    "reset": "Réinitialiser",
+    "apply": "Voir les résultats",
+    "close": "Fermer les filtres"
   }
 }

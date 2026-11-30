@@ -32,6 +32,7 @@ const eslintConfig = defineConfig([
     "test-results/**",
     "coverage/**",
     "supabase/.temp/**",
+    "public/vendor/**",
   ]),
 ]);
 
