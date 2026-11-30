@@ -1,50 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import tr from "../../messages/tr.json";
 
-// Needs the local Supabase stack: sign-in emails land in Mailpit (no real email is sent).
-const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
-
-function uniqueEmail(prefix: string) {
-  return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.test`;
-}
-
-/** Waits for the sign-in email in Mailpit and returns the 6-digit code. */
-async function readCode(email: string): Promise<string> {
-  for (let attempt = 0; attempt < 30; attempt++) {
-    const search = await fetch(
-      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`,
-    );
-    const { messages } = (await search.json()) as {
-      messages: { ID: string }[];
-    };
-    if (messages.length > 0) {
-      const message = await fetch(
-        `${MAILPIT}/api/v1/message/${messages[0].ID}`,
-      );
-      const { Text } = (await message.json()) as { Text: string };
-      const code = /^\s*(\d{6})\s*$/m.exec(Text)?.[1];
-      if (code) return code;
-    }
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  throw new Error(`No sign-in email for ${email}`);
-}
-
-async function signIn(page: Page, locale: "fr" | "tr" | "en", next = "/") {
-  const m = { fr, tr, en }[locale];
-  const email = uniqueEmail(locale);
-  await page.goto(`/${locale}/login?next=${encodeURIComponent(next)}`);
-  await page.getByLabel(m.Auth.emailLabel).fill(email);
-  await page.getByRole("button", { name: m.Auth.sendLink }).click();
-  await expect(
-    page.getByRole("heading", { name: m.Auth.checkEmail }),
-  ).toBeVisible();
-  await page.getByLabel(m.Auth.codeLabel).fill(await readCode(email));
-  await page.getByRole("button", { name: m.Auth.verify }).click();
-  return email;
-}
+import { signIn, uniqueEmail } from "./helpers";
 
 test("visitors are asked to sign in before adding a place", async ({
   page,

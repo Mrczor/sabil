@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { z } from "zod";
+import { MyDataSection } from "@/components/auth/my-data-section";
 import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
@@ -227,6 +228,8 @@ function ProfileForm({ user, profile }: { user: User; profile: Profile }) {
           </ul>
         )}
       </section>
+
+      <MyDataSection />
 
       <Button
         variant="outline"

@@ -11,6 +11,7 @@ import { getOpenState, groupByWeekday, localClock } from "@/lib/places/hours";
 import type { LocalizedText, PlaceDetail } from "@/lib/places/schema";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
+import { PlaceActions } from "./place-actions";
 import { PlaceBadges, StatusLine } from "./place-badges";
 import { usePlaceFormat } from "./use-place-format";
 
@@ -257,7 +258,11 @@ export function PlaceCard({
                       className="size-4 fill-amber-400 text-amber-400"
                     />
                     <span className="sr-only">
-                      {t("ratingValue", { value: value ?? 0 })}
+                      {t("ratingValue", {
+                        value: format.number(value ?? 0, {
+                          maximumFractionDigits: 1,
+                        }),
+                      })}
                     </span>
                     <span aria-hidden="true">
                       {value === null
@@ -274,6 +279,9 @@ export function PlaceCard({
           </>
         )}
       </Section>
+
+      {/* Confirm, rate, edit, report (SPEC 8.4 item 7) */}
+      <PlaceActions place={place} />
 
       {place.notes && (
         <Section title={t("notes")}>

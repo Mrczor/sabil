@@ -21,17 +21,24 @@ describe("place URLs", () => {
     expect(parsePlaceParam("not-a-uuid")).toBeNull();
   });
 
-  it("recognises place paths for the 404 fallback", () => {
+  it("recognises place and edit paths for the 404 fallback", () => {
     expect(matchPlacePathname(`/tr/place/${ID}-eski-ad`, LOCALES)).toEqual({
       locale: "tr",
       id: ID,
+      view: "detail",
     });
     expect(matchPlacePathname(`/en/place/${ID}/`, LOCALES)).toEqual({
       locale: "en",
       id: ID,
+      view: "detail",
+    });
+    expect(matchPlacePathname(`/fr/place/${ID}/edit`, LOCALES)).toEqual({
+      locale: "fr",
+      id: ID,
+      view: "edit",
     });
     expect(matchPlacePathname(`/de/place/${ID}`, LOCALES)).toBeNull();
-    expect(matchPlacePathname(`/fr/place/${ID}/edit`, LOCALES)).toBeNull();
+    expect(matchPlacePathname(`/fr/place/${ID}/delete`, LOCALES)).toBeNull();
     expect(matchPlacePathname("/fr/about", LOCALES)).toBeNull();
   });
 });

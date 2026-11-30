@@ -272,6 +272,14 @@ create type moderation_status as enum ('pending','approved','rejected');
 - `member`: değişiklik `edit_suggestions` tablosuna **öneri** olarak gider. Moderatör onaylar veya o yeri doğrulamış 2 güvenilir üye onaylarsa uygulanır.
 - `trusted` ve üstü: değişiklik doğrudan uygulanır. Önceki hâli `place_revisions` tablosuna yazılır ve moderatör tek tıkla geri alabilir.
 
+### 6.5.1 Uygulama notları (Faz 3)
+- Ekleyen kişi kendi yerini **onaylayamaz**, ama "artık uygun değil" diyebilir (kapandığını en iyi o bilir).
+- "Kabul edilmiş katkı" = eklediği ve şu an `verified` olan yerler + onaylanan düzenleme önerileri (Faz 4'ten itibaren onaylanan fotoğraflar da).
+- Güvenilir üye seviyesi günlük işle hem verilir hem geri alınır; `moderator` ve `admin` rollerine dokunulmaz.
+- Öneriye oy verebilmek için o yeri "hâlâ uygun" diye doğrulamış güvenilir üye olmak gerekir. 2 onay uygular, 2 ret reddeder.
+- Revizyonları geri alma düğmesi Faz 4'teki moderasyon panelinde gelir; geçmiş (`place_revisions`) şimdiden tutulur.
+- Hesap silinince oylar ve puanlar da silinir (ortalamalar yeniden hesaplanır), yerlerin durumu değişmez.
+
 ### 6.6 Kötüye kullanım önlemleri
 - Hız sınırları: kullanıcı başına günde en fazla 10 yeni yer, 20 fotoğraf, 50 doğrulama. Hesabı 24 saatten yeni olan kullanıcılar için günde en fazla 3 yer.
 - Fotoğraflar **asla** onaysız yayınlanmaz.

@@ -3,15 +3,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { HandHeart } from "lucide-react";
-import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Controller, useForm, type FieldError } from "react-hook-form";
-import { CategoryIcon } from "@/components/places/category-icon";
+import { useForm } from "react-hook-form";
 import { PageShell } from "@/components/page-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft-store";
 import { reverseGeocode } from "@/lib/geocode";
@@ -26,24 +23,13 @@ import {
   type PlaceDraft,
 } from "@/lib/places/create";
 import { placePath } from "@/lib/places/api";
-import {
-  CAPACITY_TYPES,
-  PLACE_CATEGORIES,
-  WOMEN_TYPES,
-  WUDU_TYPES,
-} from "@/lib/places/schema";
 import { cn } from "@/lib/utils";
-import { HoursEditor } from "./hours-editor";
-import { OptionGroup } from "./option-group";
-
-const LocationPicker = dynamic(
-  () =>
-    import("@/components/map/location-picker").then((m) => m.LocationPicker),
-  {
-    ssr: false,
-    loading: () => <div className="h-[50dvh] min-h-72 rounded-xl bg-muted" />,
-  },
-);
+import {
+  BasicsFields,
+  DetailsFields,
+  FacilitiesFields,
+  LocationFields,
+} from "./place-fields";
 
 const DRAFT_KEY = "sabil.add-place-draft";
 const STEP_NAMES = ["location", "basics", "facilities", "details"] as const;
@@ -53,9 +39,6 @@ interface StoredDraft {
   step: number;
 }
 type Duplicates = Awaited<ReturnType<typeof findDuplicates>>;
-
-const fieldClass =
-  "border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-lg border px-3 text-base outline-none focus-visible:ring-3 aria-invalid:border-destructive";
 
 export function AddPlaceScreen() {
   const t = useTranslations("Auth");
@@ -89,12 +72,6 @@ function AddPlaceWizard() {
   const t = useTranslations("Add");
   const tAuth = useTranslations("Auth");
   const tErr = useTranslations("AddErrors");
-  const tCat = useTranslations("Categories");
-  const tWudu = useTranslations("Wudu");
-  const tWomen = useTranslations("Women");
-  const tCap = useTranslations("Capacity");
-  const tOpen = useTranslations("Open");
-  const tLocale = useTranslations("LocaleSwitcher");
   const locale = useLocale();
   const queryClient = useQueryClient();
 
@@ -103,15 +80,13 @@ function AddPlaceWizard() {
     defaultValues: emptyDraft(),
     mode: "onTouched",
   });
-  const { register, control, formState, setValue, watch } = form;
-  const errors = formState.errors;
+  const { formState, setValue, watch } = form;
 
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
   const [restored, setRestored] = useState(false);
   const [duplicates, setDuplicates] = useState<Duplicates | null>(null);
   const [duplicatesAccepted, setDuplicatesAccepted] = useState(false);
-  const [showOtherLanguages, setShowOtherLanguages] = useState(false);
   const [submitError, setSubmitError] = useState<CreateErrorKey | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const addressEdited = useRef(false);
@@ -149,7 +124,6 @@ function AddPlaceWizard() {
 
   const lng = watch("lng");
   const lat = watch("lat");
-  const hoursType = watch("hours_type");
 
   // Suggest an address for the chosen point (not for the user's own position).
   useEffect(() => {
@@ -219,15 +193,6 @@ function AddPlaceWizard() {
     }
   });
 
-  /** Validation messages are keys, e.g. "tooLong:500". */
-  const message = (error: FieldError | undefined) => {
-    if (!error?.message) return undefined;
-    const [key, max] = error.message.split(":");
-    return t(`validation.${key}` as "validation.nameLength", {
-      max: Number(max),
-    });
-  };
-
   if (savedId) {
     return (
       <PageShell>
@@ -257,20 +222,6 @@ function AddPlaceWizard() {
       </PageShell>
     );
   }
-
-  const otherLocales = routing.locales.filter((l) => l !== locale);
-  const wuduOptions = WUDU_TYPES.map((v) => ({
-    value: v,
-    label: v === "unknown" ? t("facilities.unknown") : tWudu(v),
-  }));
-  const womenOptions = WOMEN_TYPES.map((v) => ({
-    value: v,
-    label: v === "unknown" ? t("facilities.unknown") : tWomen(v),
-  }));
-  const capacityOptions = CAPACITY_TYPES.map((v) => ({
-    value: v,
-    label: v === "unknown" ? t("facilities.unknown") : tCap(v),
-  }));
 
   return (
     <PageShell>
@@ -313,112 +264,17 @@ function AddPlaceWizard() {
           )}
         </header>
 
-        {step === 0 && (
-          <section className="flex flex-col gap-4">
-            <p className="text-sm text-muted-foreground">
-              {t("location.help")}
-            </p>
-            {ready && (
-              <LocationPicker
-                value={{ lng, lat }}
-                onChange={(point) => {
-                  setValue("lng", point.lng);
-                  setValue("lat", point.lat);
-                }}
-                label={t("location.pin")}
-                locateLabel={t("location.useMine")}
-                autoLocate={!restored}
-              />
-            )}
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="address" className="text-sm font-medium">
-                {t("location.address")}
-              </label>
-              <input
-                id="address"
-                className={cn(fieldClass, "h-11")}
-                aria-invalid={errors.address ? true : undefined}
-                aria-describedby="address-hint"
-                {...register("address", {
-                  onChange: () => (addressEdited.current = true),
-                })}
-              />
-              <p id="address-hint" className="text-xs text-muted-foreground">
-                {message(errors.address) ?? t("location.addressHint")}
-              </p>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="city" className="text-sm font-medium">
-                {t("location.city")}
-              </label>
-              <input
-                id="city"
-                className={cn(fieldClass, "h-11")}
-                {...register("city", {
-                  onChange: () => (addressEdited.current = true),
-                })}
-              />
-            </div>
-          </section>
+        {step === 0 && ready && (
+          <LocationFields
+            form={form}
+            help={t("location.help")}
+            autoLocate={!restored}
+            onAddressEdited={() => (addressEdited.current = true)}
+          />
         )}
 
         {step === 1 && (
-          <section className="flex flex-col gap-5">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="name" className="text-sm font-medium">
-                {t("basics.name")}
-              </label>
-              <input
-                id="name"
-                className={cn(fieldClass, "h-11")}
-                placeholder={t("basics.namePlaceholder")}
-                aria-invalid={errors.name ? true : undefined}
-                aria-describedby={errors.name ? "name-error" : undefined}
-                {...register("name")}
-              />
-              {errors.name && (
-                <p
-                  id="name-error"
-                  role="alert"
-                  className="text-sm text-destructive"
-                >
-                  {message(errors.name)}
-                </p>
-              )}
-            </div>
-
-            <OptionGroup
-              legend={t("basics.category")}
-              registration={register("category")}
-              error={message(errors.category as FieldError | undefined)}
-              options={PLACE_CATEGORIES.map((c) => ({
-                value: c,
-                label: tCat(c),
-                icon: <CategoryIcon category={c} />,
-              }))}
-            />
-
-            <div className="flex flex-col gap-1">
-              <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border p-3">
-                <input
-                  type="checkbox"
-                  className="size-5 shrink-0 accent-primary"
-                  {...register("not_private_home")}
-                />
-                <span className="font-medium">
-                  {t("basics.notPrivateHome")}
-                </span>
-              </label>
-              <p className="text-xs text-muted-foreground">
-                {t("basics.notPrivateHomeHint")}
-              </p>
-              {errors.not_private_home && (
-                <p role="alert" className="text-sm text-destructive">
-                  {message(errors.not_private_home)}
-                </p>
-              )}
-            </div>
-
+          <BasicsFields form={form} showPrivateHome>
             {duplicates && (
               <div
                 role="alertdialog"
@@ -463,120 +319,13 @@ function AddPlaceWizard() {
                 </Button>
               </div>
             )}
-          </section>
+          </BasicsFields>
         )}
 
-        {step === 2 && (
-          <section className="flex flex-col gap-6">
-            <OptionGroup
-              legend={t("facilities.wudu")}
-              registration={register("wudu")}
-              options={wuduOptions}
-            />
-            <OptionGroup
-              legend={t("facilities.women")}
-              registration={register("women_section")}
-              options={womenOptions}
-            />
-            <OptionGroup
-              legend={t("facilities.capacity")}
-              registration={register("capacity")}
-              options={capacityOptions}
-            />
-            <OptionGroup
-              legend={t("facilities.hours")}
-              registration={register("hours_type")}
-              columns={1}
-              options={[
-                { value: "always", label: tOpen("always") },
-                { value: "custom", label: t("hours.custom") },
-                { value: "unknown", label: t("facilities.unknown") },
-              ]}
-            />
-            {hoursType === "custom" && (
-              <Controller
-                control={control}
-                name="hours"
-                render={({ field }) => (
-                  <HoursEditor value={field.value} onChange={field.onChange} />
-                )}
-              />
-            )}
-            {errors.hours && (
-              <p role="alert" className="text-sm text-destructive">
-                {message(errors.hours as FieldError)}
-              </p>
-            )}
-          </section>
-        )}
+        {step === 2 && <FacilitiesFields form={form} />}
 
         {step === 3 && (
-          <section className="flex flex-col gap-5">
-            {[locale, ...(showOtherLanguages ? otherLocales : [])].map((l) => {
-              const key = `directions.${l}` as const;
-              const error = errors.directions?.[l as "fr" | "tr" | "en"];
-              return (
-                <div key={l} className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor={`directions-${l}`}
-                    className="text-sm font-medium"
-                  >
-                    {l === locale
-                      ? t("details.directions")
-                      : t("details.inLanguage", {
-                          language: tLocale(`names.${l}`),
-                        })}
-                  </label>
-                  <textarea
-                    id={`directions-${l}`}
-                    lang={l}
-                    rows={3}
-                    maxLength={520}
-                    placeholder={
-                      l === locale
-                        ? t("details.directionsPlaceholder")
-                        : undefined
-                    }
-                    className={cn(fieldClass, "py-2")}
-                    aria-invalid={error ? true : undefined}
-                    {...register(key)}
-                  />
-                  {error && (
-                    <p role="alert" className="text-sm text-destructive">
-                      {message(error)}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-            {!showOtherLanguages && (
-              <Button
-                type="button"
-                variant="ghost"
-                className="h-11 self-start"
-                onClick={() => setShowOtherLanguages(true)}
-              >
-                {t("details.otherLanguages")}
-              </Button>
-            )}
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="notes" className="text-sm font-medium">
-                {t("details.notes")}
-              </label>
-              <textarea
-                id="notes"
-                rows={3}
-                maxLength={1020}
-                className={cn(fieldClass, "py-2")}
-                aria-invalid={errors.notes ? true : undefined}
-                {...register("notes")}
-              />
-              {errors.notes && (
-                <p role="alert" className="text-sm text-destructive">
-                  {message(errors.notes)}
-                </p>
-              )}
-            </div>
+          <DetailsFields form={form}>
             <p className="text-sm text-muted-foreground">
               {t("details.photosLater")}
             </p>
@@ -596,7 +345,7 @@ function AddPlaceWizard() {
                 )}
               </div>
             )}
-          </section>
+          </DetailsFields>
         )}
 
         {/* Main actions in the lower half of the screen (SPEC 13). */}

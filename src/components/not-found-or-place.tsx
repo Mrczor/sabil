@@ -3,9 +3,11 @@
 import { NextIntlClientProvider } from "next-intl";
 import { useEffect } from "react";
 import { QueryProvider } from "@/components/providers";
+import { EditPlaceScreen } from "@/components/places/edit-place-screen";
 import { PlaceDetailView } from "@/components/places/place-detail-view";
 import { usePlaceFromLocation } from "@/components/places/place-from-location";
 import { routing, type Locale } from "@/i18n/routing";
+import { AuthProvider } from "@/lib/auth/auth-provider";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import tr from "../../messages/tr.json";
@@ -50,7 +52,13 @@ export function NotFoundOrPlace() {
       timeZone="Europe/Paris"
     >
       <QueryProvider>
-        <PlaceDetailView id={match.id} />
+        <AuthProvider>
+          {match.view === "edit" ? (
+            <EditPlaceScreen id={match.id} />
+          ) : (
+            <PlaceDetailView id={match.id} />
+          )}
+        </AuthProvider>
       </QueryProvider>
     </NextIntlClientProvider>
   );

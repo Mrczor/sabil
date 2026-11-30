@@ -31,6 +31,9 @@ Local Mailpit (every sign-in email lands here, nothing is really sent): http://1
 Sign-in setup (email, Google): [`docs/AUTH.md`](docs/AUTH.md)
 
 After pulling new migrations, run `pnpm supabase db reset` (re-applies migrations + seed; local data is lost).
+Run `pnpm supabase db reset` before `pnpm test:db`: the database tests expect the plain seed data, and e2e runs add test places.
+
+Daily jobs (pg_cron, UTC): `sabil-recompute-trust-levels` (02:15) gives or removes the trusted level, `sabil-mark-stale-places` (02:30) re-checks place statuses.
 
 ## Commands
 

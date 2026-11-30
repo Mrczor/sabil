@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { routing } from "@/i18n/routing";
 import { matchPlacePathname } from "@/lib/places/api";
+import { EditPlaceScreen } from "./edit-place-screen";
 import { PlaceDetailView } from "./place-detail-view";
 
 const subscribeNoop = () => () => {};
@@ -20,5 +21,9 @@ export function usePlaceFromLocation() {
 export function PlaceFromLocation() {
   const match = usePlaceFromLocation();
   if (!match) return null;
-  return <PlaceDetailView id={match.id} />;
+  return match.view === "edit" ? (
+    <EditPlaceScreen id={match.id} />
+  ) : (
+    <PlaceDetailView id={match.id} />
+  );
 }

@@ -67,13 +67,18 @@ export function placePath(place: { id: string; slug: string }): string {
   return `/place/${place.id}-${place.slug}`;
 }
 
-/** Matches "/{locale}/place/{id}-{slug}" for the 404 fallback (SPEC 2.1). */
+/**
+ * Matches "/{locale}/place/{id}-{slug}" and "/{locale}/place/{id}/edit" for the
+ * 404 fallback (SPEC 2.1): pages of places added after the last build.
+ */
 export function matchPlacePathname(
   pathname: string,
   locales: readonly string[],
-): { locale: string; id: string } | null {
-  const match = /^\/([a-z]{2})\/place\/([^/]+)\/?$/.exec(pathname);
+): { locale: string; id: string; view: "detail" | "edit" } | null {
+  const match = /^\/([a-z]{2})\/place\/([^/]+?)(\/edit)?\/?$/.exec(pathname);
   if (!match || !locales.includes(match[1])) return null;
   const id = parsePlaceParam(decodeURIComponent(match[2]));
-  return id ? { locale: match[1], id } : null;
+  return id
+    ? { locale: match[1], id, view: match[3] ? "edit" : "detail" }
+    : null;
 }
