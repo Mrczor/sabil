@@ -41,7 +41,8 @@ jobs:
       # ("failed programming external connectivity"): stop cleanly and retry once.
       - name: Start local Supabase
         run: |
-          EXCLUDE=studio,imgproxy,edge-runtime,logflare,vector,supavisor
+          # edge-runtime stays on: the photo-review Edge Function is tested end to end.
+          EXCLUDE=studio,imgproxy,logflare,vector,supavisor
           pnpm exec supabase start -x "$EXCLUDE" || {
             echo "::warning::Supabase did not start, retrying once"
             pnpm exec supabase stop --no-backup || true
@@ -57,6 +58,8 @@ jobs:
           eval "$(pnpm exec supabase status -o env)"
           echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
           echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY" >> "$GITHUB_ENV"
+          # Test helpers only (create moderators, inspect uploaded files). Local default key.
+          echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium

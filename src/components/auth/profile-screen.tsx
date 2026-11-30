@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { MyDataSection } from "@/components/auth/my-data-section";
 import { PageShell } from "@/components/page-shell";
-import { Button } from "@/components/ui/button";
-import { useRouter } from "@/i18n/navigation";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Link, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import type { User } from "@supabase/supabase-js";
 import { useAuth, useProfile, type Profile } from "@/lib/auth/auth-provider";
@@ -16,6 +16,7 @@ import { placePath } from "@/lib/places/api";
 import { PLACE_STATUSES } from "@/lib/places/schema";
 import { getSupabase } from "@/lib/supabase/client";
 import { containsLink } from "@/lib/text";
+import { cn } from "@/lib/utils";
 
 const myPlaceSchema = z.object({
   id: z.uuid(),
@@ -86,6 +87,7 @@ export function ProfileScreen() {
 
 function ProfileForm({ user, profile }: { user: User; profile: Profile }) {
   const t = useTranslations("Profile");
+  const tModeration = useTranslations("Moderation");
   const tAuth = useTranslations("Auth");
   const tStatus = useTranslations("Status");
   const tLocale = useTranslations("LocaleSwitcher");
@@ -228,6 +230,15 @@ function ProfileForm({ user, profile }: { user: User; profile: Profile }) {
           </ul>
         )}
       </section>
+
+      {(profile.role === "moderator" || profile.role === "admin") && (
+        <Link
+          href="/moderation"
+          className={cn(buttonVariants(), "h-11 self-start px-4")}
+        >
+          {tModeration("link")}
+        </Link>
+      )}
 
       <MyDataSection />
 

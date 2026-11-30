@@ -89,3 +89,47 @@ export async function createTestPlace(name: string): Promise<string> {
   if (error) throw error;
   return data as string;
 }
+
+/** Service-role client for test setup only (local default key, never in app code). */
+export function adminClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key)
+    throw new Error("SUPABASE_SERVICE_ROLE_KEY missing for e2e tests");
+  return createClient(url, key, { auth: { persistSession: false } });
+}
+
+/** Creates a regional moderator account and returns its email (sign in with signInAs). */
+export async function createModerator(): Promise<string> {
+  const admin = adminClient();
+  const email = uniqueEmail("moderator");
+  const { error } = await admin.auth.admin.createUser({
+    email,
+    email_confirm: true,
+  });
+  if (error) throw error;
+  const { error: rpcError } = await admin.rpc("admin_assign_moderator", {
+    target_email: email,
+    region_name: "Strasbourg Eurométropole + Kehl",
+  });
+  if (rpcError) throw rpcError;
+  return email;
+}
+
+/** Signs in through the UI with a given (existing) email. */
+export async function signInAs(
+  page: Page,
+  locale: Locale,
+  email: string,
+  next = "/",
+) {
+  const m = messages[locale];
+  await page.goto(`/${locale}/login?next=${encodeURIComponent(next)}`);
+  await page.getByLabel(m.Auth.emailLabel).fill(email);
+  await page.getByRole("button", { name: m.Auth.sendLink }).click();
+  await expect(
+    page.getByRole("heading", { name: m.Auth.checkEmail }),
+  ).toBeVisible();
+  await page.getByLabel(m.Auth.codeLabel).fill(await readCode(email));
+  await page.getByRole("button", { name: m.Auth.verify }).click();
+}

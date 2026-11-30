@@ -237,8 +237,7 @@
       "directionsPlaceholder": "e.g. Downstairs, door on the right. Ask the waiter.",
       "inLanguage": "In {language}",
       "otherLanguages": "Add in another language",
-      "notes": "Notes (optional)",
-      "photosLater": "Adding photos is coming soon."
+      "notes": "Notes (optional)"
     },
     "validation": {
       "nameLength": "Between 2 and 120 characters.",
@@ -365,5 +364,66 @@
     "deleteError": "Deletion failed. Please try again.",
     "downloadError": "Download failed. Please try again.",
     "cancel": "Cancel"
+  },
+  "Photos": {
+    "add": "Add a photo",
+    "choose": "Choose a photo",
+    "warning": "Please don’t upload photos showing faces, personal information or number plates.",
+    "privacy": "The GPS position and other data in the photo are removed on your device, before upload.",
+    "processing": "Preparing the photo…",
+    "uploaded": "Thank you! The photo will appear once a moderator approves it.",
+    "unsupported": "This image format isn’t supported.",
+    "rate_limited": "You’ve reached the limit of 20 photos a day.",
+    "muted": "Your account is temporarily restricted.",
+    "generic": "Upload failed. Please try again.",
+    "alt": "Photo of {name}",
+    "wizardHint": "Photos are uploaded after the place is saved.",
+    "selected": "{count, plural, one {# photo selected} other {# photos selected}}",
+    "remove": "Remove photo",
+    "uploadFailed": "The place is saved, but the photos failed to upload. Add them from the place page."
+  },
+  "Moderation": {
+    "title": "Moderation",
+    "link": "Moderation panel",
+    "notAllowed": "This page is for moderators only.",
+    "tabs": {
+      "photos": "Photos",
+      "reports": "Reports",
+      "suggestions": "Suggestions",
+      "unverified": "Unverified",
+      "maybe_closed": "Maybe closed"
+    },
+    "empty": "Nothing to review here. Thank you!",
+    "loading": "Loading…",
+    "error": "Could not load the list.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectReason": "Reason for rejecting (optional)",
+    "openPlace": "View place",
+    "by": "By {name}",
+    "verify": "Verify",
+    "markClosed": "Permanently closed",
+    "hide": "Hide",
+    "reopen": "Still open (verified)",
+    "accept": "Resolve",
+    "dismiss": "Dismiss",
+    "revert": "Undo this change",
+    "directEdit": "Direct edit",
+    "approvedSuggestion": "Approved suggestion",
+    "mute": "Mute for 7 days",
+    "makeCover": "Make cover photo",
+    "done": "Done.",
+    "placeStatus": "Status: {status}",
+    "confirmations": "{count, plural, =0 {No confirmations} one {# confirmation} other {# confirmations}}",
+    "photoAlt": "Pending photo for {name}",
+    "before": "Before",
+    "after": "After"
+  },
+  "ModerationErrors": {
+    "not_allowed": "You can’t do that here.",
+    "not_found": "This item was already handled.",
+    "too_many_photos": "This place already has 10 photos.",
+    "cannot_revert": "This change can’t be undone.",
+    "generic": "Something went wrong. Please try again."
   }
 }

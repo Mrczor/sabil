@@ -297,6 +297,14 @@ create type moderation_status as enum ('pending','approved','rejected');
 - Depolama: `place-photos/pending/{place_id}/{uuid}.webp` → onaylanınca `place-photos/public/...` konumuna taşınır. `pending` klasörü herkese kapalıdır.
 - Mekân başına en fazla 10 onaylı fotoğraf tutulur. Moderatör sıralamayı ve kapak fotoğrafını seçer.
 
+**Uygulama notları (Faz 4):**
+- `pending/` ve `public/` klasörleri yerine **iki ayrı bucket** kullanılır: `photos-pending` (kapalı) ve `photos-public` (açık). Supabase bir bucket'ı bütünüyle açık veya kapalı yapar; tek açık bucket'ta bekleyen fotoğraflar da adresle erişilebilir olurdu. Yol: `{place_id}/{user_id}/{photo_id}.webp`.
+- Safari canvas'tan WebP üretemediği için orada JPEG'e düşülür. Fotoğraf yine yeniden kodlanır, meta veri kalmaz.
+- Moderatör şimdilik yalnızca kapak fotoğrafını seçer; sıralama onay sırasına göredir.
+- Sihirbazda seçilen fotoğraflar taslağa kaydedilmez; yer kaydedilince gönderilir.
+- Onaylanan fotoğraflar "kabul edilmiş katkı" sayılır, reddedilenler "reddedilen".
+- Moderatör atama ve bölge tanımlama şimdilik SQL ile yapılır (`docs/MODERATION.md`); admin arayüzü sonraya bırakıldı.
+
 ---
 
 ## 8. Ekranlar ve sayfalar

@@ -33,6 +33,8 @@ const eslintConfig = defineConfig([
     "coverage/**",
     "supabase/.temp/**",
     "public/vendor/**",
+    // Deno code (Supabase Edge Functions), checked by the Supabase runtime
+    "supabase/functions/**",
   ]),
 ]);
 

@@ -21,7 +21,7 @@ const ENUM_NAMESPACES = {
   capacity: "Capacity",
 } as const;
 
-function useChangeLines() {
+export function useChangeLines() {
   const t = useTranslations("Community");
   const tCat = useTranslations("Categories");
   const tWudu = useTranslations("Wudu");

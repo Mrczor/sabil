@@ -237,8 +237,7 @@
       "directionsPlaceholder": "Ex. : Au sous-sol, porte de droite. Demandez au serveur.",
       "inLanguage": "En {language}",
       "otherLanguages": "Ajouter dans une autre langue",
-      "notes": "Notes (facultatif)",
-      "photosLater": "L’ajout de photos arrive bientôt."
+      "notes": "Notes (facultatif)"
     },
     "validation": {
       "nameLength": "Entre 2 et 120 caractères.",
@@ -365,5 +364,66 @@
     "deleteError": "La suppression a échoué. Réessayez.",
     "downloadError": "Le téléchargement a échoué. Réessayez.",
     "cancel": "Annuler"
+  },
+  "Photos": {
+    "add": "Ajouter une photo",
+    "choose": "Choisir une photo",
+    "warning": "Merci de ne pas envoyer de photo montrant des visages, des informations personnelles ou des plaques d’immatriculation.",
+    "privacy": "La position GPS et les autres données de la photo sont supprimées sur votre appareil, avant l’envoi.",
+    "processing": "Préparation de la photo…",
+    "uploaded": "Merci ! La photo sera visible après validation par un modérateur.",
+    "unsupported": "Ce format d’image n’est pas pris en charge.",
+    "rate_limited": "Limite de 20 photos par jour atteinte.",
+    "muted": "Votre compte est temporairement limité.",
+    "generic": "L’envoi a échoué. Réessayez.",
+    "alt": "Photo de {name}",
+    "wizardHint": "Les photos seront envoyées après l’enregistrement du lieu.",
+    "selected": "{count, plural, one {# photo choisie} other {# photos choisies}}",
+    "remove": "Retirer la photo",
+    "uploadFailed": "Le lieu est enregistré, mais l’envoi des photos a échoué. Ajoutez-les depuis la fiche du lieu."
+  },
+  "Moderation": {
+    "title": "Modération",
+    "link": "Panneau de modération",
+    "notAllowed": "Cette page est réservée aux modérateurs.",
+    "tabs": {
+      "photos": "Photos",
+      "reports": "Signalements",
+      "suggestions": "Propositions",
+      "unverified": "Non vérifiés",
+      "maybe_closed": "Peut-être fermés"
+    },
+    "empty": "Rien à traiter ici. Merci !",
+    "loading": "Chargement…",
+    "error": "Impossible de charger la liste.",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "rejectReason": "Raison du refus (facultatif)",
+    "openPlace": "Voir le lieu",
+    "by": "Par {name}",
+    "verify": "Vérifier",
+    "markClosed": "Fermé définitivement",
+    "hide": "Masquer",
+    "reopen": "Toujours ouvert (vérifié)",
+    "accept": "Traiter",
+    "dismiss": "Classer sans suite",
+    "revert": "Annuler cette modification",
+    "directEdit": "Modification directe",
+    "approvedSuggestion": "Proposition approuvée",
+    "mute": "Suspendre 7 jours",
+    "makeCover": "Photo de couverture",
+    "done": "C’est fait.",
+    "placeStatus": "Statut : {status}",
+    "confirmations": "{count, plural, =0 {Aucune confirmation} one {# confirmation} other {# confirmations}}",
+    "photoAlt": "Photo en attente pour {name}",
+    "before": "Avant",
+    "after": "Après"
+  },
+  "ModerationErrors": {
+    "not_allowed": "Vous ne pouvez pas faire cela ici.",
+    "not_found": "Cet élément a déjà été traité.",
+    "too_many_photos": "Ce lieu a déjà 10 photos.",
+    "cannot_revert": "Cette modification ne peut pas être annulée.",
+    "generic": "Une erreur est survenue. Réessayez."
   }
 }

@@ -21,6 +21,7 @@ import {
 } from "@/lib/places/community";
 import type { PlaceDetail } from "@/lib/places/schema";
 import { cn } from "@/lib/utils";
+import { PhotoUploader } from "@/components/photos/photo-uploader";
 import { PendingSuggestions } from "./pending-suggestions";
 
 const errorKey = (error: unknown): CommunityErrorKey =>
@@ -420,6 +421,7 @@ export function PlaceActions({ place }: { place: PlaceDetail }) {
           </Button>
         </div>
       )}
+      <PhotoUploader placeId={place.id} userId={user.id} />
       {ratingSaved && !rating && (
         <p role="status" className="text-sm text-primary">
           {t("ratingSaved")}

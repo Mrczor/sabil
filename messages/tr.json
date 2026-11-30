@@ -237,8 +237,7 @@
       "directionsPlaceholder": "Ör. Restoranın alt katı, sağdaki kapı. Garsona sorun.",
       "inLanguage": "{language} dilinde",
       "otherLanguages": "Başka bir dilde ekle",
-      "notes": "Notlar (isteğe bağlı)",
-      "photosLater": "Fotoğraf ekleme yakında geliyor."
+      "notes": "Notlar (isteğe bağlı)"
     },
     "validation": {
       "nameLength": "2 ile 120 karakter arası.",
@@ -365,5 +364,66 @@
     "deleteError": "Silinemedi. Tekrar dene.",
     "downloadError": "İndirilemedi. Tekrar dene.",
     "cancel": "Vazgeç"
+  },
+  "Photos": {
+    "add": "Fotoğraf ekle",
+    "choose": "Fotoğraf seç",
+    "warning": "Lütfen insan yüzü, kişisel bilgi veya plaka içeren fotoğraf yüklemeyin.",
+    "privacy": "Fotoğraftaki GPS konumu ve diğer bilgiler, gönderilmeden önce cihazında silinir.",
+    "processing": "Fotoğraf hazırlanıyor…",
+    "uploaded": "Teşekkürler! Fotoğraf, bir moderatör onayladıktan sonra görünecek.",
+    "unsupported": "Bu resim biçimi desteklenmiyor.",
+    "rate_limited": "Günlük 20 fotoğraf sınırına ulaştın.",
+    "muted": "Hesabın geçici olarak kısıtlandı.",
+    "generic": "Gönderilemedi. Tekrar dene.",
+    "alt": "{name} fotoğrafı",
+    "wizardHint": "Fotoğraflar yer kaydedildikten sonra gönderilir.",
+    "selected": "{count} fotoğraf seçildi",
+    "remove": "Fotoğrafı kaldır",
+    "uploadFailed": "Yer kaydedildi ama fotoğraflar gönderilemedi. Yer sayfasından tekrar ekleyebilirsin."
+  },
+  "Moderation": {
+    "title": "Moderasyon",
+    "link": "Moderasyon paneli",
+    "notAllowed": "Bu sayfa yalnızca moderatörler içindir.",
+    "tabs": {
+      "photos": "Fotoğraflar",
+      "reports": "Şikayetler",
+      "suggestions": "Öneriler",
+      "unverified": "Doğrulanmamış",
+      "maybe_closed": "Kapanmış olabilir"
+    },
+    "empty": "Burada bekleyen bir şey yok. Teşekkürler!",
+    "loading": "Yükleniyor…",
+    "error": "Liste yüklenemedi.",
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "rejectReason": "Ret sebebi (isteğe bağlı)",
+    "openPlace": "Yeri gör",
+    "by": "Ekleyen: {name}",
+    "verify": "Doğrula",
+    "markClosed": "Kalıcı olarak kapandı",
+    "hide": "Gizle",
+    "reopen": "Hâlâ açık (doğrulandı)",
+    "accept": "Çözüldü",
+    "dismiss": "Dikkate alma",
+    "revert": "Bu değişikliği geri al",
+    "directEdit": "Doğrudan düzenleme",
+    "approvedSuggestion": "Onaylanan öneri",
+    "mute": "7 gün sustur",
+    "makeCover": "Kapak fotoğrafı yap",
+    "done": "Tamam.",
+    "placeStatus": "Durum: {status}",
+    "confirmations": "{count} onay",
+    "photoAlt": "{name} için bekleyen fotoğraf",
+    "before": "Önce",
+    "after": "Sonra"
+  },
+  "ModerationErrors": {
+    "not_allowed": "Bunu burada yapamazsın.",
+    "not_found": "Bu öğe zaten işlendi.",
+    "too_many_photos": "Bu yerin zaten 10 fotoğrafı var.",
+    "cannot_revert": "Bu değişiklik geri alınamaz.",
+    "generic": "Bir hata oluştu. Tekrar dene."
   }
 }

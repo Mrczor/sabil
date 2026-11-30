@@ -7,9 +7,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { PageShell } from "@/components/page-shell";
+import { PhotoPicker } from "@/components/photos/photo-uploader";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/lib/auth/auth-provider";
+import { uploadPlacePhoto } from "@/lib/photos/upload";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft-store";
 import { reverseGeocode } from "@/lib/geocode";
 import {
@@ -65,13 +67,14 @@ export function AddPlaceScreen() {
       </PageShell>
     );
   }
-  return <AddPlaceWizard />;
+  return <AddPlaceWizard userId={user.id} />;
 }
 
-function AddPlaceWizard() {
+function AddPlaceWizard({ userId }: { userId: string }) {
   const t = useTranslations("Add");
   const tAuth = useTranslations("Auth");
   const tErr = useTranslations("AddErrors");
+  const tPhotos = useTranslations("Photos");
   const locale = useLocale();
   const queryClient = useQueryClient();
 
@@ -89,6 +92,9 @@ function AddPlaceWizard() {
   const [duplicatesAccepted, setDuplicatesAccepted] = useState(false);
   const [submitError, setSubmitError] = useState<CreateErrorKey | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
+  // Photos stay in memory only (not in the draft); uploaded after the place is saved.
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [photosFailed, setPhotosFailed] = useState(false);
   const addressEdited = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -186,6 +192,16 @@ function AddPlaceWizard() {
     try {
       const id = await createPlace(values);
       await clearDraft(DRAFT_KEY);
+      let failed = false;
+      for (const photo of photos) {
+        try {
+          await uploadPlacePhoto(id, userId, photo);
+        } catch {
+          failed = true;
+        }
+      }
+      setPhotosFailed(failed);
+      setPhotos([]);
       await queryClient.invalidateQueries({ queryKey: ["places"] });
       setSavedId(id);
     } catch (error) {
@@ -200,6 +216,11 @@ function AddPlaceWizard() {
           <HandHeart aria-hidden="true" className="size-12 text-primary" />
           <h1 className="text-2xl font-semibold">{t("thanks.title")}</h1>
           <p>{t("thanks.body")}</p>
+          {photos.length === 0 && photosFailed && (
+            <p role="alert" className="text-sm text-destructive">
+              {tPhotos("uploadFailed")}
+            </p>
+          )}
           <div className="flex flex-wrap gap-2">
             <Link
               href={{ pathname: "/", query: { place: savedId } }}
@@ -326,9 +347,7 @@ function AddPlaceWizard() {
 
         {step === 3 && (
           <DetailsFields form={form}>
-            <p className="text-sm text-muted-foreground">
-              {t("details.photosLater")}
-            </p>
+            <PhotoPicker files={photos} onChange={setPhotos} />
             {submitError && (
               <div role="alert" className="flex flex-col gap-2">
                 <p className="text-sm text-destructive">{tErr(submitError)}</p>

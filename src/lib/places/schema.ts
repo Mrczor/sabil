@@ -105,6 +105,7 @@ export const placeDetailSchema = z.object({
     z.object({
       id: z.uuid(),
       storage_path: z.string(),
+      thumb_path: z.string().nullable().optional(),
       width: z.number().nullable(),
       height: z.number().nullable(),
     }),

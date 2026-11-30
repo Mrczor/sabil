@@ -29,6 +29,7 @@ The seed (`supabase/seed.sql`) adds 18 **fictional** places around Strasbourg an
 Local Supabase Studio (database browser): http://127.0.0.1:54323
 Local Mailpit (every sign-in email lands here, nothing is really sent): http://127.0.0.1:54324
 Sign-in setup (email, Google): [`docs/AUTH.md`](docs/AUTH.md)
+Moderation (making moderators, regions, the panel): [`docs/MODERATION.md`](docs/MODERATION.md)
 
 After pulling new migrations, run `pnpm supabase db reset` (re-applies migrations + seed; local data is lost).
 Run `pnpm supabase db reset` before `pnpm test:db`: the database tests expect the plain seed data, and e2e runs add test places.

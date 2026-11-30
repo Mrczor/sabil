@@ -9,13 +9,12 @@ import { detectMapsPlatform, directionsUrl } from "@/lib/directions";
 import { placePath } from "@/lib/places/api";
 import { getOpenState, groupByWeekday, localClock } from "@/lib/places/hours";
 import type { LocalizedText, PlaceDetail } from "@/lib/places/schema";
+import { publicPhotoUrl } from "@/lib/photos/upload";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
 import { PlaceActions } from "./place-actions";
 import { PlaceBadges, StatusLine } from "./place-badges";
 import { usePlaceFormat } from "./use-place-format";
-
-const PHOTO_BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""}/storage/v1/object/public/place-photos/`;
 
 function pickDirections(directions: LocalizedText, locale: string) {
   if (!directions) return null;
@@ -64,6 +63,7 @@ export function PlaceCard({
   onClose?: () => void;
 }) {
   const t = useTranslations("Card");
+  const tPhotos = useTranslations("Photos");
   const locale = useLocale();
   const { distance, weekdayName, format } = usePlaceFormat();
   const platform = useMapsPlatform();
@@ -190,14 +190,21 @@ export function PlaceCard({
         <Section title={t("photos")}>
           <div className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
             {place.photos.map((photo) => (
-              <Image
+              <a
                 key={photo.id}
-                src={PHOTO_BASE + photo.storage_path}
-                alt=""
-                width={photo.width ?? 400}
-                height={photo.height ?? 300}
-                className="h-40 w-auto shrink-0 snap-start rounded-lg object-cover"
-              />
+                href={publicPhotoUrl(photo.storage_path)}
+                target="_blank"
+                rel="noopener"
+                className="shrink-0 snap-start"
+              >
+                <Image
+                  src={publicPhotoUrl(photo.thumb_path ?? photo.storage_path)}
+                  alt={tPhotos("alt", { name: place.name })}
+                  width={photo.width ?? 400}
+                  height={photo.height ?? 300}
+                  className="h-40 w-auto rounded-lg object-cover"
+                />
+              </a>
             ))}
           </div>
         </Section>

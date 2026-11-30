@@ -154,3 +154,12 @@ insert into public.place_hours (place_id, weekday, opens, closes) values
   ('00000000-0000-4000-8000-000000000004', 3, '11:00', '23:00'),
   ('00000000-0000-4000-8000-000000000004', 4, '11:00', '01:00'),
   ('00000000-0000-4000-8000-000000000004', 5, '11:00', '01:00');
+
+-- Pilot moderator region (SPEC 1.4): Strasbourg Eurométropole and Kehl, as a simple box.
+-- Make someone moderator from the SQL editor / Studio:
+--   select public.admin_assign_moderator('email@example.com', 'Strasbourg Eurométropole + Kehl');
+insert into public.moderator_regions (id, name, area) values (
+  '00000000-0000-4000-8000-0000000000aa',
+  'Strasbourg Eurométropole + Kehl',
+  'SRID=4326;MULTIPOLYGON(((7.55 48.45, 7.95 48.45, 7.95 48.70, 7.55 48.70, 7.55 48.45)))'
+);
