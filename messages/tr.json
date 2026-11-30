@@ -1,0 +1,26 @@
+{
+  "Metadata": {
+    "title": "Sabil — namaz için bir mola",
+    "description": "Namaz kılınabilecek yerlerin topluluk haritası: camiler, mescitler, sessiz odalar ve daha fazlası."
+  },
+  "HomePage": {
+    "hello": "Merhaba",
+    "tagline": "{appName} — namaz için bir mola",
+    "intro": "Harita yakında geliyor. Bu sayfa uygulamanın senin dilinde çalıştığını gösterir."
+  },
+  "LocaleSwitcher": {
+    "label": "Dil",
+    "names": {
+      "fr": "Français",
+      "tr": "Türkçe",
+      "en": "English"
+    }
+  },
+  "RootRedirect": {
+    "choose": "Dilini seç"
+  },
+  "NotFound": {
+    "title": "Sayfa bulunamadı",
+    "back": "Ana sayfaya dön"
+  }
+}

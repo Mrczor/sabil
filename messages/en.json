@@ -1,0 +1,26 @@
+{
+  "Metadata": {
+    "title": "Sabil — a stop for prayer",
+    "description": "A community map of places to pray: mosques, prayer halls, quiet rooms and more."
+  },
+  "HomePage": {
+    "hello": "Hello",
+    "tagline": "{appName} — a stop for prayer",
+    "intro": "The map is coming soon. This page confirms the app works in your language."
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "names": {
+      "fr": "Français",
+      "tr": "Türkçe",
+      "en": "English"
+    }
+  },
+  "RootRedirect": {
+    "choose": "Choose your language"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}

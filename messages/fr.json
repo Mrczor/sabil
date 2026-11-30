@@ -1,0 +1,26 @@
+{
+  "Metadata": {
+    "title": "Sabil — une halte pour la prière",
+    "description": "Carte collaborative des lieux où prier : mosquées, salles de prière, salles de recueillement et plus encore."
+  },
+  "HomePage": {
+    "hello": "Bonjour",
+    "tagline": "{appName} — une halte pour la prière",
+    "intro": "La carte arrive bientôt. Cette page confirme que l’application fonctionne dans votre langue."
+  },
+  "LocaleSwitcher": {
+    "label": "Langue",
+    "names": {
+      "fr": "Français",
+      "tr": "Türkçe",
+      "en": "English"
+    }
+  },
+  "RootRedirect": {
+    "choose": "Choisissez votre langue"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l’accueil"
+  }
+}
