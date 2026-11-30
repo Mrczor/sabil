@@ -1,14 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { QueryProvider } from "@/components/providers";
+import { OfflineSync } from "@/components/pwa/offline";
+import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
 import { AuthProvider } from "@/lib/auth/auth-provider";
 import { routing } from "@/i18n/routing";
 import { inter } from "@/lib/fonts";
 import { getDirection } from "@/lib/locale";
 
 export const dynamicParams = false;
+
+export const viewport: Viewport = { themeColor: "#0f766e" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -22,7 +26,14 @@ export async function generateMetadata({
     locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
     namespace: "Metadata",
   });
-  return { title: t("title"), description: t("description") };
+  return {
+    title: t("title"),
+    description: t("description"),
+    // One manifest per language, so the installed app opens in that language (SPEC 10).
+    manifest: `/manifest-${hasLocale(routing.locales, locale) ? locale : routing.defaultLocale}.webmanifest`,
+    appleWebApp: { capable: true, title: "Sabil", statusBarStyle: "default" },
+    icons: { apple: "/icons/apple-touch-icon.png" },
+  };
 }
 
 export default async function LocaleLayout({
@@ -42,7 +53,11 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <QueryProvider>
-            <AuthProvider>{children}</AuthProvider>
+            <AuthProvider>
+              {children}
+              <OfflineSync />
+            </AuthProvider>
+            <ServiceWorkerRegister />
           </QueryProvider>
         </NextIntlClientProvider>
       </body>

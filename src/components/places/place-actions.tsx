@@ -22,6 +22,7 @@ import {
 import type { PlaceDetail } from "@/lib/places/schema";
 import { cn } from "@/lib/utils";
 import { PhotoUploader } from "@/components/photos/photo-uploader";
+import { enqueue } from "@/lib/offline/queue";
 import { PendingSuggestions } from "./pending-suggestions";
 
 const errorKey = (error: unknown): CommunityErrorKey =>
@@ -48,11 +49,14 @@ function ConfirmBox({ place, userId }: { place: PlaceDetail; userId: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<CommunityErrorKey | null>(null);
   const [justVoted, setJustVoted] = useState<boolean | null>(null);
+  const [queued, setQueued] = useState(false);
+  const tOffline = useTranslations("Offline");
 
   async function vote(isStillValid: boolean) {
     setBusy(true);
     setError(null);
     try {
+      if (!navigator.onLine) throw new CommunityError("offline");
       await confirmPlace(place.id, isStillValid);
       setJustVoted(isStillValid);
       await Promise.all([
@@ -63,12 +67,29 @@ function ConfirmBox({ place, userId }: { place: PlaceDetail; userId: string }) {
         }),
       ]);
     } catch (e) {
-      setError(errorKey(e));
+      if (errorKey(e) === "offline") {
+        // Sent automatically once the connection is back (SPEC 10).
+        await enqueue(userId, {
+          kind: "confirm",
+          placeId: place.id,
+          isStillValid,
+        });
+        setQueued(true);
+      } else {
+        setError(errorKey(e));
+      }
     } finally {
       setBusy(false);
     }
   }
 
+  if (queued) {
+    return (
+      <p role="status" className="rounded-lg bg-muted px-3 py-2 text-sm">
+        {tOffline("queuedVote")}
+      </p>
+    );
+  }
   if (justVoted !== null) {
     return (
       <p
@@ -162,7 +183,7 @@ function RatingForm({
 }: {
   place: PlaceDetail;
   userId: string;
-  onDone: () => void;
+  onDone: (queued: boolean) => void;
 }) {
   const t = useTranslations("Community");
   const tCard = useTranslations("Card");
@@ -187,13 +208,23 @@ function RatingForm({
     setBusy(true);
     setError(null);
     try {
+      if (!navigator.onLine) throw new CommunityError("offline");
       await saveRating(place.id, userId, current as Rating);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["place", place.id] }),
         queryClient.invalidateQueries({ queryKey: ["my-rating", place.id] }),
       ]);
-      onDone();
+      onDone(false);
     } catch (e) {
+      if (errorKey(e) === "offline") {
+        await enqueue(userId, {
+          kind: "rating",
+          placeId: place.id,
+          rating: current as Rating,
+        });
+        onDone(true);
+        return;
+      }
       setError(errorKey(e));
     } finally {
       setBusy(false);
@@ -229,7 +260,12 @@ function RatingForm({
         <Button type="submit" className="h-11 flex-1" disabled={busy}>
           {busy ? t("sending") : t("saveRating")}
         </Button>
-        <Button type="button" variant="ghost" className="h-11" onClick={onDone}>
+        <Button
+          type="button"
+          variant="ghost"
+          className="h-11"
+          onClick={() => onDone(false)}
+        >
           {t("cancel")}
         </Button>
       </div>
@@ -355,7 +391,10 @@ export function PlaceActions({ place }: { place: PlaceDetail }) {
   const { user, loading } = useAuth();
   const [rating, setRating] = useState(false);
   const [reporting, setReporting] = useState(false);
-  const [ratingSaved, setRatingSaved] = useState(false);
+  const [ratingSaved, setRatingSaved] = useState<"saved" | "queued" | null>(
+    null,
+  );
+  const tOffline = useTranslations("Offline");
 
   if (loading) return null;
   if (!user) {
@@ -385,9 +424,9 @@ export function PlaceActions({ place }: { place: PlaceDetail }) {
         <RatingForm
           place={place}
           userId={user.id}
-          onDone={() => {
+          onDone={(queued) => {
             setRating(false);
-            setRatingSaved(true);
+            setRatingSaved(queued ? "queued" : "saved");
           }}
         />
       ) : (
@@ -397,7 +436,7 @@ export function PlaceActions({ place }: { place: PlaceDetail }) {
             className="h-11 px-4"
             onClick={() => {
               setRating(true);
-              setRatingSaved(false);
+              setRatingSaved(null);
             }}
           >
             <Star aria-hidden="true" />
@@ -424,7 +463,9 @@ export function PlaceActions({ place }: { place: PlaceDetail }) {
       <PhotoUploader placeId={place.id} userId={user.id} />
       {ratingSaved && !rating && (
         <p role="status" className="text-sm text-primary">
-          {t("ratingSaved")}
+          {ratingSaved === "queued"
+            ? tOffline("queuedRating")
+            : t("ratingSaved")}
         </p>
       )}
       <PendingSuggestions place={place} />

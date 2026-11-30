@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isNetworkError } from "@/lib/offline/store";
 import { getSupabase } from "@/lib/supabase/client";
 import { emptyDraft, toCreatePayload, type PlaceDraft } from "./create";
 import { PLACE_STATUSES, type PlaceDetail } from "./schema";
@@ -17,7 +18,7 @@ export const COMMUNITY_ERROR_KEYS = [
   "not_allowed",
 ] as const;
 export type CommunityErrorKey =
-  (typeof COMMUNITY_ERROR_KEYS)[number] | "generic";
+  (typeof COMMUNITY_ERROR_KEYS)[number] | "offline" | "generic";
 
 export class CommunityError extends Error {
   constructor(public readonly key: CommunityErrorKey) {
@@ -39,7 +40,11 @@ async function rpc<T>(
   schema: z.ZodType<T>,
 ) {
   const { data, error } = await getSupabase().rpc(fn, args);
-  if (error) throw new CommunityError(toCommunityErrorKey(error.message));
+  if (error) {
+    throw new CommunityError(
+      isNetworkError(error) ? "offline" : toCommunityErrorKey(error.message),
+    );
+  }
   return schema.parse(data);
 }
 
@@ -97,7 +102,11 @@ export async function saveRating(
       user_id: userId,
       ...ratingSchema.parse(rating),
     });
-  if (error) throw new CommunityError(toCommunityErrorKey(error.message));
+  if (error) {
+    throw new CommunityError(
+      isNetworkError(error) ? "offline" : toCommunityErrorKey(error.message),
+    );
+  }
 }
 
 // --- Reports -------------------------------------------------------------------

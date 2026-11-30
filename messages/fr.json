@@ -264,7 +264,8 @@
     "private_home_not_confirmed": "Confirmez que ce n’est pas un domicile privé.",
     "invalid_location": "Emplacement invalide.",
     "not_authenticated": "Votre session a expiré. Reconnectez-vous.",
-    "generic": "L’enregistrement a échoué. Votre brouillon est conservé : réessayez."
+    "generic": "L’enregistrement a échoué. Votre brouillon est conservé : réessayez.",
+    "offline": "Pas de connexion."
   },
   "Search": {
     "label": "Rechercher",
@@ -342,7 +343,8 @@
     "contains_link": "Les liens ne sont pas autorisés dans les textes.",
     "already_reported": "Vous avez déjà signalé ce problème.",
     "not_allowed": "Vous ne pouvez pas faire cela.",
-    "generic": "Une erreur est survenue. Réessayez."
+    "generic": "Une erreur est survenue. Réessayez.",
+    "offline": "Pas de connexion."
   },
   "Edit": {
     "title": "Modifier le lieu",
@@ -492,5 +494,25 @@
     "ishaAngle": "Angle de l’icha (°)",
     "reset": "Réglages par défaut",
     "north": "N"
+  },
+  "Install": {
+    "appName": "Sabil – Lieux de prière",
+    "title": "Installer Sabil",
+    "body": "Ajoutez Sabil à votre écran d’accueil : il s’ouvre comme une application et fonctionne même sans réseau.",
+    "install": "Installer",
+    "later": "Plus tard",
+    "ios": "Sur iPhone : touchez « Partager », puis « Sur l’écran d’accueil »."
+  },
+  "Offline": {
+    "banner": "Hors ligne – données enregistrées affichées (dernière mise à jour : {date})",
+    "bannerNoData": "Hors ligne",
+    "pending": "{count, plural, one {# envoi en attente} other {# envois en attente}}",
+    "synced": "{count, plural, one {# envoi effectué} other {# envois effectués}} après le retour du réseau.",
+    "syncFailed": "Un envoi en attente a été refusé : {reason}",
+    "queuedPlace": "Vous êtes hors ligne : le lieu est gardé sur cet appareil et sera envoyé dès le retour du réseau.",
+    "queuedPhotos": "Les photos ne peuvent pas être envoyées hors ligne ; ajoutez-les plus tard depuis la fiche du lieu.",
+    "queuedVote": "Hors ligne : votre avis sera envoyé dès le retour du réseau.",
+    "queuedRating": "Hors ligne : votre note sera envoyée dès le retour du réseau.",
+    "notSaved": "Ce lieu n’a pas été consulté sur cet appareil : il n’est pas disponible hors ligne."
   }
 }

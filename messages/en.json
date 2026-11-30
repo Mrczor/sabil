@@ -264,7 +264,8 @@
     "private_home_not_confirmed": "Confirm that this is not a private home.",
     "invalid_location": "Invalid location.",
     "not_authenticated": "Your session expired. Please sign in again.",
-    "generic": "Saving failed. Your draft is kept; please try again."
+    "generic": "Saving failed. Your draft is kept; please try again.",
+    "offline": "No connection."
   },
   "Search": {
     "label": "Search",
@@ -342,7 +343,8 @@
     "contains_link": "Links aren’t allowed in the text.",
     "already_reported": "You already reported this problem.",
     "not_allowed": "You can’t do that.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "offline": "No connection."
   },
   "Edit": {
     "title": "Edit place",
@@ -492,5 +494,25 @@
     "ishaAngle": "Isha angle (°)",
     "reset": "Default settings",
     "north": "N"
+  },
+  "Install": {
+    "appName": "Sabil – Prayer places",
+    "title": "Install Sabil",
+    "body": "Add Sabil to your home screen: it opens like an app and works even offline.",
+    "install": "Install",
+    "later": "Later",
+    "ios": "On iPhone: tap “Share”, then “Add to Home Screen”."
+  },
+  "Offline": {
+    "banner": "Offline – showing saved data (last updated: {date})",
+    "bannerNoData": "Offline",
+    "pending": "{count, plural, one {# item waiting to be sent} other {# items waiting to be sent}}",
+    "synced": "{count, plural, one {# item was sent} other {# items were sent}} once back online.",
+    "syncFailed": "A waiting item was refused: {reason}",
+    "queuedPlace": "You’re offline: the place is kept on this device and will be sent once you’re back online.",
+    "queuedPhotos": "Photos can’t be sent offline; add them later from the place page.",
+    "queuedVote": "Offline: your answer will be sent once you’re back online.",
+    "queuedRating": "Offline: your rating will be sent once you’re back online.",
+    "notSaved": "This place wasn’t opened on this device before: it isn’t available offline."
   }
 }

@@ -32,6 +32,8 @@ import { countActiveFilters } from "@/lib/places/filters";
 import { cn } from "@/lib/utils";
 import { SearchBox } from "./search-box";
 import { useHomeState } from "./use-home-state";
+import { InstallPrompt } from "@/components/pwa/install-prompt";
+import { OfflineBanner } from "@/components/pwa/offline";
 import { NextPrayerStrip } from "@/components/prayer/next-prayer-strip";
 import { usePrayerPreferences } from "@/lib/prayer/settings";
 import {
@@ -248,6 +250,7 @@ export function HomeScreen() {
             <LocaleSelect className="shrink-0 shadow-md" />
             <AccountButton />
           </div>
+          <OfflineBanner className="self-start" />
           <NextPrayerStrip
             point={userLocation}
             reachableActive={filters.reachable}
@@ -261,6 +264,7 @@ export function HomeScreen() {
               {tFilters("reachableNone")}
             </p>
           )}
+          <InstallPrompt />
           {notice && (
             <div
               role="status"

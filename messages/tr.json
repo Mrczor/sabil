@@ -264,7 +264,8 @@
     "private_home_not_confirmed": "Burasının özel bir ev olmadığını onayla.",
     "invalid_location": "Geçersiz konum.",
     "not_authenticated": "Oturumun sona erdi. Tekrar giriş yap.",
-    "generic": "Kaydedilemedi. Taslağın duruyor, tekrar dene."
+    "generic": "Kaydedilemedi. Taslağın duruyor, tekrar dene.",
+    "offline": "Bağlantı yok."
   },
   "Search": {
     "label": "Ara",
@@ -342,7 +343,8 @@
     "contains_link": "Metinlerde bağlantı (link) olamaz.",
     "already_reported": "Bu sorunu zaten bildirdin.",
     "not_allowed": "Bunu yapamazsın.",
-    "generic": "Bir hata oluştu. Tekrar dene."
+    "generic": "Bir hata oluştu. Tekrar dene.",
+    "offline": "Bağlantı yok."
   },
   "Edit": {
     "title": "Yeri düzenle",
@@ -492,5 +494,25 @@
     "ishaAngle": "Yatsı açısı (°)",
     "reset": "Varsayılan ayarlar",
     "north": "K"
+  },
+  "Install": {
+    "appName": "Sabil – Namaz yerleri",
+    "title": "Sabil’i ana ekrana ekle",
+    "body": "Sabil’i ana ekranına ekle: uygulama gibi açılır ve internet yokken de çalışır.",
+    "install": "Ekle",
+    "later": "Sonra",
+    "ios": "iPhone’da: “Paylaş”a, sonra “Ana Ekrana Ekle”ye dokun."
+  },
+  "Offline": {
+    "banner": "Çevrimdışı – kayıtlı veriler gösteriliyor (son güncelleme: {date})",
+    "bannerNoData": "Çevrimdışı",
+    "pending": "{count} gönderim bekliyor",
+    "synced": "Bağlantı gelince {count} gönderim yapıldı.",
+    "syncFailed": "Bekleyen bir gönderim kabul edilmedi: {reason}",
+    "queuedPlace": "Çevrimdışısın: yer bu cihazda saklandı, bağlantı gelince gönderilecek.",
+    "queuedPhotos": "Fotoğraflar çevrimdışı gönderilemez; daha sonra yer sayfasından ekleyebilirsin.",
+    "queuedVote": "Çevrimdışı: görüşün bağlantı gelince gönderilecek.",
+    "queuedRating": "Çevrimdışı: puanın bağlantı gelince gönderilecek.",
+    "notSaved": "Bu yere bu cihazda daha önce bakılmadı: çevrimdışı kullanılamıyor."
   }
 }

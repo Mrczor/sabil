@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { APP_NAME } from "@/lib/constants";
-import { fetchPlaceDetail } from "@/lib/places/api";
+import { fetchPlaceDetail, OfflineUnavailableError } from "@/lib/places/api";
 import type { PlaceDetail } from "@/lib/places/schema";
 import { cn } from "@/lib/utils";
 import { PlaceCard } from "./place-card";
@@ -23,6 +23,7 @@ export function PlaceDetailView({
   initialData?: PlaceDetail | null;
 }) {
   const t = useTranslations("PlaceDetail");
+  const tOffline = useTranslations("Offline");
   const query = useQuery({
     queryKey: ["place", id],
     queryFn: () => fetchPlaceDetail(id),
@@ -62,7 +63,11 @@ export function PlaceDetailView({
         ) : query.isPending ? (
           <p className="text-muted-foreground">{t("loading")}</p>
         ) : query.isError ? (
-          <p>{t("error")}</p>
+          <p>
+            {query.error instanceof OfflineUnavailableError
+              ? tOffline("notSaved")
+              : t("error")}
+          </p>
         ) : (
           <p>{t("notFound")}</p>
         )}

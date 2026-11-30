@@ -429,6 +429,15 @@ Ardından sırasıyla:
 - Çevrimdışıyken üstte "Çevrimdışı – kayıtlı veriler gösteriliyor (son güncelleme: …)" şeridi görünür.
 - Namaz vakitleri zaten cihazda hesaplandığı için çevrimdışı tam çalışır.
 
+**Uygulama notları (Faz 6):**
+- Service worker, `next build` sonrası Serwist CLI ile üretilir (`serwist.config.mjs`); Turbopack ve statik dışa aktarımla en sağlam yol budur.
+- **Mekân verileri** service worker önbelleğinde değil, **IndexedDB**'de tutulur: Supabase RPC çağrıları POST isteğidir ve tarayıcı önbelleği POST saklayamaz. Son 3 harita alanı ve en son açılan 100 mekân kartı saklanır; çevrimdışıyken ekrandaki filtreler bu verilere cihazda uygulanır.
+- Önbellekte olmayan sayfalar çevrimdışıyken `404.html` ile açılır; bu sayfa mekân adreslerini IndexedDB'deki veriden çizer.
+- Bekleyen gönderimler (yeni yer, doğrulama, puan) uygulama açılınca ve bağlantı gelince sırayla gönderilir. **Background Sync kullanılmaz**: service worker giriş oturumuna erişemez. Sunucunun reddettiği bir gönderim (ör. günlük sınır) kuyruktan çıkarılır ve kullanıcıya gösterilir.
+- Çevrimdışı eklenen yerin **fotoğrafları kuyruğa alınmaz** (dosyalar); kullanıcıya sonra eklemesi söylenir.
+- "Favoriler" SPEC'in başka bir yerinde tanımlı olmadığı için yapılmadı; istenirse ayrı bir özellik olarak eklenir.
+- Simgeler `scripts/gen-icons.mjs` ile üretilir (beyaz harita iğnesi + su damlası: sebil = çeşme). Her dil için ayrı manifest vardır (`start_url` = `/{dil}`).
+
 ---
 
 ## 11. Çok dillilik

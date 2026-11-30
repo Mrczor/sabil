@@ -1,5 +1,14 @@
 import { z } from "zod";
 import { roundBbox, type Bbox } from "@/lib/geo";
+import {
+  isNetworkError,
+  loadAreas,
+  loadDetail,
+  pinsFromAreas,
+  reportSavedData,
+  saveArea,
+  saveDetail,
+} from "@/lib/offline/store";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import { toRpcFilters, type PlaceFilters } from "./filters";
 import {
@@ -10,32 +19,72 @@ import {
   type PlacePin,
 } from "./schema";
 
+const inBrowser = () => typeof window !== "undefined";
+
+/**
+ * Map/list data. Online: from Supabase, and a copy is kept on the device.
+ * Offline (or network error): saved places of the last 3 areas (SPEC 10).
+ */
 export async function fetchPlacesInBbox(
   bbox: Bbox,
   filters: PlaceFilters,
 ): Promise<PlacePin[]> {
   const rounded = roundBbox(bbox);
   const { categories, filters: rpcFilters } = toRpcFilters(filters);
-  const { data, error } = await getSupabase().rpc("places_in_bbox", {
-    min_lng: rounded.minLng,
-    min_lat: rounded.minLat,
-    max_lng: rounded.maxLng,
-    max_lat: rounded.maxLat,
-    categories,
-    filters: rpcFilters,
-  });
-  if (error) throw error;
-  return z.array(placePinSchema).parse(data);
+  try {
+    const { data, error } = await getSupabase().rpc("places_in_bbox", {
+      min_lng: rounded.minLng,
+      min_lat: rounded.minLat,
+      max_lng: rounded.maxLng,
+      max_lat: rounded.maxLat,
+      categories,
+      filters: rpcFilters,
+    });
+    if (error) throw error;
+    const pins = z.array(placePinSchema).parse(data);
+    if (inBrowser()) {
+      reportSavedData(null);
+      void saveArea(rounded, filters, pins);
+    }
+    return pins;
+  } catch (error) {
+    if (!inBrowser() || !isNetworkError(error)) throw error;
+    const { pins, savedAt } = pinsFromAreas(
+      await loadAreas(),
+      rounded,
+      filters,
+    );
+    reportSavedData(savedAt ?? Date.now());
+    return pins;
+  }
 }
 
+/** Place card data, with the same offline fallback (cards opened before). */
 export async function fetchPlaceDetail(
   id: string,
 ): Promise<PlaceDetail | null> {
-  const { data, error } = await getSupabase().rpc("place_detail", {
-    place_id: id,
-  });
-  if (error) throw error;
-  return data === null ? null : placeDetailSchema.parse(data);
+  try {
+    const { data, error } = await getSupabase().rpc("place_detail", {
+      place_id: id,
+    });
+    if (error) throw error;
+    const detail = data === null ? null : placeDetailSchema.parse(data);
+    if (detail && inBrowser()) void saveDetail(detail);
+    return detail;
+  } catch (error) {
+    if (!inBrowser() || !isNetworkError(error)) throw error;
+    const saved = await loadDetail(id);
+    if (!saved) throw new OfflineUnavailableError();
+    reportSavedData(saved.savedAt);
+    return saved.detail;
+  }
+}
+
+/** Offline and this place was never opened on this device. */
+export class OfflineUnavailableError extends Error {
+  constructor() {
+    super("offline_unavailable");
+  }
 }
 
 /**

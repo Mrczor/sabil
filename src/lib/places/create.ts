@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { STRASBOURG } from "@/lib/geo";
+import { isNetworkError } from "@/lib/offline/store";
 import { getSupabase } from "@/lib/supabase/client";
 import { containsLink } from "@/lib/text";
 import {
@@ -135,7 +136,8 @@ export const CREATE_ERROR_KEYS = [
   "invalid_location",
   "not_authenticated",
 ] as const;
-export type CreateErrorKey = (typeof CREATE_ERROR_KEYS)[number] | "generic";
+export type CreateErrorKey =
+  (typeof CREATE_ERROR_KEYS)[number] | "offline" | "generic";
 
 export class CreatePlaceError extends Error {
   constructor(public readonly key: CreateErrorKey) {
@@ -153,7 +155,11 @@ export async function createPlace(draft: PlaceDraft): Promise<string> {
   const { data, error } = await getSupabase().rpc("create_place", {
     payload: toCreatePayload(draft),
   });
-  if (error) throw new CreatePlaceError(toCreateErrorKey(error.message));
+  if (error) {
+    throw new CreatePlaceError(
+      isNetworkError(error) ? "offline" : toCreateErrorKey(error.message),
+    );
+  }
   return z.uuid().parse(data);
 }
 

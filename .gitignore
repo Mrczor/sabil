@@ -52,3 +52,4 @@ next-env.d.ts
 
 # Supabase Studio saved queries (personal, may contain emails)
 /supabase/snippets/
+/public/manifest-*.webmanifest

@@ -13,6 +13,9 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
             gcTime: 30 * 60_000,
             retry: 1,
             refetchOnWindowFocus: false,
+            // Run even offline: our fetch functions fall back to data saved on the
+            // device (src/lib/offline). The default would just pause the query.
+            networkMode: "always",
           },
         },
       }),

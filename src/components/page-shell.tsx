@@ -3,6 +3,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { buttonVariants } from "@/components/ui/button";
+import { OfflineBanner } from "@/components/pwa/offline";
 import { Link } from "@/i18n/navigation";
 import { APP_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,7 @@ export function PageShell({
         </Link>
         <span className="text-sm font-semibold">{APP_NAME}</span>
       </nav>
+      <OfflineBanner />
       <main className="flex flex-col gap-6">
         {title && (
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>

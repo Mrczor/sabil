@@ -11,6 +11,7 @@ import { PhotoPicker } from "@/components/photos/photo-uploader";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/lib/auth/auth-provider";
+import { enqueue } from "@/lib/offline/queue";
 import { uploadPlacePhoto } from "@/lib/photos/upload";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft-store";
 import { reverseGeocode } from "@/lib/geocode";
@@ -75,6 +76,7 @@ function AddPlaceWizard({ userId }: { userId: string }) {
   const tAuth = useTranslations("Auth");
   const tErr = useTranslations("AddErrors");
   const tPhotos = useTranslations("Photos");
+  const tOffline = useTranslations("Offline");
   const locale = useLocale();
   const queryClient = useQueryClient();
 
@@ -95,6 +97,7 @@ function AddPlaceWizard({ userId }: { userId: string }) {
   // Photos stay in memory only (not in the draft); uploaded after the place is saved.
   const [photos, setPhotos] = useState<File[]>([]);
   const [photosFailed, setPhotosFailed] = useState(false);
+  const [queuedWithPhotos, setQueuedWithPhotos] = useState(false);
   const addressEdited = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -187,8 +190,21 @@ function AddPlaceWizard({ userId }: { userId: string }) {
     goTo(0);
   }
 
+  // Offline: keep the place on the device and send it later (SPEC 8.5, 10).
+  async function queueForLater(values: PlaceDraft) {
+    await enqueue(userId, { kind: "create_place", draft: values });
+    await clearDraft(DRAFT_KEY);
+    setQueuedWithPhotos(photos.length > 0);
+    setPhotos([]);
+    setSavedId("queued");
+  }
+
   const submit = form.handleSubmit(async (values) => {
     setSubmitError(null);
+    if (!navigator.onLine) {
+      await queueForLater(values);
+      return;
+    }
     try {
       const id = await createPlace(values);
       await clearDraft(DRAFT_KEY);
@@ -205,6 +221,10 @@ function AddPlaceWizard({ userId }: { userId: string }) {
       await queryClient.invalidateQueries({ queryKey: ["places"] });
       setSavedId(id);
     } catch (error) {
+      if (error instanceof CreatePlaceError && error.key === "offline") {
+        await queueForLater(values);
+        return;
+      }
       setSubmitError(error instanceof CreatePlaceError ? error.key : "generic");
     }
   });
@@ -215,7 +235,14 @@ function AddPlaceWizard({ userId }: { userId: string }) {
         <div className="flex flex-col items-start gap-4 py-6">
           <HandHeart aria-hidden="true" className="size-12 text-primary" />
           <h1 className="text-2xl font-semibold">{t("thanks.title")}</h1>
-          <p>{t("thanks.body")}</p>
+          <p>
+            {savedId === "queued" ? tOffline("queuedPlace") : t("thanks.body")}
+          </p>
+          {savedId === "queued" && queuedWithPhotos && (
+            <p className="text-sm text-muted-foreground">
+              {tOffline("queuedPhotos")}
+            </p>
+          )}
           {photos.length === 0 && photosFailed && (
             <p role="alert" className="text-sm text-destructive">
               {tPhotos("uploadFailed")}
@@ -223,7 +250,11 @@ function AddPlaceWizard({ userId }: { userId: string }) {
           )}
           <div className="flex flex-wrap gap-2">
             <Link
-              href={{ pathname: "/", query: { place: savedId } }}
+              href={
+                savedId === "queued"
+                  ? "/"
+                  : { pathname: "/", query: { place: savedId } }
+              }
               className={cn(buttonVariants(), "h-11 px-4")}
             >
               {t("thanks.viewPlace")}
