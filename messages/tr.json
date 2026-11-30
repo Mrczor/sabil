@@ -132,7 +132,10 @@
     "includeClosed": "Kapanmış yerleri göster",
     "reset": "Sıfırla",
     "apply": "Sonuçları göster",
-    "close": "Filtreleri kapat"
+    "close": "Filtreleri kapat",
+    "reachable": "Vakit çıkmadan ulaşılabilir",
+    "reachableHint": "Yürüyerek, kuş uçuşu mesafeye göre.",
+    "reachableNone": "Şu an vakit yok: bu filtre uygulanmaz."
   },
   "Auth": {
     "title": "Giriş yap",
@@ -380,7 +383,11 @@
     "wizardHint": "Fotoğraflar yer kaydedildikten sonra gönderilir.",
     "selected": "{count} fotoğraf seçildi",
     "remove": "Fotoğrafı kaldır",
-    "uploadFailed": "Yer kaydedildi ama fotoğraflar gönderilemedi. Yer sayfasından tekrar ekleyebilirsin."
+    "uploadFailed": "Yer kaydedildi ama fotoğraflar gönderilemedi. Yer sayfasından tekrar ekleyebilirsin.",
+    "moveEarlier": "Öne al",
+    "moveLater": "Sona al",
+    "makeCover": "Kapak fotoğrafı yap",
+    "isCover": "Kapak"
   },
   "Moderation": {
     "title": "Moderasyon",
@@ -425,5 +432,65 @@
     "too_many_photos": "Bu yerin zaten 10 fotoğrafı var.",
     "cannot_revert": "Bu değişiklik geri alınamaz.",
     "generic": "Bir hata oluştu. Tekrar dene."
+  },
+  "Prayer": {
+    "title": "Namaz vakitleri",
+    "names": {
+      "fajr": "İmsak",
+      "sunrise": "Güneş",
+      "dhuhr": "Öğle",
+      "asr": "İkindi",
+      "maghrib": "Akşam",
+      "isha": "Yatsı"
+    },
+    "stripLabel": "Sonraki vakit",
+    "strip": "{prayer} – {time} ({remaining})",
+    "remaining": "{duration} kaldı",
+    "durationMinutes": "{minutes} dk",
+    "durationHours": "{hours} sa {minutes} dk",
+    "endsSoon": "{prayer} vaktinin çıkmasına {duration} var.",
+    "showReachable": "Vakit çıkmadan ulaşılabilir yerler",
+    "today": "Bugün",
+    "hijri": "Hicri tarih",
+    "now": "Şu an",
+    "nextLabel": "Sıradaki",
+    "noCurrent": "Şu an vakit yok (güneş doğuşu ile öğle arası).",
+    "qibla": "Kıble yönü",
+    "qiblaBearing": "Kuzeyden {degrees}°",
+    "compassEnable": "Pusulayı aç",
+    "compassHint": "Telefonu yere paralel tut. Ok kıbleyi gösterir.",
+    "compassUnavailable": "Bu cihazda pusula yok: kuzeyden açıyı kullan.",
+    "qiblaMap": "Kıble yönü haritası",
+    "disclaimer": "Vakitler hesaplamadır; yerel caminizin takvimi farklı olabilir.",
+    "location": "Konum",
+    "myLocation": "Konumum",
+    "useMyLocation": "Konumumu kullan",
+    "locationHint": "Konumun bu cihazda kalır.",
+    "locationUnavailable": "Konum alınamadı.",
+    "settings": "Hesaplama ayarları",
+    "method": "Yöntem",
+    "methods": {
+      "uoif": "UOIF (12° / 12°)",
+      "grande_mosquee_paris": "Paris Büyük Camii (18° / 17°)",
+      "diyanet": "Diyanet (Türkiye)",
+      "mwl": "Müslüman Dünya Birliği",
+      "custom": "Özel açı"
+    },
+    "asr": "İkindi hesabı",
+    "asrSchools": {
+      "standard": "Standart (Şâfiî, Mâlikî, Hanbelî)",
+      "hanafi": "Hanefî"
+    },
+    "highLatitude": "Yüksek enlem kuralı",
+    "rules": {
+      "twilightangle": "Şafak açısı (önerilen)",
+      "recommended": "Otomatik (adhan kütüphanesi)",
+      "middleofthenight": "Gecenin yarısı",
+      "seventhofthenight": "Gecenin yedide biri"
+    },
+    "fajrAngle": "İmsak açısı (°)",
+    "ishaAngle": "Yatsı açısı (°)",
+    "reset": "Varsayılan ayarlar",
+    "north": "K"
   }
 }

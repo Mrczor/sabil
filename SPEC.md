@@ -300,10 +300,10 @@ create type moderation_status as enum ('pending','approved','rejected');
 **Uygulama notları (Faz 4):**
 - `pending/` ve `public/` klasörleri yerine **iki ayrı bucket** kullanılır: `photos-pending` (kapalı) ve `photos-public` (açık). Supabase bir bucket'ı bütünüyle açık veya kapalı yapar; tek açık bucket'ta bekleyen fotoğraflar da adresle erişilebilir olurdu. Yol: `{place_id}/{user_id}/{photo_id}.webp`.
 - Safari canvas'tan WebP üretemediği için orada JPEG'e düşülür. Fotoğraf yine yeniden kodlanır, meta veri kalmaz.
-- Moderatör şimdilik yalnızca kapak fotoğrafını seçer; sıralama onay sırasına göredir.
+- Moderatör kapak fotoğrafını seçer ve fotoğrafları "öne al / sona al" butonlarıyla sıralar (sürükle-bırak yerine: tek elle ve ekran okuyucuyla daha kolay).
 - Sihirbazda seçilen fotoğraflar taslağa kaydedilmez; yer kaydedilince gönderilir.
 - Onaylanan fotoğraflar "kabul edilmiş katkı" sayılır, reddedilenler "reddedilen".
-- Moderatör atama ve bölge tanımlama şimdilik SQL ile yapılır (`docs/MODERATION.md`); admin arayüzü sonraya bırakıldı.
+- Moderatör atama ve bölge tanımlama şimdilik SQL ile yapılır (`docs/MODERATION.md`); **admin ekranı Faz 7'de** (canlıya geçerken) yapılır.
 
 ---
 
@@ -391,17 +391,19 @@ Ardından sırasıyla:
 ### 9.1 Hesaplama
 - `adhan` kütüphanesi ile **tamamen cihazda** hesaplanır. Konum yoksa son seçilen şehir veya Strasbourg kullanılır.
 - Ayarlardan seçilebilir yöntemler:
-  - **UOIF (Fecr ve Yatsı 12°)** (Fransa'da yaygın; Fransa için varsayılan önerisi, bkz. açık kararlar)
+  - **UOIF (Fecr ve Yatsı 12°)**: Fransa için **varsayılan** (karar: 30 Kasım 2026, bkz. 16.4)
   - **Grande Mosquée de Paris (18° / 17°)**
   - **Diyanet (Türkiye)**
   - **Muslim World League**
   - **Özel açı** (ileri düzey)
 - İkindi hesabı: Şâfiî/Mâlikî/Hanbelî (standart) veya Hanefî. Varsayılan standart, ayarlardan değiştirilebilir.
-- **Yüksek enlem kuralı:** Strasbourg (48,6° K) yazın Yatsı ve Sabah sorunları yaşar. `HighLatitudeRule.recommended(coordinates)` kullanılır ve ayarlardan değiştirilebilir.
+- **Yüksek enlem kuralı:** Strasbourg (48,6° K) yazın Yatsı ve Sabah sorunları yaşar. Varsayılan **şafak açısı (twilight angle)** kuralıdır; ayarlardan değiştirilebilir ("otomatik" = `HighLatitudeRule.recommended`, gecenin yarısı, gecenin yedide biri).
+  - Neden `recommended` değil (Faz 5): Strasbourg için "gecenin yedide biri"ni seçer ve Haziran'da UOIF yatsısını gerçek 12° vaktinden **27 dakika önce** (22:42 yerine 23:09) gösterir. Şafak açısı, güneşin o açıya ulaştığı günlerde gerçek vakti verir ve referansla (aladhan.com, UOIF) birebir uyar. Testlerde belgelenmiştir.
 - Bildirim ve ezan sesi **yoktur** (MVP kapsam dışı).
 
 ### 9.2 Gösterim
 - Ana ekran şeridi: sonraki vakit + geri sayım.
+- Ayarlar ve seçilen konum (şehir listesi veya cihaz konumu, ~100 m yuvarlanmış) **yalnızca cihazda** (localStorage) tutulur, sunucuya gönderilmez. Profil sayfasında ayrı bir vakit ayarı yoktur; tek yer vakitler sayfasıdır.
 - Vakitler sayfası: bugünün 6 vakti (İmsak/Sabah, Güneş, Öğle, İkindi, Akşam, Yatsı), Hicri tarih, **kıble yönü** (pusula + harita üzerinde çizgi). Pusula `DeviceOrientationEvent` ile çalışır; iOS'ta izin istenir.
 - Uyarı metni: "Vakitler hesaplamadır; yerel caminizin takvimi farklı olabilir."
 
@@ -511,6 +513,7 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 **Faz 7 – SEO, statik sayfalar, yayın**
 - Şehir sayfaları, sitemap, JSON-LD, hreflang, Hakkında (ismin anlamı ve hadis, bkz. 1.2.1) / Kurallar / Gizlilik sayfaları, `_headers` ile güvenlik başlıkları, Lighthouse hedefleri.
 - Supabase üretim projesi (Frankfurt), Brevo SMTP bağlantısı, Cloudflare Pages yayını + proje sahibinin alan adı, gece derlemesi iş akışı, 404 geri dönüşü (bkz. 2.1). Faz 1'den kalan iş: 404 geri dönüşünde mekân yüklenirken kısa süre görünen "sayfa bulunamadı" yazısı giderilecek.
+- Admin ekranı: moderatör atama ve moderatör bölgesi tanımlama (Faz 4'ten ertelendi).
 - Proje sahibine adım adım kurulum rehberi (`docs/DEPLOY.md`): Supabase, Brevo ve Cloudflare hesaplarında nereye tıklanacağı ve hangi anahtarın nereye yapıştırılacağı.
 - ✅ Kabul: Canlı adreste çalışır, Lighthouse hedefleri tutar. Yeni eklenen bir mekânın bağlantısı gece derlemesinden önce de açılır.
 
@@ -542,6 +545,6 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 1. **Alan adı ve marka kontrolü.** İsim **Sabil** olarak kararlaştırıldı. Hâlâ yapılacaklar: alan adı (mevcut alan adının alt alanı veya ör. `sabil-priere.fr`) ve TMview / INPI'de Nice sınıfı 9 ve 42 için marka araştırması.
 2. **Veri lisansı:** OSM verisi içe aktarılırsa veritabanının **ODbL** ile açık lisanslanması gerekir (vakıf ruhuna da uygun). İçe aktarılmazsa tüm veri elle toplanır.
 3. **Kod lisansı:** AGPL-3.0 (türevler de açık kalır) veya MIT (en serbest).
-4. **Fransa için varsayılan vakit hesaplama yöntemi** (UOIF 12° / Grande Mosquée de Paris / MWL). Yerel camilerle konuşularak seçilmeli.
+4. ~~**Fransa için varsayılan vakit hesaplama yöntemi**~~ → **UOIF 12°** (karar: 30 Kasım 2026). Yerel camilerle konuşulunca gerekirse `DEFAULT_PRAYER_SETTINGS` tek satırla değiştirilir.
 5. **Dernek yapısı** (Alsace-Moselle yerel hukuku) ve gizlilik politikasındaki "veri sorumlusu" bilgisi.
 6. **MAWAQIT ile iş birliği:** Camiler için onların verisine bağlantı veya yönlendirme yapılıp yapılmayacağı.

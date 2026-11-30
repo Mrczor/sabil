@@ -146,6 +146,17 @@ export function FiltersDialog({
             <Toggle checked={filters.women} onChange={(v) => set({ women: v })}>
               {t("women")}
             </Toggle>
+            <Toggle
+              checked={filters.reachable}
+              onChange={(v) => set({ reachable: v })}
+            >
+              <span className="flex flex-col">
+                {t("reachable")}
+                <span className="text-xs text-muted-foreground">
+                  {t("reachableHint")}
+                </span>
+              </span>
+            </Toggle>
           </fieldset>
 
           <fieldset className="flex flex-col">

@@ -1,7 +1,7 @@
 -- Phase 4 database tests: photo storage rules, photo review, moderation panel RPCs.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(27);
+select plan(29);
 
 insert into auth.users (id, email, created_at) values
   ('11000000-0000-4000-8000-000000000011', 'uploader@example.test', now() - interval '60 days'),
@@ -157,6 +157,22 @@ select throws_ok(
   $$ select public.finish_photo_review('a2000000-0000-4000-8000-0000000000a2', '33000000-0000-4000-8000-000000000033', true) $$,
   'P0001', 'too_many_photos', 'an 11th photo cannot be approved'
 );
+
+-- Photo order (moderator). The 10 approved photos: a1 is last (position 1, the
+-- 9 others were inserted with position 0). Moving it one step earlier -> 9th of 10.
+set local role authenticated;
+select public.test_act_as('33000000-0000-4000-8000-000000000033');
+select public.move_photo('a1000000-0000-4000-8000-0000000000a1', -1);
+select is(
+  (public.place_detail('00000000-0000-4000-8000-000000000001') -> 'photos' -> 8 ->> 'id'),
+  'a1000000-0000-4000-8000-0000000000a1', 'moderators can move a photo earlier in the gallery'
+);
+select public.test_act_as('22000000-0000-4000-8000-000000000022');
+select throws_ok(
+  $$ select public.move_photo('a1000000-0000-4000-8000-0000000000a1', -1) $$,
+  'P0001', 'not_allowed', 'members cannot reorder photos'
+);
+reset role;
 
 -- Place statuses, reports, revert, mute
 set local role authenticated;

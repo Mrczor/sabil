@@ -132,7 +132,10 @@
     "includeClosed": "Afficher les lieux fermés",
     "reset": "Réinitialiser",
     "apply": "Voir les résultats",
-    "close": "Fermer les filtres"
+    "close": "Fermer les filtres",
+    "reachable": "Accessible avant la fin du temps de prière",
+    "reachableHint": "À pied, d’après la distance à vol d’oiseau.",
+    "reachableNone": "Pas de prière en cours : ce filtre ne s’applique pas."
   },
   "Auth": {
     "title": "Se connecter",
@@ -380,7 +383,11 @@
     "wizardHint": "Les photos seront envoyées après l’enregistrement du lieu.",
     "selected": "{count, plural, one {# photo choisie} other {# photos choisies}}",
     "remove": "Retirer la photo",
-    "uploadFailed": "Le lieu est enregistré, mais l’envoi des photos a échoué. Ajoutez-les depuis la fiche du lieu."
+    "uploadFailed": "Le lieu est enregistré, mais l’envoi des photos a échoué. Ajoutez-les depuis la fiche du lieu.",
+    "moveEarlier": "Déplacer avant",
+    "moveLater": "Déplacer après",
+    "makeCover": "Photo de couverture",
+    "isCover": "Couverture"
   },
   "Moderation": {
     "title": "Modération",
@@ -425,5 +432,65 @@
     "too_many_photos": "Ce lieu a déjà 10 photos.",
     "cannot_revert": "Cette modification ne peut pas être annulée.",
     "generic": "Une erreur est survenue. Réessayez."
+  },
+  "Prayer": {
+    "title": "Horaires de prière",
+    "names": {
+      "fajr": "Fajr",
+      "sunrise": "Lever du soleil",
+      "dhuhr": "Dhohr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Icha"
+    },
+    "stripLabel": "Prochaine prière",
+    "strip": "{prayer} – {time} ({remaining})",
+    "remaining": "dans {duration}",
+    "durationMinutes": "{minutes} min",
+    "durationHours": "{hours} h {minutes} min",
+    "endsSoon": "Le temps de {prayer} se termine dans {duration}.",
+    "showReachable": "Lieux accessibles à temps",
+    "today": "Aujourd’hui",
+    "hijri": "Date de l’hégire",
+    "now": "En cours",
+    "nextLabel": "Prochaine",
+    "noCurrent": "Pas de prière en cours (entre le lever du soleil et dhohr).",
+    "qibla": "Direction de la qibla",
+    "qiblaBearing": "{degrees}° depuis le nord",
+    "compassEnable": "Activer la boussole",
+    "compassHint": "Tenez le téléphone à plat. La flèche montre la qibla.",
+    "compassUnavailable": "Boussole indisponible sur cet appareil : utilisez l’angle depuis le nord.",
+    "qiblaMap": "Carte de la direction de la qibla",
+    "disclaimer": "Les horaires sont calculés ; le calendrier de votre mosquée peut être différent.",
+    "location": "Lieu",
+    "myLocation": "Ma position",
+    "useMyLocation": "Utiliser ma position",
+    "locationHint": "Votre position reste sur cet appareil.",
+    "locationUnavailable": "Position indisponible.",
+    "settings": "Réglages de calcul",
+    "method": "Méthode",
+    "methods": {
+      "uoif": "UOIF (12° / 12°)",
+      "grande_mosquee_paris": "Grande Mosquée de Paris (18° / 17°)",
+      "diyanet": "Diyanet (Turquie)",
+      "mwl": "Ligue islamique mondiale",
+      "custom": "Angles personnalisés"
+    },
+    "asr": "Calcul de l’asr",
+    "asrSchools": {
+      "standard": "Standard (chaféite, malékite, hanbalite)",
+      "hanafi": "Hanafite"
+    },
+    "highLatitude": "Règle des hautes latitudes",
+    "rules": {
+      "twilightangle": "Angle du crépuscule (conseillé)",
+      "recommended": "Automatique (bibliothèque adhan)",
+      "middleofthenight": "Milieu de la nuit",
+      "seventhofthenight": "Septième de la nuit"
+    },
+    "fajrAngle": "Angle du fajr (°)",
+    "ishaAngle": "Angle de l’icha (°)",
+    "reset": "Réglages par défaut",
+    "north": "N"
   }
 }

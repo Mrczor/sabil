@@ -32,6 +32,14 @@ import { countActiveFilters } from "@/lib/places/filters";
 import { cn } from "@/lib/utils";
 import { SearchBox } from "./search-box";
 import { useHomeState } from "./use-home-state";
+import { NextPrayerStrip } from "@/components/prayer/next-prayer-strip";
+import { usePrayerPreferences } from "@/lib/prayer/settings";
+import {
+  minutesBetween,
+  prayerWindow,
+  reachableInTime,
+} from "@/lib/prayer/times";
+import { useNow } from "@/lib/use-now";
 
 // MapLibre needs the browser (WebGL), so it is never rendered at build time.
 const PlaceMap = dynamic(
@@ -80,9 +88,23 @@ export function HomeScreen() {
     enabled: rounded !== null,
     placeholderData: keepPreviousData,
   });
-  const pins = useMemo(() => pinsQuery.data ?? [], [pinsQuery.data]);
-
   const origin = userLocation ?? center;
+
+  // "Reachable before the prayer time ends" (SPEC 8.3): computed on the device,
+  // from the user's position (or the map centre), never sent to the server.
+  const now = useNow();
+  const prayer = usePrayerPreferences();
+  const minutesLeft = useMemo(() => {
+    if (!filters.reachable || !now) return null;
+    const w = prayerWindow(now, userLocation ?? prayer.point, prayer.settings);
+    return w.currentEndsAt ? minutesBetween(now, w.currentEndsAt) : null;
+  }, [filters.reachable, now, userLocation, prayer.point, prayer.settings]);
+  const pins = useMemo(() => {
+    const all = pinsQuery.data ?? [];
+    return minutesLeft === null
+      ? all
+      : all.filter((p) => reachableInTime(origin, p, minutesLeft));
+  }, [pinsQuery.data, minutesLeft, origin]);
   const listed = useMemo<ListedPlace[]>(
     () =>
       pins
@@ -226,6 +248,19 @@ export function HomeScreen() {
             <LocaleSelect className="shrink-0 shadow-md" />
             <AccountButton />
           </div>
+          <NextPrayerStrip
+            point={userLocation}
+            reachableActive={filters.reachable}
+            onShowReachable={() => setFilters({ ...filters, reachable: true })}
+          />
+          {filters.reachable && now && minutesLeft === null && (
+            <p
+              role="status"
+              className="pointer-events-auto self-start rounded-xl bg-background/95 px-4 py-2 text-sm shadow-md"
+            >
+              {tFilters("reachableNone")}
+            </p>
+          )}
           {notice && (
             <div
               role="status"

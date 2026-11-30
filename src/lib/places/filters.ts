@@ -1,6 +1,6 @@
 import { PLACE_CATEGORIES, type PlaceCategory } from "./schema";
 
-/** Map/list filters (SPEC 8.3). The "reachable before prayer ends" filter comes in phase 5. */
+/** Map/list filters (SPEC 8.3). */
 export interface PlaceFilters {
   categories: PlaceCategory[];
   openNow: boolean;
@@ -9,6 +9,8 @@ export interface PlaceFilters {
   women: boolean;
   verifiedOnly: boolean;
   includeClosed: boolean;
+  /** Reachable on foot before the current prayer time ends (applied in the browser). */
+  reachable: boolean;
 }
 
 export const DEFAULT_FILTERS: PlaceFilters = {
@@ -18,6 +20,7 @@ export const DEFAULT_FILTERS: PlaceFilters = {
   women: false,
   verifiedOnly: false,
   includeClosed: false,
+  reachable: false,
 };
 
 // Short URL keys keep shared links readable: ?cat=mosque,musalla&open=1&wudu=full
@@ -28,6 +31,7 @@ const KEYS = {
   women: "women",
   verifiedOnly: "verified",
   includeClosed: "closed",
+  reachable: "reach",
 } as const;
 
 const isCategory = (value: string): value is PlaceCategory =>
@@ -45,6 +49,7 @@ export function parseFilters(params: URLSearchParams): PlaceFilters {
     women: params.get(KEYS.women) === "1",
     verifiedOnly: params.get(KEYS.verifiedOnly) === "1",
     includeClosed: params.get(KEYS.includeClosed) === "1",
+    reachable: params.get(KEYS.reachable) === "1",
   };
 }
 
@@ -62,6 +67,7 @@ export function writeFilters(
   if (filters.women) next.set(KEYS.women, "1");
   if (filters.verifiedOnly) next.set(KEYS.verifiedOnly, "1");
   if (filters.includeClosed) next.set(KEYS.includeClosed, "1");
+  if (filters.reachable) next.set(KEYS.reachable, "1");
   return next;
 }
 
@@ -76,11 +82,15 @@ export function countActiveFilters(filters: PlaceFilters): number {
     Number(filters.wudu !== null) +
     Number(filters.women) +
     Number(filters.verifiedOnly) +
-    Number(filters.includeClosed)
+    Number(filters.includeClosed) +
+    Number(filters.reachable)
   );
 }
 
-/** Shape expected by the places_in_bbox / nearby_places RPCs. */
+/**
+ * Shape expected by the places_in_bbox / nearby_places RPCs.
+ * "reachable" is not sent: it needs the user's position and is applied on the device.
+ */
 export function toRpcFilters(filters: PlaceFilters) {
   return {
     categories: filters.categories.length > 0 ? filters.categories : null,

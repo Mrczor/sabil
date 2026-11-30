@@ -9,6 +9,7 @@ import { detectMapsPlatform, directionsUrl } from "@/lib/directions";
 import { placePath } from "@/lib/places/api";
 import { getOpenState, groupByWeekday, localClock } from "@/lib/places/hours";
 import type { LocalizedText, PlaceDetail } from "@/lib/places/schema";
+import { PhotoOrderControls } from "@/components/photos/photo-order";
 import { publicPhotoUrl } from "@/lib/photos/upload";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
@@ -189,22 +190,29 @@ export function PlaceCard({
       {place.photos.length > 0 && (
         <Section title={t("photos")}>
           <div className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
-            {place.photos.map((photo) => (
-              <a
-                key={photo.id}
-                href={publicPhotoUrl(photo.storage_path)}
-                target="_blank"
-                rel="noopener"
-                className="shrink-0 snap-start"
-              >
-                <Image
-                  src={publicPhotoUrl(photo.thumb_path ?? photo.storage_path)}
-                  alt={tPhotos("alt", { name: place.name })}
-                  width={photo.width ?? 400}
-                  height={photo.height ?? 300}
-                  className="h-40 w-auto rounded-lg object-cover"
+            {place.photos.map((photo, index) => (
+              <div key={photo.id} className="shrink-0 snap-start">
+                <a
+                  href={publicPhotoUrl(photo.storage_path)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <Image
+                    src={publicPhotoUrl(photo.thumb_path ?? photo.storage_path)}
+                    alt={tPhotos("alt", { name: place.name })}
+                    width={photo.width ?? 400}
+                    height={photo.height ?? 300}
+                    className="h-40 w-auto rounded-lg object-cover"
+                  />
+                </a>
+                <PhotoOrderControls
+                  placeId={place.id}
+                  photoId={photo.id}
+                  isFirst={index === 0}
+                  isLast={index === place.photos.length - 1}
+                  isCover={photo.is_cover ?? false}
                 />
-              </a>
+              </div>
             ))}
           </div>
         </Section>

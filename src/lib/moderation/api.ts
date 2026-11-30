@@ -165,3 +165,5 @@ export const moderateSuggestion = (suggestionId: string, approve: boolean) =>
     { target_suggestion_id: suggestionId, approve },
     z.string(),
   );
+export const movePhoto = (photoId: string, direction: -1 | 1) =>
+  call("move_photo", { target_photo_id: photoId, direction }, nothing);

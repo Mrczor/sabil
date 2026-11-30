@@ -16,6 +16,7 @@ const SAMPLE: PlaceFilters = {
   women: true,
   verifiedOnly: false,
   includeClosed: true,
+  reachable: true,
 };
 
 describe("URL round trip", () => {
@@ -25,7 +26,7 @@ describe("URL round trip", () => {
 
   it("uses short, readable keys", () => {
     expect(writeFilters(SAMPLE).toString()).toBe(
-      "cat=mosque%2Cmusalla&open=1&wudu=any&women=1&closed=1",
+      "cat=mosque%2Cmusalla&open=1&wudu=any&women=1&closed=1&reach=1",
     );
   });
 
@@ -75,6 +76,6 @@ describe("toRpcFilters", () => {
 describe("countActiveFilters", () => {
   it("counts each category and each switch", () => {
     expect(countActiveFilters(DEFAULT_FILTERS)).toBe(0);
-    expect(countActiveFilters(SAMPLE)).toBe(6);
+    expect(countActiveFilters(SAMPLE)).toBe(7);
   });
 });
