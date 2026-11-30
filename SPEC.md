@@ -3,7 +3,7 @@
 > **Uygulama adı:** **Sabil** (kodda `APP_NAME` sabitinden okunur).
 > **Slogan:** FR **« Sabil — une halte pour la prière »** · TR **"Sabil — namaz için bir mola"** · EN **"Sabil — a stop for prayer"**
 > **Mağaza başlıkları (≤ 30 karakter):** "Sabil – Lieux de prière" · "Sabil – Namaz yerleri" · "Sabil – Prayer places"
-> **Belge sürümü:** 0.2 — 30 Kasım 2026
+> **Belge sürümü:** 0.3 — 30 Kasım 2026 (Faz 1 kararları işlendi)
 > **Hedef okuyucu:** Claude Code (uygulamayı geliştirecek yapay zekâ) ve proje sahibi.
 
 ---
@@ -80,6 +80,7 @@ Bu ilkeler her teknik kararda önceliklidir:
 **Kurallar:**
 - Paket yöneticisi `pnpm`.
 - Gizli anahtarlar yalnızca `.env.local` dosyasında durur. Örnekleri `.env.example` dosyasında gösterilir. `SUPABASE_SERVICE_ROLE_KEY` **asla** istemci koduna girmez.
+- İstemci, Supabase'in herkese açık **publishable** anahtarını kullanır: `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - Veritabanı değişiklikleri yalnızca `supabase/migrations/` içindeki SQL migration dosyalarıyla yapılır.
 
 ---
@@ -216,6 +217,9 @@ create type moderation_status as enum ('pending','approved','rejected');
 - `reason text` (`closed_permanently`, `wrong_location`, `wrong_info`, `private_home`, `inappropriate_photo`, `spam`, `other`)
 - `details text`, `status moderation_status default 'pending'`, `resolved_by`, `resolved_at`
 
+**`moderation_log`**: her moderasyon eylemi (bkz. 8.7)
+- `id`, `moderator_id`, `action text`, `target_table text`, `target_id uuid`, `details jsonb`, `created_at`
+
 **`moderator_regions`**
 - `id`, `name text` (ör. "Strasbourg Eurométropole"), `area geography(MultiPolygon,4326)`
 - `moderator_regions_users(region_id, user_id)`
@@ -223,8 +227,10 @@ create type moderation_status as enum ('pending','approved','rejected');
 ### 5.2 Veritabanı fonksiyonları (RPC)
 
 - `places_in_bbox(min_lng, min_lat, max_lng, max_lat, categories place_category[] default null, filters jsonb default null)`: harita görünümü için. En fazla 500 sonuç döner. Hafif alanları döndürür: id, slug, name, category, lng, lat, status, wudu, women_section.
-- `nearby_places(lat, lng, radius_m int default 3000, limit int default 50, ...)`: listeyi mesafeye göre sıralar ve her sonuç için `distance_m` döner.
+- `nearby_places(lat, lng, radius_m int default 3000, result_limit int default 50, ...)`: mesafeye göre sıralar ve her sonuç için `distance_m` döner. (`limit` SQL'de ayrılmış kelime olduğu için parametre adı `result_limit`.) **Ana ekran listesi bu RPC'yi kullanmaz**, bkz. 8.2.
 - `place_detail(id)`: tüm alanlar + onaylı fotoğraflar + saatler.
+- `place_static_paths()`: derleme sırasında üretilecek mekân sayfalarının listesi (gizli olanlar hariç).
+- `place_is_open(place, at)` / `place_is_stale(place, at)`: "şu an açık" ve "180 günden eski" hesapları. Aynı kurallar istemcide `src/lib/places/hours.ts` içinde de vardır ve ikisi aynı senaryolarla test edilir.
 - `confirm_place(place_id, is_still_valid)`: doğrulama kurallarını uygular (Bölüm 6).
 - `recompute_trust_levels()`: günlük `pg_cron` işi.
 - `mark_stale_places()`: günlük `pg_cron` işi (Bölüm 6.3).
@@ -313,6 +319,9 @@ Ek SEO gereksinimleri: `sitemap.xml` (tüm mekânlar × diller), `hreflang` etik
   - `verified` → dolu renk, `unverified` → soluk + küçük "?" rozeti, `maybe_closed` → turuncu, eskimiş → yarı saydam.
 - "Konumum" butonu. Konum izni verilmezse Strasbourg merkezine düşülür ve kullanıcı nazikçe bilgilendirilir.
 - Alt çekmece (bottom sheet): yukarı çekilince **en yakın yerlerin listesi** açılır (mesafe, kategori, abdest/kadınlar simgeleri, açık/kapalı rozeti).
+  - **Gizlilik kararı (Faz 1, onaylandı):** Liste, haritada görünen alanın verisinden (`places_in_bbox`) oluşur ve **tarayıcıda** kullanıcının konumuna (yoksa harita merkezine) göre sıralanır. Kullanıcının konumu hiçbir zaman sunucuya gönderilmez.
+  - Konum izni yalnızca "Konumum" butonuna basılınca istenir. İzin daha önce verilmişse harita açılışta kullanıcının konumuna gider.
+- Arama kutusu (yer adı veya adres, Nominatim/Photon, bkz. 9.4) **Faz 2**'de, yer ekleme sihirbazıyla birlikte gelir.
 - Üst şerit: **"Sonraki vakit: İkindi – 14:52 (38 dk kaldı)"**. Dokununca vakitler sayfası açılır.
 - Sağ altta yüzen **"+ Yer ekle"** butonu.
 
@@ -455,12 +464,13 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 - ✅ Kabul: `pnpm dev` ile 3 dilde "Merhaba" sayfası açılır, CI yeşil.
 
 **Faz 1 – Harita ve okuma**
-- Bölüm 5 şeması (tüm tablolar, enum'lar, RLS, RPC'ler) + **Strasbourg için 15–20 sahte (seed) yer**.
+- Bölüm 5 şeması (tüm tablolar, enum'lar, RLS, okuma RPC'leri) + **Strasbourg için 15–20 sahte (seed) yer**. Seed yerleri uydurmadır ve adlarında "(démo)" geçer. Yazma kurallarıyla ilgili RPC'ler (`confirm_place`, `recompute_trust_levels`, `mark_stale_places`) Faz 3'te gelir.
 - Harita, kümeleme, iğneler, alt çekmece listesi, mekân kartı, detay sayfası (SSG + 404 geri dönüşü), filtreler (vakit filtresi hariç).
 - ✅ Kabul: Telefonda harita açılır, yer seçilir, kart görünür, filtreler çalışır.
 
 **Faz 2 – Giriş ve yer ekleme**
 - Sihirli bağlantı + Google + Apple girişi, profil oluşturma, ekleme sihirbazı, mükerrer kontrolü, hız sınırları.
+- Ana ekrandaki arama kutusu ve "+ Yer ekle" butonu (8.2), adres önerisi (9.4).
 - ✅ Kabul: Yeni üye yer ekler, yer "doğrulanmamış" olarak hemen görünür.
 
 **Faz 3 – Doğrulama, puan, düzenleme, şikayet**
@@ -481,7 +491,7 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 
 **Faz 7 – SEO, statik sayfalar, yayın**
 - Şehir sayfaları, sitemap, JSON-LD, hreflang, Hakkında (ismin anlamı ve hadis, bkz. 1.2.1) / Kurallar / Gizlilik sayfaları, `_headers` ile güvenlik başlıkları, Lighthouse hedefleri.
-- Supabase üretim projesi (Frankfurt), Brevo SMTP bağlantısı, Cloudflare Pages yayını + proje sahibinin alan adı, gece derlemesi iş akışı, 404 geri dönüşü (bkz. 2.1).
+- Supabase üretim projesi (Frankfurt), Brevo SMTP bağlantısı, Cloudflare Pages yayını + proje sahibinin alan adı, gece derlemesi iş akışı, 404 geri dönüşü (bkz. 2.1). Faz 1'den kalan iş: 404 geri dönüşünde mekân yüklenirken kısa süre görünen "sayfa bulunamadı" yazısı giderilecek.
 - Proje sahibine adım adım kurulum rehberi (`docs/DEPLOY.md`): Supabase, Brevo ve Cloudflare hesaplarında nereye tıklanacağı ve hangi anahtarın nereye yapıştırılacağı.
 - ✅ Kabul: Canlı adreste çalışır, Lighthouse hedefleri tutar. Yeni eklenen bir mekânın bağlantısı gece derlemesinden önce de açılır.
 
