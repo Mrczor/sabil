@@ -115,7 +115,9 @@ test("filters update the list and the URL, and survive a reload", async ({
 
 test("changing language keeps the filters", async ({ page }) => {
   await page.goto("/fr?verified=1");
-  await page.getByRole("link", { name: tr.LocaleSwitcher.names.tr }).click();
+  await page
+    .getByRole("combobox", { name: fr.LocaleSwitcher.label })
+    .selectOption("tr");
   await expect(page).toHaveURL(/\/tr\?verified=1$/);
 });
 
@@ -159,15 +161,30 @@ test("unknown pages show the 404 page", async ({ page }) => {
 
 test("touch targets in the top bar are at least 44px", async ({ page }) => {
   await page.goto("/en");
-  const nav = page.getByRole("navigation", { name: en.LocaleSwitcher.label });
-  for (const link of await nav.getByRole("link").all()) {
-    const box = await link.boundingBox();
+  const targets = [
+    page.getByRole("combobox", { name: en.Search.label }),
+    page.getByRole("button", { name: en.Filters.button }),
+    page.getByRole("combobox", { name: en.LocaleSwitcher.label }),
+    page.getByRole("link", { name: en.Auth.title }),
+    page.getByRole("link", { name: en.Add.title }),
+    page.getByRole("button", { name: en.Map.myLocation }),
+  ];
+  for (const target of targets) {
+    const box = await target.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   }
-  const filters = await page
-    .getByRole("button", { name: en.Filters.button })
-    .boundingBox();
-  expect(filters?.height ?? 0).toBeGreaterThanOrEqual(44);
+});
+
+test("search finds a place by name, ignoring accents", async ({ page }) => {
+  await page.goto("/fr");
+  const search = page.getByRole("combobox", { name: fr.Search.label });
+  await search.fill("heyritz");
+  const option = page.getByRole("option", { name: new RegExp(GRANDE_MOSQUEE) });
+  await expect(option).toBeVisible();
+  await option.click();
+  await expect(
+    page.getByRole("article", { name: GRANDE_MOSQUEE }),
+  ).toBeVisible();
 });
 
 test.describe("root redirect", () => {
@@ -180,7 +197,9 @@ test.describe("root redirect", () => {
 
   test("/ prefers the language picked by hand", async ({ page }) => {
     await page.goto("/tr");
-    await page.getByRole("link", { name: en.LocaleSwitcher.names.en }).click();
+    await page
+      .getByRole("combobox", { name: tr.LocaleSwitcher.label })
+      .selectOption("en");
     await expect(page).toHaveURL(/\/en$/);
     await page.goto("/");
     await expect(page).toHaveURL(/\/en$/);

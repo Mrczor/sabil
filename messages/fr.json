@@ -133,5 +133,145 @@
     "reset": "Réinitialiser",
     "apply": "Voir les résultats",
     "close": "Fermer les filtres"
+  },
+  "Auth": {
+    "title": "Se connecter",
+    "intro": "Pas de mot de passe : nous vous envoyons un lien et un code par e-mail.",
+    "emailLabel": "Adresse e-mail",
+    "sendLink": "Recevoir le lien",
+    "sending": "Envoi…",
+    "google": "Continuer avec Google",
+    "or": "ou",
+    "checkEmail": "Vérifiez votre boîte mail",
+    "sentTo": "Nous avons envoyé un lien et un code à {email}. Ouvrez le lien, ou tapez le code ici.",
+    "codeLabel": "Code à 6 chiffres",
+    "verify": "Valider",
+    "verifying": "Vérification…",
+    "otherEmail": "Utiliser une autre adresse",
+    "resend": "Renvoyer l’e-mail",
+    "privacy": "Nous ne demandons que votre e-mail. Aucune publicité, aucun suivi.",
+    "invalidEmail": "Adresse e-mail invalide.",
+    "invalidCode": "Code incorrect ou expiré.",
+    "tooMany": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "genericError": "Une erreur est survenue. Réessayez.",
+    "callbackWorking": "Connexion en cours…",
+    "callbackFailed": "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau, ou utilisez le code reçu.",
+    "signOut": "Se déconnecter",
+    "requiredToAdd": "Connectez-vous pour ajouter un lieu.",
+    "account": "Mon compte"
+  },
+  "Profile": {
+    "title": "Mon profil",
+    "welcome": "Bienvenue ! Choisissez comment les autres vous voient.",
+    "email": "E-mail",
+    "displayName": "Nom affiché (facultatif)",
+    "displayNameHint": "Laissez vide pour apparaître comme « {fallback} ».",
+    "displayNameInvalid": "60 caractères maximum, sans lien.",
+    "volunteerName": "Bénévole #{number}",
+    "language": "Langue préférée",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré.",
+    "saveError": "Impossible d’enregistrer. Réessayez.",
+    "contributions": "{count, plural, =0 {Aucune contribution acceptée} one {# contribution acceptée} other {# contributions acceptées}}",
+    "myPlaces": "Lieux que j’ai ajoutés",
+    "noPlaces": "Vous n’avez pas encore ajouté de lieu.",
+    "loadError": "Impossible de charger votre profil. Déconnectez-vous puis reconnectez-vous."
+  },
+  "Add": {
+    "title": "Ajouter un lieu",
+    "stepOf": "Étape {current} sur {total}",
+    "steps": {
+      "location": "Emplacement",
+      "basics": "Informations",
+      "facilities": "Équipements",
+      "details": "Accès"
+    },
+    "next": "Suivant",
+    "back": "Retour",
+    "save": "Enregistrer le lieu",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "draftRestored": "Brouillon restauré.",
+    "startOver": "Recommencer",
+    "location": {
+      "help": "Déplacez la carte pour placer l’épingle exactement sur l’entrée.",
+      "useMine": "Utiliser ma position",
+      "pin": "Emplacement du lieu",
+      "address": "Adresse (facultatif)",
+      "addressHint": "Proposée à partir de l’emplacement, modifiable.",
+      "city": "Ville"
+    },
+    "duplicates": {
+      "title": "Ce lieu est-il déjà sur la carte ?",
+      "body": "Ces lieux du même type sont à moins de 50 m :",
+      "open": "Voir",
+      "continue": "Non, c’est un autre lieu"
+    },
+    "basics": {
+      "name": "Nom du lieu",
+      "namePlaceholder": "Ex. : Restaurant Le Bosphore – salle de prière",
+      "category": "Type de lieu",
+      "notPrivateHome": "Ce n’est pas un domicile privé",
+      "notPrivateHomeHint": "Les domiciles privés ne sont jamais publiés, pour la sécurité de tous."
+    },
+    "facilities": {
+      "wudu": "Ablutions",
+      "women": "Espace pour les femmes",
+      "capacity": "Capacité (en même temps)",
+      "hours": "Horaires d’ouverture",
+      "unknown": "Je ne sais pas"
+    },
+    "hours": {
+      "custom": "Jour par jour",
+      "closed": "Fermé",
+      "addRange": "Ajouter une plage",
+      "removeRange": "Supprimer cette plage",
+      "opens": "Ouverture",
+      "closes": "Fermeture",
+      "copyToAll": "Appliquer lundi à tous les jours",
+      "overnightHint": "Une fermeture avant l’ouverture veut dire « après minuit »."
+    },
+    "details": {
+      "directions": "Comment entrer (facultatif)",
+      "directionsPlaceholder": "Ex. : Au sous-sol, porte de droite. Demandez au serveur.",
+      "inLanguage": "En {language}",
+      "otherLanguages": "Ajouter dans une autre langue",
+      "notes": "Notes (facultatif)",
+      "photosLater": "L’ajout de photos arrive bientôt."
+    },
+    "validation": {
+      "nameLength": "Entre 2 et 120 caractères.",
+      "categoryRequired": "Choisissez un type de lieu.",
+      "notPrivateHomeRequired": "Cochez cette case pour continuer.",
+      "tooLong": "{max} caractères maximum.",
+      "noLinks": "Les liens ne sont pas autorisés.",
+      "hoursInvalid": "Chaque plage doit avoir une ouverture et une fermeture différentes."
+    },
+    "thanks": {
+      "title": "Qu’Allah vous récompense !",
+      "body": "Le lieu est déjà visible sur la carte, comme « non vérifié ». Il sera vérifié quand d’autres personnes le confirmeront.",
+      "viewPlace": "Voir le lieu sur la carte",
+      "addAnother": "Ajouter un autre lieu"
+    }
+  },
+  "AddErrors": {
+    "rate_limited": "Vous avez atteint la limite d’ajouts pour aujourd’hui. Merci pour votre aide, revenez demain !",
+    "contains_link": "Les liens ne sont pas autorisés dans les textes.",
+    "muted": "Votre compte est temporairement limité.",
+    "private_home_not_confirmed": "Confirmez que ce n’est pas un domicile privé.",
+    "invalid_location": "Emplacement invalide.",
+    "not_authenticated": "Votre session a expiré. Reconnectez-vous.",
+    "generic": "L’enregistrement a échoué. Votre brouillon est conservé : réessayez."
+  },
+  "Search": {
+    "label": "Rechercher",
+    "placeholder": "Lieu ou adresse",
+    "places": "Lieux",
+    "addresses": "Adresses",
+    "noResults": "Aucun résultat.",
+    "searching": "Recherche…",
+    "clear": "Effacer la recherche",
+    "attribution": "Adresses © OpenStreetMap"
   }
 }

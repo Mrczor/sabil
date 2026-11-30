@@ -79,3 +79,42 @@ export function LocaleSwitcher({
     </nav>
   );
 }
+
+/** Compact language picker for crowded bars (native select: accessible and small). */
+export function LocaleSelect({ className }: { className?: string }) {
+  const t = useTranslations("LocaleSwitcher");
+  const current = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  return (
+    <select
+      aria-label={t("label")}
+      value={current}
+      onChange={(event) => {
+        const locale = event.target.value as Locale;
+        rememberLocale(locale);
+        // Keep filters and the selected place when changing language.
+        const query = Object.fromEntries(
+          new URLSearchParams(window.location.search),
+        );
+        router.replace({ pathname, query }, { locale });
+      }}
+      className={cn(
+        "h-11 w-14 cursor-pointer appearance-none rounded-full border bg-background/95 text-center text-xs font-semibold uppercase outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        className,
+      )}
+    >
+      {routing.locales.map((locale) => (
+        <option
+          key={locale}
+          value={locale}
+          lang={locale}
+          aria-label={t(`names.${locale}`)}
+        >
+          {locale.toUpperCase()}
+        </option>
+      ))}
+    </select>
+  );
+}

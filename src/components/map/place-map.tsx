@@ -1,13 +1,8 @@
 "use client";
 
-import "maplibre-gl/dist/maplibre-gl.css";
+import { MAP_STYLE } from "./maplibre-setup";
 import type { FeatureCollection, Point } from "geojson";
-import {
-  setWorkerUrl,
-  type GeoJSONSource,
-  type Map as MaplibreMap,
-} from "maplibre-gl";
-import maplibrePkg from "maplibre-gl/package.json";
+import type { GeoJSONSource, Map as MaplibreMap } from "maplibre-gl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Map, {
   Layer,
@@ -22,14 +17,7 @@ import { CATEGORY_ICON_SVGS } from "@/lib/places/category-icon-svgs";
 import { PLACE_CATEGORIES, type PlacePin } from "@/lib/places/schema";
 import { STATUS_COLORS } from "@/lib/places/status";
 
-const MAP_STYLE =
-  process.env.NEXT_PUBLIC_MAP_STYLE_URL ??
-  "https://tiles.openfreemap.org/styles/liberty";
-
 const PLACES_SOURCE = "places";
-
-// Worker copied to public/ by scripts/copy-maplibre-worker.mjs.
-setWorkerUrl(`/vendor/maplibre-gl-worker-${maplibrePkg.version}.mjs`);
 
 /** Loads every category icon into the map style as an image named "cat-{category}". */
 function loadCategoryIcons(map: MaplibreMap) {

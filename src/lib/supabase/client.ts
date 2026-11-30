@@ -8,6 +8,11 @@ export function isSupabaseConfigured(): boolean {
   return Boolean(url && publishableKey);
 }
 
+/** Google sign-in button is shown only once the provider is set up (docs/AUTH.md). */
+export function isGoogleAuthEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true";
+}
+
 let browserClient: SupabaseClient | null = null;
 
 /** Shared client for the browser. Throws if env vars are missing. */
@@ -23,6 +28,13 @@ export function getSupabase(): SupabaseClient {
       auth: { persistSession: false, autoRefreshToken: false },
     });
   }
-  browserClient ??= createClient(url, publishableKey);
+  browserClient ??= createClient(url, publishableKey, {
+    auth: {
+      // PKCE: the sign-in link returns a one-time ?code instead of tokens in the URL.
+      flowType: "pkce",
+      detectSessionInUrl: true,
+      persistSession: true,
+    },
+  });
   return browserClient;
 }

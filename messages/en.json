@@ -133,5 +133,145 @@
     "reset": "Reset",
     "apply": "Show results",
     "close": "Close filters"
+  },
+  "Auth": {
+    "title": "Sign in",
+    "intro": "No password: we email you a link and a code.",
+    "emailLabel": "Email address",
+    "sendLink": "Send me a link",
+    "sending": "Sending…",
+    "google": "Continue with Google",
+    "or": "or",
+    "checkEmail": "Check your email",
+    "sentTo": "We sent a link and a code to {email}. Open the link, or type the code here.",
+    "codeLabel": "6-digit code",
+    "verify": "Verify",
+    "verifying": "Checking…",
+    "otherEmail": "Use another address",
+    "resend": "Send the email again",
+    "privacy": "We only ask for your email. No ads, no tracking.",
+    "invalidEmail": "Invalid email address.",
+    "invalidCode": "Wrong or expired code.",
+    "tooMany": "Too many attempts. Try again in a few minutes.",
+    "genericError": "Something went wrong. Please try again.",
+    "callbackWorking": "Signing you in…",
+    "callbackFailed": "This link has expired or was already used. Ask for a new one, or use the code you received.",
+    "signOut": "Sign out",
+    "requiredToAdd": "Sign in to add a place.",
+    "account": "My account"
+  },
+  "Profile": {
+    "title": "My profile",
+    "welcome": "Welcome! Choose how others see you.",
+    "email": "Email",
+    "displayName": "Display name (optional)",
+    "displayNameHint": "Leave empty to appear as “{fallback}”.",
+    "displayNameInvalid": "60 characters at most, no links.",
+    "volunteerName": "Volunteer #{number}",
+    "language": "Preferred language",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "saveError": "Could not save. Please try again.",
+    "contributions": "{count, plural, =0 {No accepted contributions yet} one {# accepted contribution} other {# accepted contributions}}",
+    "myPlaces": "Places I added",
+    "noPlaces": "You haven’t added a place yet.",
+    "loadError": "Your profile could not be loaded. Sign out, then sign in again."
+  },
+  "Add": {
+    "title": "Add a place",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "location": "Location",
+      "basics": "Basics",
+      "facilities": "Facilities",
+      "details": "Directions"
+    },
+    "next": "Next",
+    "back": "Back",
+    "save": "Save the place",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "draftRestored": "Draft restored.",
+    "startOver": "Start over",
+    "location": {
+      "help": "Move the map so the pin sits right on the entrance.",
+      "useMine": "Use my location",
+      "pin": "Place location",
+      "address": "Address (optional)",
+      "addressHint": "Suggested from the location; you can edit it.",
+      "city": "City"
+    },
+    "duplicates": {
+      "title": "Is this place already on the map?",
+      "body": "These places of the same type are within 50 m:",
+      "open": "View",
+      "continue": "No, it’s a different place"
+    },
+    "basics": {
+      "name": "Name of the place",
+      "namePlaceholder": "e.g. Bosphorus Restaurant – prayer room",
+      "category": "Type of place",
+      "notPrivateHome": "This is not a private home",
+      "notPrivateHomeHint": "Private homes are never published, for everyone’s safety."
+    },
+    "facilities": {
+      "wudu": "Wudu",
+      "women": "Women’s area",
+      "capacity": "Capacity (at the same time)",
+      "hours": "Opening hours",
+      "unknown": "I don’t know"
+    },
+    "hours": {
+      "custom": "Day by day",
+      "closed": "Closed",
+      "addRange": "Add a time range",
+      "removeRange": "Remove this time range",
+      "opens": "Opens",
+      "closes": "Closes",
+      "copyToAll": "Copy Monday to every day",
+      "overnightHint": "A closing time before the opening time means “after midnight”."
+    },
+    "details": {
+      "directions": "How to get in (optional)",
+      "directionsPlaceholder": "e.g. Downstairs, door on the right. Ask the waiter.",
+      "inLanguage": "In {language}",
+      "otherLanguages": "Add in another language",
+      "notes": "Notes (optional)",
+      "photosLater": "Adding photos is coming soon."
+    },
+    "validation": {
+      "nameLength": "Between 2 and 120 characters.",
+      "categoryRequired": "Choose a type of place.",
+      "notPrivateHomeRequired": "Tick this box to continue.",
+      "tooLong": "{max} characters at most.",
+      "noLinks": "Links aren’t allowed.",
+      "hoursInvalid": "Each range needs different opening and closing times."
+    },
+    "thanks": {
+      "title": "May Allah reward you!",
+      "body": "The place is already on the map as “unverified”. It becomes verified as others confirm it.",
+      "viewPlace": "See it on the map",
+      "addAnother": "Add another place"
+    }
+  },
+  "AddErrors": {
+    "rate_limited": "You’ve reached today’s limit for new places. Thank you, come back tomorrow!",
+    "contains_link": "Links aren’t allowed in the text.",
+    "muted": "Your account is temporarily restricted.",
+    "private_home_not_confirmed": "Confirm that this is not a private home.",
+    "invalid_location": "Invalid location.",
+    "not_authenticated": "Your session expired. Please sign in again.",
+    "generic": "Saving failed. Your draft is kept; please try again."
+  },
+  "Search": {
+    "label": "Search",
+    "placeholder": "Place or address",
+    "places": "Places",
+    "addresses": "Addresses",
+    "noResults": "No results.",
+    "searching": "Searching…",
+    "clear": "Clear search",
+    "attribution": "Addresses © OpenStreetMap"
   }
 }

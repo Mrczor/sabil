@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   LocateFixed,
+  Plus,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -12,10 +13,12 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FiltersDialog } from "@/components/filters/filters-dialog";
-import { LocaleSwitcher } from "@/components/locale-switcher";
+import { AccountButton } from "@/components/auth/account-button";
+import { LocaleSelect } from "@/components/locale-switcher";
 import { PlaceCard } from "@/components/places/place-card";
 import { PlaceList, type ListedPlace } from "@/components/places/place-list";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import { APP_NAME } from "@/lib/constants";
 import {
   distanceMeters,
@@ -27,6 +30,7 @@ import {
 import { fetchPlaceDetail, fetchPlacesInBbox } from "@/lib/places/api";
 import { countActiveFilters } from "@/lib/places/filters";
 import { cn } from "@/lib/utils";
+import { SearchBox } from "./search-box";
 import { useHomeState } from "./use-home-state";
 
 // MapLibre needs the browser (WebGL), so it is never rendered at build time.
@@ -51,6 +55,7 @@ export function HomeScreen() {
   const tList = useTranslations("List");
   const tFilters = useTranslations("Filters");
   const tDetail = useTranslations("PlaceDetail");
+  const tAdd = useTranslations("Add");
   const { filters, setFilters, selectedId, setSelectedId } = useHomeState();
 
   const [bbox, setBbox] = useState<Bbox | null>(null);
@@ -144,6 +149,19 @@ export function HomeScreen() {
 
   const activeFilters = countActiveFilters(filters);
   const selected = selectedId ? detailQuery.data : undefined;
+
+  // A place opened from a link (?place=…) may be outside the current view: go there once.
+  const [focusedFromLink, setFocusedFromLink] = useState<string | null>(null);
+  if (selected && focusedFromLink !== selected.id) {
+    setFocusedFromLink(selected.id);
+    if (!pins.some((p) => p.id === selected.id)) {
+      setFocus((prev) => ({
+        point: selected,
+        zoom: 16,
+        key: (prev?.key ?? 0) + 1,
+      }));
+    }
+  }
   const selectedDistance =
     selected && userLocation
       ? distanceMeters(userLocation, selected)
@@ -173,26 +191,40 @@ export function HomeScreen() {
         )}
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2 p-3">
-          <div className="pointer-events-auto flex items-center justify-between gap-2">
-            <span className="rounded-full bg-background/95 px-4 py-2.5 text-sm font-semibold shadow-md">
-              {APP_NAME}
-            </span>
-            <div className="flex items-center gap-2">
-              <Button
-                variant={activeFilters > 0 ? "default" : "outline"}
-                className="h-11 rounded-full px-4 shadow-md"
-                onClick={() => setFiltersOpen(true)}
-                aria-haspopup="dialog"
-              >
-                <SlidersHorizontal aria-hidden="true" />
-                {activeFilters > 0
+          <div className="pointer-events-auto flex items-center gap-2">
+            <SearchBox
+              onSelectPlace={(id, point) => {
+                setSelectedId(id);
+                setFocus({ point, zoom: 16, key: Date.now() });
+              }}
+              onSelectAddress={(point) =>
+                setFocus({ point, zoom: 17, key: Date.now() })
+              }
+            />
+            <Button
+              variant={activeFilters > 0 ? "default" : "outline"}
+              size="icon-lg"
+              className="relative size-11 shrink-0 rounded-full shadow-md"
+              onClick={() => setFiltersOpen(true)}
+              aria-haspopup="dialog"
+              aria-label={
+                activeFilters > 0
                   ? tFilters("buttonCount", { count: activeFilters })
-                  : tFilters("button")}
-              </Button>
-              <div className="rounded-full bg-background/95 shadow-md">
-                <LocaleSwitcher variant="compact" />
-              </div>
-            </div>
+                  : tFilters("button")
+              }
+            >
+              <SlidersHorizontal aria-hidden="true" />
+              {activeFilters > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -end-1 -top-1 flex size-5 items-center justify-center rounded-full border bg-background text-[10px] font-bold text-primary"
+                >
+                  {activeFilters}
+                </span>
+              )}
+            </Button>
+            <LocaleSelect className="shrink-0 shadow-md" />
+            <AccountButton />
           </div>
           {notice && (
             <div
@@ -221,14 +253,29 @@ export function HomeScreen() {
           )}
         </div>
 
-        <Button
-          variant="outline"
-          className="absolute end-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 h-11 rounded-full px-4 shadow-md md:bottom-6"
-          onClick={() => locate(false)}
-        >
-          <LocateFixed aria-hidden="true" />
-          {tMap("myLocation")}
-        </Button>
+        {/* Main actions in the lower half, above the sheet (SPEC 8.2, 13). */}
+        <div className="absolute end-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-end gap-2 md:bottom-6">
+          <Button
+            variant="outline"
+            size="icon-lg"
+            className="size-11 rounded-full bg-background shadow-md"
+            onClick={() => locate(false)}
+            aria-label={tMap("myLocation")}
+            title={tMap("myLocation")}
+          >
+            <LocateFixed aria-hidden="true" />
+          </Button>
+          <Link
+            href="/add"
+            className={cn(
+              buttonVariants(),
+              "h-12 rounded-full px-5 text-base shadow-lg",
+            )}
+          >
+            <Plus aria-hidden="true" />
+            {tAdd("title")}
+          </Link>
+        </div>
       </div>
 
       {/* Bottom sheet on phones, side panel on larger screens */}

@@ -53,7 +53,7 @@ Bu ilkeler her teknik kararda önceliklidir:
 | Stil | **Tailwind CSS** + **shadcn/ui** bileşenleri | Mobil öncelikli |
 | Harita | **MapLibre GL JS** (`react-map-gl/maplibre`) + **OpenFreeMap** vektör karoları | API anahtarı yok, ücretsiz. Karo URL'si `.env`'den okunur ki ileride değiştirilebilsin |
 | Veritabanı | **Supabase** (PostgreSQL + **PostGIS**), **AB bölgesi (Frankfurt)** | GDPR |
-| Kimlik doğrulama | Supabase Auth: **e-posta sihirli bağlantı (magic link)**, **Google**, **Apple** | Şifre yok |
+| Kimlik doğrulama | Supabase Auth: **e-posta sihirli bağlantı (magic link) + 6 haneli kod**, **Google**, **Apple** (Faz 9) | Şifre yok |
 | Dosya depolama | Supabase Storage | Fotoğraflar |
 | Çok dillilik | **next-intl** | FR (varsayılan), TR, EN. RTL'ye hazır yapı (ileride Arapça) |
 | Namaz vakitleri | **adhan** (npm, adhan-js) | Tamamen cihazda hesaplanır, sunucu yok |
@@ -353,7 +353,7 @@ Ardından sırasıyla:
 1. **Konum:** Harita kullanıcının konumunda açılır, iğne sürüklenir. Mükerrer kontrolü (6.1) burada yapılır.
 2. **Temel bilgiler:** Ad, kategori (büyük simgeli kartlar), "özel ev değildir" onayı.
 3. **Olanaklar:** Abdest, kadınlar bölümü, kapasite (büyük seçim butonları; "Bilmiyorum" her zaman seçenek), saatler (7/24 / gün gün / bilmiyorum).
-4. **Tarif ve fotoğraf (isteğe bağlı):** Giriş tarifi, fotoğraf. "Kaydet" → teşekkür ekranı: "Allah razı olsun! Yerin doğrulanınca haber vereceğiz."
+4. **Tarif ve fotoğraf (isteğe bağlı):** Giriş tarifi, fotoğraf (Faz 4). "Kaydet" → teşekkür ekranı: "Allah razı olsun! Yer haritada şimdiden 'doğrulanmamış' olarak görünüyor. Başkaları onayladıkça doğrulanacak." (Bildirim olmadığı için "haber vereceğiz" sözü verilmez; karar: 30 Kasım 2026.)
 - Taslak her adımda IndexedDB'ye kaydedilir. Bağlantı koparsa veri kaybolmaz ve çevrimiçi olunca gönderilir (Bölüm 10).
 
 ### 8.6 Profil
@@ -469,12 +469,15 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 - ✅ Kabul: Telefonda harita açılır, yer seçilir, kart görünür, filtreler çalışır.
 
 **Faz 2 – Giriş ve yer ekleme**
-- Sihirli bağlantı + Google + Apple girişi, profil oluşturma, ekleme sihirbazı, mükerrer kontrolü, hız sınırları.
+- Sihirli bağlantı (e-postada bağlantı + 6 haneli kod) + Google girişi, profil oluşturma, ekleme sihirbazı, mükerrer kontrolü, hız sınırları.
+- **Apple girişi Faz 9'a ertelendi** (karar: 30 Kasım 2026). Apple Developer üyeliği yıllık 99 $ ve zaten mağaza sürümü için gerekecek. Kod Apple'a hazır tutulur.
+- Fotoğraf ekleme adımı Faz 4'te sihirbaza eklenir.
 - Ana ekrandaki arama kutusu ve "+ Yer ekle" butonu (8.2), adres önerisi (9.4).
 - ✅ Kabul: Yeni üye yer ekler, yer "doğrulanmamış" olarak hemen görünür.
 
 **Faz 3 – Doğrulama, puan, düzenleme, şikayet**
 - Bölüm 6'nın tamamı (pg_cron işleri dahil), revizyon geçmişi, güvenilir üye hesabı.
+- Profilde **Hesabımı sil** ve **Verilerimi indir** (8.6, GDPR). Eklenen yerler kalır, "Gönüllü" olarak anonimleşir.
 - ✅ Kabul: 3 farklı test kullanıcısı doğrulayınca yer "doğrulandı" olur. 2 "artık değil" bildirimi gelince "kapanmış olabilir" olur. Bu senaryolar Playwright ile otomatik test edilir.
 
 **Faz 4 – Fotoğraflar ve moderasyon paneli**
@@ -501,6 +504,7 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 
 **Faz 9 – Mağaza uygulamaları (sonra)**
 - Capacitor ile iOS/Android sarmalayıcı, yerel konum izni, mağaza görselleri.
+- Apple ile giriş (Faz 2'den ertelendi; Apple Developer üyeliği gerekir).
 
 ---
 

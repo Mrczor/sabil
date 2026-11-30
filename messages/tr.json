@@ -133,5 +133,145 @@
     "reset": "Sıfırla",
     "apply": "Sonuçları göster",
     "close": "Filtreleri kapat"
+  },
+  "Auth": {
+    "title": "Giriş yap",
+    "intro": "Şifre yok: e-postana bir bağlantı ve bir kod göndeririz.",
+    "emailLabel": "E-posta adresi",
+    "sendLink": "Bağlantıyı gönder",
+    "sending": "Gönderiliyor…",
+    "google": "Google ile devam et",
+    "or": "veya",
+    "checkEmail": "E-postanı kontrol et",
+    "sentTo": "{email} adresine bir bağlantı ve kod gönderdik. Bağlantıyı aç ya da kodu buraya yaz.",
+    "codeLabel": "6 haneli kod",
+    "verify": "Doğrula",
+    "verifying": "Doğrulanıyor…",
+    "otherEmail": "Başka bir adres kullan",
+    "resend": "E-postayı tekrar gönder",
+    "privacy": "Yalnızca e-postanı istiyoruz. Reklam yok, takip yok.",
+    "invalidEmail": "Geçersiz e-posta adresi.",
+    "invalidCode": "Kod yanlış veya süresi dolmuş.",
+    "tooMany": "Çok fazla deneme. Birkaç dakika sonra tekrar dene.",
+    "genericError": "Bir hata oluştu. Tekrar dene.",
+    "callbackWorking": "Giriş yapılıyor…",
+    "callbackFailed": "Bu bağlantının süresi dolmuş veya kullanılmış. Yenisini iste ya da gelen kodu kullan.",
+    "signOut": "Çıkış yap",
+    "requiredToAdd": "Yer eklemek için giriş yap.",
+    "account": "Hesabım"
+  },
+  "Profile": {
+    "title": "Profilim",
+    "welcome": "Hoş geldin! Başkalarına nasıl görüneceğini seç.",
+    "email": "E-posta",
+    "displayName": "Görünen ad (isteğe bağlı)",
+    "displayNameHint": "Boş bırakırsan “{fallback}” olarak görünürsün.",
+    "displayNameInvalid": "En fazla 60 karakter, bağlantısız.",
+    "volunteerName": "Gönüllü #{number}",
+    "language": "Tercih edilen dil",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Kaydedildi.",
+    "saveError": "Kaydedilemedi. Tekrar dene.",
+    "contributions": "{count, plural, =0 {Henüz kabul edilen katkı yok} other {# kabul edilen katkı}}",
+    "myPlaces": "Eklediğim yerler",
+    "noPlaces": "Henüz yer eklemedin.",
+    "loadError": "Profilin yüklenemedi. Çıkış yapıp tekrar giriş yap."
+  },
+  "Add": {
+    "title": "Yer ekle",
+    "stepOf": "Adım {current}/{total}",
+    "steps": {
+      "location": "Konum",
+      "basics": "Temel bilgiler",
+      "facilities": "Olanaklar",
+      "details": "Giriş tarifi"
+    },
+    "next": "İleri",
+    "back": "Geri",
+    "save": "Yeri kaydet",
+    "saving": "Kaydediliyor…",
+    "cancel": "Vazgeç",
+    "draftRestored": "Taslak geri yüklendi.",
+    "startOver": "Baştan başla",
+    "location": {
+      "help": "Haritayı kaydırarak iğneyi tam girişin üstüne getir.",
+      "useMine": "Konumumu kullan",
+      "pin": "Yerin konumu",
+      "address": "Adres (isteğe bağlı)",
+      "addressHint": "Konumdan önerildi, düzeltebilirsin.",
+      "city": "Şehir"
+    },
+    "duplicates": {
+      "title": "Bu yer zaten ekli mi?",
+      "body": "50 m içinde aynı türde şu yerler var:",
+      "open": "Gör",
+      "continue": "Hayır, bu başka bir yer"
+    },
+    "basics": {
+      "name": "Yerin adı",
+      "namePlaceholder": "Ör. Boğaziçi Restoranı – mescit",
+      "category": "Yer türü",
+      "notPrivateHome": "Burası özel bir ev değildir",
+      "notPrivateHomeHint": "Herkesin güvenliği için özel evler asla yayınlanmaz."
+    },
+    "facilities": {
+      "wudu": "Abdest imkânı",
+      "women": "Kadınlar bölümü",
+      "capacity": "Kapasite (aynı anda)",
+      "hours": "Açılış saatleri",
+      "unknown": "Bilmiyorum"
+    },
+    "hours": {
+      "custom": "Gün gün",
+      "closed": "Kapalı",
+      "addRange": "Aralık ekle",
+      "removeRange": "Bu aralığı sil",
+      "opens": "Açılış",
+      "closes": "Kapanış",
+      "copyToAll": "Pazartesiyi tüm günlere uygula",
+      "overnightHint": "Kapanış açılıştan önceyse gece yarısını geçer."
+    },
+    "details": {
+      "directions": "Giriş tarifi (isteğe bağlı)",
+      "directionsPlaceholder": "Ör. Restoranın alt katı, sağdaki kapı. Garsona sorun.",
+      "inLanguage": "{language} dilinde",
+      "otherLanguages": "Başka bir dilde ekle",
+      "notes": "Notlar (isteğe bağlı)",
+      "photosLater": "Fotoğraf ekleme yakında geliyor."
+    },
+    "validation": {
+      "nameLength": "2 ile 120 karakter arası.",
+      "categoryRequired": "Bir yer türü seç.",
+      "notPrivateHomeRequired": "Devam etmek için bu kutuyu işaretle.",
+      "tooLong": "En fazla {max} karakter.",
+      "noLinks": "Bağlantı (link) eklenemez.",
+      "hoursInvalid": "Her aralıkta açılış ve kapanış farklı olmalı."
+    },
+    "thanks": {
+      "title": "Allah razı olsun!",
+      "body": "Yer haritada şimdiden “doğrulanmamış” olarak görünüyor. Başkaları onayladıkça doğrulanacak.",
+      "viewPlace": "Yeri haritada gör",
+      "addAnother": "Başka bir yer ekle"
+    }
+  },
+  "AddErrors": {
+    "rate_limited": "Bugünlük ekleme sınırına ulaştın. Yardımın için teşekkürler, yarın tekrar dene!",
+    "contains_link": "Metinlerde bağlantı (link) olamaz.",
+    "muted": "Hesabın geçici olarak kısıtlandı.",
+    "private_home_not_confirmed": "Burasının özel bir ev olmadığını onayla.",
+    "invalid_location": "Geçersiz konum.",
+    "not_authenticated": "Oturumun sona erdi. Tekrar giriş yap.",
+    "generic": "Kaydedilemedi. Taslağın duruyor, tekrar dene."
+  },
+  "Search": {
+    "label": "Ara",
+    "placeholder": "Yer veya adres",
+    "places": "Yerler",
+    "addresses": "Adresler",
+    "noResults": "Sonuç yok.",
+    "searching": "Aranıyor…",
+    "clear": "Aramayı temizle",
+    "attribution": "Adresler © OpenStreetMap"
   }
 }

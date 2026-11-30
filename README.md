@@ -27,6 +27,10 @@ pnpm dev               # http://localhost:3000 → redirects to /fr, /tr or /en
 
 The seed (`supabase/seed.sql`) adds 18 **fictional** places around Strasbourg and Kehl, all marked "(démo)".
 Local Supabase Studio (database browser): http://127.0.0.1:54323
+Local Mailpit (every sign-in email lands here, nothing is really sent): http://127.0.0.1:54324
+Sign-in setup (email, Google): [`docs/AUTH.md`](docs/AUTH.md)
+
+After pulling new migrations, run `pnpm supabase db reset` (re-applies migrations + seed; local data is lost).
 
 ## Commands
 

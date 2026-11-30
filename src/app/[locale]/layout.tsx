@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { QueryProvider } from "@/components/providers";
+import { AuthProvider } from "@/lib/auth/auth-provider";
 import { routing } from "@/i18n/routing";
 import { inter } from "@/lib/fonts";
 import { getDirection } from "@/lib/locale";
@@ -40,7 +41,9 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
-          <QueryProvider>{children}</QueryProvider>
+          <QueryProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </QueryProvider>
         </NextIntlClientProvider>
       </body>
     </html>
