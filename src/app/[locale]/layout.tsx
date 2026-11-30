@@ -7,7 +7,7 @@ import { OfflineSync } from "@/components/pwa/offline";
 import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
 import { AuthProvider } from "@/lib/auth/auth-provider";
 import { routing } from "@/i18n/routing";
-import { inter } from "@/lib/fonts";
+import { amiri, inter } from "@/lib/fonts";
 import { getDirection } from "@/lib/locale";
 
 export const dynamicParams = false;
@@ -48,7 +48,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={getDirection(locale)}
-      className={`${inter.variable} h-full antialiased`}
+      className={`${inter.variable} ${amiri.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

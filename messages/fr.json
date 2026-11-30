@@ -135,7 +135,10 @@
     "close": "Fermer les filtres",
     "reachable": "Accessible avant la fin du temps de prière",
     "reachableHint": "À pied, d’après la distance à vol d’oiseau.",
-    "reachableNone": "Pas de prière en cours : ce filtre ne s’applique pas."
+    "reachableNone": "Pas de prière en cours : ce filtre ne s’applique pas.",
+    "chips": {
+      "label": "Filtres rapides"
+    }
   },
   "Auth": {
     "title": "Se connecter",
@@ -514,5 +517,13 @@
     "queuedVote": "Hors ligne : votre avis sera envoyé dès le retour du réseau.",
     "queuedRating": "Hors ligne : votre note sera envoyée dès le retour du réseau.",
     "notSaved": "Ce lieu n’a pas été consulté sur cet appareil : il n’est pas disponible hors ligne."
+  },
+  "Menu": {
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "title": "Menu",
+    "tagline": "Trouver un lieu pour prier, près de vous.",
+    "promise": "Gratuit, sans publicité, sans pistage.",
+    "map": "Carte"
   }
 }

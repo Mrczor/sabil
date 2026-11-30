@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import tr from "../../messages/tr.json";
+import { openPlaceList } from "./helpers";
 
 // Needs the local Supabase stack with supabase/seed.sql (see README).
 const messages = { fr, tr, en } as const;
@@ -10,17 +11,22 @@ const GRANDE_MOSQUEE = "Grande Mosquée de démo – Heyritz";
 const KRUTENAU = "Espace de travail partagé de démo – Krutenau"; // unverified
 const MEDINA = "Café de démo Médina – Petite France"; // maybe_closed
 
-async function openList(
+function openList(page: Page, m: (typeof messages)[keyof typeof messages]) {
+  return openPlaceList(page, m.List.title);
+}
+
+/** Opens the side menu and picks a language there. */
+async function switchLanguage(
   page: Page,
   m: (typeof messages)[keyof typeof messages],
+  target: keyof typeof messages,
 ) {
-  const toggle = page.getByRole("button", { name: new RegExp(m.List.title) });
-  await expect(toggle).toBeVisible();
-  if ((await toggle.getAttribute("aria-expanded")) === "false")
-    await toggle.click();
-  const list = page.getByRole("list", { name: m.List.title });
-  await expect(list).toBeVisible();
-  return list;
+  await page.getByRole("button", { name: m.Menu.open }).click();
+  const menu = page.getByRole("dialog", { name: m.Menu.title });
+  await expect(menu).toBeVisible();
+  await menu
+    .getByRole("link", { name: m.LocaleSwitcher.names[target] })
+    .click();
 }
 
 for (const [locale, m] of Object.entries(messages)) {
@@ -115,10 +121,33 @@ test("filters update the list and the URL, and survive a reload", async ({
 
 test("changing language keeps the filters", async ({ page }) => {
   await page.goto("/fr?verified=1");
-  await page
-    .getByRole("combobox", { name: fr.LocaleSwitcher.label })
-    .selectOption("tr");
+  await switchLanguage(page, fr, "tr");
   await expect(page).toHaveURL(/\/tr\?verified=1$/);
+});
+
+test("the side menu links to every page and closes with Escape", async ({
+  page,
+}) => {
+  await page.goto("/tr");
+  const open = page.getByRole("button", { name: tr.Menu.open });
+  await open.click();
+  const menu = page.getByRole("dialog", { name: tr.Menu.title });
+  await expect(menu).toBeVisible();
+  for (const name of [
+    tr.Menu.map,
+    tr.Prayer.title,
+    tr.Add.title,
+    tr.Auth.title,
+  ]) {
+    await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
+  }
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(open).toHaveAttribute("aria-expanded", "false");
+
+  await open.click();
+  await menu.getByRole("link", { name: tr.Prayer.title }).click();
+  await expect(page).toHaveURL(/\/tr\/prayer-times$/);
 });
 
 test("place detail page is pre-rendered", async ({ page }) => {
@@ -163,8 +192,8 @@ test("touch targets in the top bar are at least 44px", async ({ page }) => {
   await page.goto("/en");
   const targets = [
     page.getByRole("combobox", { name: en.Search.label }),
+    page.getByRole("button", { name: en.Menu.open }),
     page.getByRole("button", { name: en.Filters.button }),
-    page.getByRole("combobox", { name: en.LocaleSwitcher.label }),
     page.getByRole("link", { name: en.Auth.title }),
     page.getByRole("link", { name: en.Add.title }),
     page.getByRole("button", { name: en.Map.myLocation }),
@@ -197,9 +226,7 @@ test.describe("root redirect", () => {
 
   test("/ prefers the language picked by hand", async ({ page }) => {
     await page.goto("/tr");
-    await page
-      .getByRole("combobox", { name: tr.LocaleSwitcher.label })
-      .selectOption("en");
+    await switchLanguage(page, tr, "en");
     await expect(page).toHaveURL(/\/en$/);
     await page.goto("/");
     await expect(page).toHaveURL(/\/en$/);

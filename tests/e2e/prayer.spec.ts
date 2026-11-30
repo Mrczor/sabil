@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import fr from "../../messages/fr.json";
 import tr from "../../messages/tr.json";
+import { openPlaceList } from "./helpers";
 
 // 1 Dec 2026 in Strasbourg, UOIF as computed by the app: dhuhr 12:18, asr 14:17, isha 17:51
 // (aladhan.com gives asr 14:18; the unit tests allow ±2 minutes against that reference).
@@ -42,9 +43,11 @@ test("the map shows the next prayer and suggests reachable places when time runs
 }) => {
   await page.clock.setFixedTime(DHUHR_ENDS_SOON);
   await page.goto("/fr");
-  await expect(
-    page.getByRole("link", { name: new RegExp(fr.Prayer.stripLabel) }),
-  ).toContainText(`${fr.Prayer.names.asr} – 14:17`);
+  // Only the time is shown; the full sentence is the link's accessible name.
+  const next = page.getByRole("link", {
+    name: new RegExp(`${fr.Prayer.stripLabel}: ${fr.Prayer.names.asr} – 14:17`),
+  });
+  await expect(next).toHaveText("14:17");
   await expect(
     page.getByText("Le temps de Dhohr se termine dans 5 min."),
   ).toBeVisible();
@@ -52,9 +55,7 @@ test("the map shows the next prayer and suggests reachable places when time runs
   await page.getByRole("button", { name: fr.Prayer.showReachable }).click();
   await expect(page).toHaveURL(/reach=1/);
   // ~310 m walkable in 5 minutes from the map centre: the mosque 620 m away is out.
-  const toggle = page.getByRole("button", { name: new RegExp(fr.List.title) });
-  if ((await toggle.getAttribute("aria-expanded")) === "false")
-    await toggle.click();
+  await openPlaceList(page, fr.List.title);
   await expect(page.getByText("Grande Mosquée de démo – Heyritz")).toHaveCount(
     0,
   );

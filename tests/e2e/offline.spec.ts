@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import fr from "../../messages/fr.json";
-import { adminClient, signIn } from "./helpers";
+import { adminClient, openPlaceList, signIn } from "./helpers";
 
 // Phase 6 acceptance (SPEC 14): in airplane mode the last area's list and cards open,
 // and a place added offline is sent once the connection is back.
@@ -24,11 +24,8 @@ async function waitForServiceWorker(page: Page) {
   });
 }
 
-async function openList(page: Page) {
-  const toggle = page.getByRole("button", { name: new RegExp(fr.List.title) });
-  if ((await toggle.getAttribute("aria-expanded")) === "false")
-    await toggle.click();
-  return page.getByRole("list", { name: fr.List.title });
+function openList(page: Page) {
+  return openPlaceList(page, fr.List.title);
 }
 
 test("airplane mode: the last area's list and an opened card still work", async ({

@@ -4,9 +4,9 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
   ChevronDown,
   ChevronUp,
+  List,
   LocateFixed,
   Plus,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -14,7 +14,6 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FiltersDialog } from "@/components/filters/filters-dialog";
 import { AccountButton } from "@/components/auth/account-button";
-import { LocaleSelect } from "@/components/locale-switcher";
 import { PlaceCard } from "@/components/places/place-card";
 import { PlaceList, type ListedPlace } from "@/components/places/place-list";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -32,9 +31,15 @@ import { countActiveFilters } from "@/lib/places/filters";
 import { cn } from "@/lib/utils";
 import { SearchBox } from "./search-box";
 import { useHomeState } from "./use-home-state";
+import { LogoMark, Wordmark } from "@/components/brand/logo";
+import { AppMenu } from "./app-menu";
+import { chipClass, chipOff, chipOn, QuickFilters } from "./quick-filters";
 import { InstallPrompt } from "@/components/pwa/install-prompt";
 import { OfflineBanner } from "@/components/pwa/offline";
-import { NextPrayerStrip } from "@/components/prayer/next-prayer-strip";
+import {
+  NextPrayerTime,
+  PrayerEndsSoon,
+} from "@/components/prayer/next-prayer-strip";
 import { usePrayerPreferences } from "@/lib/prayer/settings";
 import {
   minutesBetween,
@@ -66,6 +71,7 @@ export function HomeScreen() {
   const tFilters = useTranslations("Filters");
   const tDetail = useTranslations("PlaceDetail");
   const tAdd = useTranslations("Add");
+  const tMenu = useTranslations("Menu");
   const { filters, setFilters, selectedId, setSelectedId } = useHomeState();
 
   const [bbox, setBbox] = useState<Bbox | null>(null);
@@ -80,6 +86,7 @@ export function HomeScreen() {
   const [mapAvailable, setMapAvailable] = useState(true);
   const [sheetExpanded, setSheetExpanded] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const queryBbox = mapAvailable ? bbox : FALLBACK_BBOX;
   const rounded = queryBbox ? roundBbox(queryBbox) : null;
@@ -192,12 +199,12 @@ export function HomeScreen() {
       : undefined;
 
   return (
-    <div className="relative h-dvh overflow-hidden md:grid md:grid-cols-[400px_1fr]">
+    <div className="relative h-dvh overflow-hidden">
       <h1 className="sr-only">{APP_NAME}</h1>
 
-      {/* Map area */}
+      {/* The map fills the whole screen; everything else floats on it. */}
       <div
-        className="absolute inset-0 md:relative md:order-2"
+        className="absolute inset-0"
         role="region"
         aria-label={tMap("label")}
       >
@@ -214,90 +221,12 @@ export function HomeScreen() {
           />
         )}
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2 p-3">
-          <div className="pointer-events-auto flex items-center gap-2">
-            <SearchBox
-              onSelectPlace={(id, point) => {
-                setSelectedId(id);
-                setFocus({ point, zoom: 16, key: Date.now() });
-              }}
-              onSelectAddress={(point) =>
-                setFocus({ point, zoom: 17, key: Date.now() })
-              }
-            />
-            <Button
-              variant={activeFilters > 0 ? "default" : "outline"}
-              size="icon-lg"
-              className="relative size-11 shrink-0 rounded-full shadow-md"
-              onClick={() => setFiltersOpen(true)}
-              aria-haspopup="dialog"
-              aria-label={
-                activeFilters > 0
-                  ? tFilters("buttonCount", { count: activeFilters })
-                  : tFilters("button")
-              }
-            >
-              <SlidersHorizontal aria-hidden="true" />
-              {activeFilters > 0 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -end-1 -top-1 flex size-5 items-center justify-center rounded-full border bg-background text-[10px] font-bold text-primary"
-                >
-                  {activeFilters}
-                </span>
-              )}
-            </Button>
-            <LocaleSelect className="shrink-0 shadow-md" />
-            <AccountButton />
-          </div>
-          <OfflineBanner className="self-start" />
-          <NextPrayerStrip
-            point={userLocation}
-            reachableActive={filters.reachable}
-            onShowReachable={() => setFilters({ ...filters, reachable: true })}
-          />
-          {filters.reachable && now && minutesLeft === null && (
-            <p
-              role="status"
-              className="pointer-events-auto self-start rounded-xl bg-background/95 px-4 py-2 text-sm shadow-md"
-            >
-              {tFilters("reachableNone")}
-            </p>
-          )}
-          <InstallPrompt />
-          {notice && (
-            <div
-              role="status"
-              className="pointer-events-auto flex items-center justify-between gap-2 rounded-xl bg-background/95 px-4 py-2 text-sm shadow-md"
-            >
-              <span>{notice}</span>
-              <Button
-                variant="ghost"
-                size="icon-lg"
-                className="size-11 shrink-0"
-                onClick={() => setNotice(null)}
-                aria-label={tMap("dismiss")}
-              >
-                <X />
-              </Button>
-            </div>
-          )}
-          {pins.length >= MAX_PINS && (
-            <p
-              role="status"
-              className="self-center rounded-full bg-background/95 px-4 py-2 text-sm shadow-md"
-            >
-              {tMap("tooMany")}
-            </p>
-          )}
-        </div>
-
         {/* Main actions in the lower half, above the sheet (SPEC 8.2, 13). */}
-        <div className="absolute end-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-end gap-2 md:bottom-6">
+        <div className="absolute end-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-end gap-3 md:end-4 md:bottom-8">
           <Button
             variant="outline"
             size="icon-lg"
-            className="size-11 rounded-full bg-background shadow-md"
+            className="size-12 rounded-full bg-background shadow-md"
             onClick={() => locate(false)}
             aria-label={tMap("myLocation")}
             title={tMap("myLocation")}
@@ -308,7 +237,7 @@ export function HomeScreen() {
             href="/add"
             className={cn(
               buttonVariants(),
-              "h-12 rounded-full px-5 text-base shadow-lg",
+              "h-12 rounded-full ps-4 pe-5 text-base shadow-lg",
             )}
           >
             <Plus aria-hidden="true" />
@@ -317,101 +246,212 @@ export function HomeScreen() {
         </div>
       </div>
 
-      {/* Bottom sheet on phones, side panel on larger screens */}
-      <aside
-        className={cn(
-          "absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-2xl border-t bg-background shadow-[0_-8px_24px_rgba(0,0,0,0.12)]",
-          "pb-[env(safe-area-inset-bottom)] md:relative md:order-1 md:h-dvh md:rounded-none md:border-e md:border-t-0 md:pb-0 md:shadow-none",
-          selectedId ? "max-h-[85dvh]" : "max-h-[70dvh]",
-          "md:max-h-none",
+      {/* End corner: next prayer time and the account. Phones: account on the
+          search row, prayer time on the chips row. */}
+      <div className="absolute end-3 top-3 z-20 flex flex-col-reverse items-end gap-2.5 md:end-4 md:top-4 md:flex-row md:items-center md:gap-2">
+        <NextPrayerTime point={userLocation} className="md:h-12" />
+        <AccountButton className="size-12" />
+      </div>
+
+      {/* Start column: search pill, quick filters, notices and, on larger
+          screens, the floating list/card panel. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col gap-2.5 p-3 md:inset-x-auto md:start-0 md:bottom-0 md:w-[30rem] md:p-4">
+        <div className="pointer-events-auto relative me-15 flex h-12 shrink-0 items-center rounded-full bg-background p-0.5 shadow-md ring-1 ring-black/5 md:me-0">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label={tMenu("open")}
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            aria-controls="app-menu"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full ps-3 pe-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 md:pe-3"
+          >
+            <LogoMark className="size-7" />
+            <Wordmark className="hidden pt-1 text-xl md:inline" />
+          </button>
+          <span
+            aria-hidden="true"
+            className="me-1 hidden h-6 w-px bg-border md:block"
+          />
+          <SearchBox
+            embedded
+            onSelectPlace={(id, point) => {
+              setSelectedId(id);
+              setFocus({ point, zoom: 16, key: Date.now() });
+            }}
+            onSelectAddress={(point) =>
+              setFocus({ point, zoom: 17, key: Date.now() })
+            }
+          />
+        </div>
+
+        <QuickFilters
+          filters={filters}
+          onOpenAll={() => setFiltersOpen(true)}
+          className="pointer-events-auto shrink-0 self-start md:absolute md:start-full md:top-[1.125rem]"
+        >
+          {/* Larger screens: the list opens from a chip, no panel stays on the map. */}
+          <button
+            type="button"
+            aria-expanded={sheetExpanded}
+            aria-controls="place-list"
+            onClick={() => {
+              setSelectedId(null);
+              setSheetExpanded((v) => (selectedId ? true : !v));
+            }}
+            className={cn(
+              chipClass,
+              "hidden md:inline-flex",
+              sheetExpanded && !selectedId ? chipOn : chipOff,
+            )}
+          >
+            <List aria-hidden="true" className="size-4" />
+            {tList("title")}
+            <span className="text-muted-foreground tabular-nums">
+              {pinsQuery.isPending ? "…" : pins.length}
+            </span>
+          </button>
+        </QuickFilters>
+
+        <OfflineBanner className="self-start" />
+        <PrayerEndsSoon
+          point={userLocation}
+          reachableActive={filters.reachable}
+          onShowReachable={() => setFilters({ ...filters, reachable: true })}
+        />
+        {filters.reachable && now && minutesLeft === null && (
+          <p
+            role="status"
+            className="pointer-events-auto self-start rounded-xl bg-background px-4 py-2 text-sm shadow-md"
+          >
+            {tFilters("reachableNone")}
+          </p>
         )}
-      >
-        {selectedId ? (
-          <div className="overflow-y-auto px-4 pt-4 pb-6">
-            {detailQuery.isPending && (
-              <p className="text-sm text-muted-foreground">
-                {tDetail("loading")}
-              </p>
-            )}
-            {detailQuery.isError && (
-              <p className="text-sm">{tDetail("error")}</p>
-            )}
-            {detailQuery.isSuccess && !selected && (
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-sm">{tDetail("notFound")}</p>
-                <Button
-                  variant="ghost"
-                  size="icon-lg"
-                  className="size-11"
-                  onClick={() => setSelectedId(null)}
-                  aria-label={tDetail("backToMap")}
-                >
-                  <X />
-                </Button>
-              </div>
-            )}
-            {selected && (
-              <PlaceCard
-                place={selected}
-                distanceM={selectedDistance}
-                variant="sheet"
-                onClose={() => setSelectedId(null)}
-              />
-            )}
-          </div>
-        ) : (
-          <>
-            <button
-              type="button"
-              className="flex min-h-14 w-full flex-col items-center gap-1 px-4 pt-2 pb-3 md:cursor-default"
-              aria-expanded={sheetExpanded}
-              aria-controls="place-list"
-              onClick={() => setSheetExpanded((v) => !v)}
+        <InstallPrompt />
+        {notice && (
+          <div
+            role="status"
+            className="pointer-events-auto flex items-center justify-between gap-2 rounded-xl bg-background px-4 py-2 text-sm shadow-md"
+          >
+            <span>{notice}</span>
+            <Button
+              variant="ghost"
+              size="icon-lg"
+              className="size-11 shrink-0"
+              onClick={() => setNotice(null)}
+              aria-label={tMap("dismiss")}
             >
-              <span
-                aria-hidden="true"
-                className="h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden"
-              />
-              <span className="flex w-full items-center justify-between gap-2">
-                <span className="font-semibold">{tList("title")}</span>
-                <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                  {pinsQuery.isPending
-                    ? tMap("loading")
-                    : tList("count", { count: pins.length })}
-                  <span className="md:hidden">
+              <X />
+            </Button>
+          </div>
+        )}
+        {pins.length >= MAX_PINS && (
+          <p
+            role="status"
+            className="self-center rounded-full bg-background px-4 py-2 text-sm shadow-md"
+          >
+            {tMap("tooMany")}
+          </p>
+        )}
+
+        {/* Bottom sheet on phones, floating panel under the search on larger screens */}
+        <aside
+          className={cn(
+            "pointer-events-auto fixed inset-x-0 bottom-0 flex flex-col rounded-t-3xl bg-background shadow-[0_-6px_24px_rgba(15,40,38,0.14)]",
+            "pb-[env(safe-area-inset-bottom)]",
+            selectedId ? "max-h-[85dvh]" : "max-h-[70dvh]",
+            "md:static md:max-h-none md:min-h-0 md:overflow-hidden md:rounded-3xl md:pb-0 md:shadow-md md:ring-1 md:ring-black/5",
+            !selectedId && !sheetExpanded && "md:hidden",
+          )}
+        >
+          {selectedId ? (
+            <div className="min-h-0 overflow-y-auto px-4 pt-4 pb-6">
+              {detailQuery.isPending && (
+                <p className="text-sm text-muted-foreground">
+                  {tDetail("loading")}
+                </p>
+              )}
+              {detailQuery.isError && (
+                <p className="text-sm">{tDetail("error")}</p>
+              )}
+              {detailQuery.isSuccess && !selected && (
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-sm">{tDetail("notFound")}</p>
+                  <Button
+                    variant="ghost"
+                    size="icon-lg"
+                    className="size-11"
+                    onClick={() => setSelectedId(null)}
+                    aria-label={tDetail("backToMap")}
+                  >
+                    <X />
+                  </Button>
+                </div>
+              )}
+              {selected && (
+                <PlaceCard
+                  place={selected}
+                  distanceM={selectedDistance}
+                  variant="sheet"
+                  onClose={() => setSelectedId(null)}
+                />
+              )}
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="flex min-h-14 w-full shrink-0 flex-col items-center gap-1.5 rounded-t-3xl px-5 pt-2 pb-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+                aria-expanded={sheetExpanded}
+                aria-controls="place-list"
+                onClick={() => setSheetExpanded((v) => !v)}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-1 w-10 rounded-full bg-muted-foreground/30"
+                />
+                <span className="flex w-full items-center justify-between gap-2">
+                  <span className="font-semibold">{tList("title")}</span>
+                  <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    {pinsQuery.isPending
+                      ? tMap("loading")
+                      : tList("count", { count: pins.length })}
                     {sheetExpanded ? (
                       <ChevronDown aria-hidden="true" className="size-4" />
                     ) : (
                       <ChevronUp aria-hidden="true" className="size-4" />
                     )}
-                  </span>
-                  <span className="sr-only">
-                    {sheetExpanded ? tList("collapse") : tList("expand")}
+                    <span className="sr-only">
+                      {sheetExpanded ? tList("collapse") : tList("expand")}
+                    </span>
                   </span>
                 </span>
-              </span>
-            </button>
-            <div
-              id="place-list"
-              className={cn(
-                "min-h-0 flex-1 overflow-y-auto md:block",
-                !sheetExpanded && "hidden",
-              )}
-            >
-              {pinsQuery.isError ? (
-                <p className="px-4 py-6 text-center text-sm">{tMap("error")}</p>
-              ) : pinsQuery.isPending ? null : (
-                <PlaceList
-                  places={listed}
-                  onSelect={selectFromList}
-                  filtered={activeFilters > 0}
-                />
-              )}
-            </div>
-          </>
-        )}
-      </aside>
+              </button>
+              <div
+                id="place-list"
+                className={cn(
+                  "min-h-0 flex-1 overflow-y-auto border-t md:border-t-0",
+                  !sheetExpanded && "hidden",
+                )}
+              >
+                {pinsQuery.isError ? (
+                  <p className="px-4 py-6 text-center text-sm">
+                    {tMap("error")}
+                  </p>
+                ) : pinsQuery.isPending ? null : (
+                  <PlaceList
+                    places={listed}
+                    onSelect={selectFromList}
+                    filtered={activeFilters > 0}
+                  />
+                )}
+              </div>
+            </>
+          )}
+        </aside>
+      </div>
 
+      <AppMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <FiltersDialog
         open={filtersOpen}
         filters={filters}

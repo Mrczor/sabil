@@ -135,7 +135,10 @@
     "close": "Filtreleri kapat",
     "reachable": "Vakit çıkmadan ulaşılabilir",
     "reachableHint": "Yürüyerek, kuş uçuşu mesafeye göre.",
-    "reachableNone": "Şu an vakit yok: bu filtre uygulanmaz."
+    "reachableNone": "Şu an vakit yok: bu filtre uygulanmaz.",
+    "chips": {
+      "label": "Hızlı filtreler"
+    }
   },
   "Auth": {
     "title": "Giriş yap",
@@ -514,5 +517,13 @@
     "queuedVote": "Çevrimdışı: görüşün bağlantı gelince gönderilecek.",
     "queuedRating": "Çevrimdışı: puanın bağlantı gelince gönderilecek.",
     "notSaved": "Bu yere bu cihazda daha önce bakılmadı: çevrimdışı kullanılamıyor."
+  },
+  "Menu": {
+    "open": "Menüyü aç",
+    "close": "Menüyü kapat",
+    "title": "Menü",
+    "tagline": "Yakınında namaz kılacak bir yer bul.",
+    "promise": "Ücretsiz, reklamsız, takip yok.",
+    "map": "Harita"
   }
 }

@@ -133,3 +133,22 @@ export async function signInAs(
   await page.getByLabel(m.Auth.codeLabel).fill(await readCode(email));
   await page.getByRole("button", { name: m.Auth.verify }).click();
 }
+
+/**
+ * Opens the "nearby places" list (bottom sheet on phones, chip on larger
+ * screens). Retries the click: the static page can be visible a moment before
+ * React has hydrated it, and a click in that moment does nothing.
+ */
+export async function openPlaceList(page: Page, title: string) {
+  const toggle = page.getByRole("button", { name: new RegExp(title) });
+  await expect(async () => {
+    if ((await toggle.getAttribute("aria-expanded")) !== "true")
+      await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true", {
+      timeout: 1_000,
+    });
+  }).toPass({ timeout: 10_000 });
+  const list = page.getByRole("list", { name: title });
+  await expect(list).toBeVisible();
+  return list;
+}

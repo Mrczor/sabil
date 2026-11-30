@@ -51,9 +51,12 @@ type Result =
 export function SearchBox({
   onSelectPlace,
   onSelectAddress,
+  embedded = false,
 }: {
   onSelectPlace: (id: string, point: LngLat) => void;
   onSelectAddress: (point: LngLat) => void;
+  /** Inside a larger pill: no own border, and results open under the whole pill. */
+  embedded?: boolean;
 }) {
   const t = useTranslations("Search");
   const locale = useLocale();
@@ -164,47 +167,54 @@ export function SearchBox({
   };
 
   return (
-    <div className="relative min-w-0 flex-1">
-      <Search
-        aria-hidden="true"
-        className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-      />
-      <input
-        ref={inputRef}
-        type="search"
-        role="combobox"
-        aria-label={t("label")}
-        aria-expanded={showPanel}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        aria-activedescendant={
-          showPanel && active >= 0 ? optionId(active) : undefined
-        }
-        placeholder={t("placeholder")}
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          setOpen(true);
-          setActive(-1);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onKeyDown={onKeyDown}
-        className="h-11 w-full rounded-full border bg-background/95 ps-9 pe-10 text-base shadow-md outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:hidden"
-      />
-      {text && (
-        <button
-          type="button"
-          aria-label={t("clear")}
-          onClick={() => {
-            setText("");
-            inputRef.current?.focus();
+    <div className={cn("min-w-0 flex-1", !embedded && "relative")}>
+      <div className="relative">
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+        />
+        <input
+          ref={inputRef}
+          type="search"
+          role="combobox"
+          aria-label={t("label")}
+          aria-expanded={showPanel}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={
+            showPanel && active >= 0 ? optionId(active) : undefined
+          }
+          placeholder={t("placeholder")}
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            setOpen(true);
+            setActive(-1);
           }}
-          className="absolute end-0 top-0 inline-flex size-11 items-center justify-center text-muted-foreground hover:text-foreground"
-        >
-          <X aria-hidden="true" className="size-4" />
-        </button>
-      )}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
+          onKeyDown={onKeyDown}
+          className={cn(
+            "h-11 w-full ps-9 pe-10 text-base outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
+            embedded
+              ? "rounded-full bg-transparent focus-visible:bg-muted/60"
+              : "rounded-full border bg-background/95 shadow-md focus-visible:ring-3 focus-visible:ring-ring/50",
+          )}
+        />
+        {text && (
+          <button
+            type="button"
+            aria-label={t("clear")}
+            onClick={() => {
+              setText("");
+              inputRef.current?.focus();
+            }}
+            className="absolute end-0 top-0 inline-flex size-11 items-center justify-center text-muted-foreground hover:text-foreground"
+          >
+            <X aria-hidden="true" className="size-4" />
+          </button>
+        )}
+      </div>
       <div
         className={cn(
           "absolute inset-x-0 top-full z-30 mt-2 max-h-[60dvh] overflow-y-auto rounded-xl border bg-background shadow-lg",

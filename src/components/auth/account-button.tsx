@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/auth/auth-provider";
 import { cn } from "@/lib/utils";
 
 /** Round button in the top bar: profile when signed in, sign-in otherwise. */
-export function AccountButton() {
+export function AccountButton({ className }: { className?: string }) {
   const t = useTranslations("Auth");
   const { user, loading } = useAuth();
   const signedIn = !loading && user !== null;
@@ -25,6 +25,7 @@ export function AccountButton() {
           size: "icon-lg",
         }),
         "size-11 shrink-0 rounded-full shadow-md",
+        className,
       )}
     >
       {signedIn ? (

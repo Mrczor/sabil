@@ -8,11 +8,17 @@ import { useEffect } from "react";
  */
 export function ServiceWorkerRegister() {
   useEffect(() => {
-    if (
-      process.env.NODE_ENV !== "production" ||
-      !("serviceWorker" in navigator)
-    )
+    if (!("serviceWorker" in navigator)) return;
+    if (process.env.NODE_ENV !== "production") {
+      // `pnpm dev` after `pnpm start` on the same address: remove the old worker,
+      // otherwise it keeps serving the cached production pages.
+      void navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) =>
+          registrations.forEach((r) => void r.unregister()),
+        );
       return;
+    }
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
       // No service worker: the site still works, just not offline.
     });

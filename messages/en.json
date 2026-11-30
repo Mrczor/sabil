@@ -135,7 +135,10 @@
     "close": "Close filters",
     "reachable": "Reachable before the prayer time ends",
     "reachableHint": "On foot, from the straight-line distance.",
-    "reachableNone": "No prayer time right now: this filter doesn’t apply."
+    "reachableNone": "No prayer time right now: this filter doesn’t apply.",
+    "chips": {
+      "label": "Quick filters"
+    }
   },
   "Auth": {
     "title": "Sign in",
@@ -514,5 +517,13 @@
     "queuedVote": "Offline: your answer will be sent once you’re back online.",
     "queuedRating": "Offline: your rating will be sent once you’re back online.",
     "notSaved": "This place wasn’t opened on this device before: it isn’t available offline."
+  },
+  "Menu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "title": "Menu",
+    "tagline": "Find a place to pray, near you.",
+    "promise": "Free, no ads, no tracking.",
+    "map": "Map"
   }
 }
