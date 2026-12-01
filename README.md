@@ -39,21 +39,22 @@ Daily jobs (pg_cron, UTC): `sabil-recompute-trust-levels` (02:15) gives or remov
 
 ## Commands
 
-| Command                             | What it does                                                                                              |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                          | Dev server                                                                                                |
-| `pnpm build`                        | Static export to `out/` (+ `out/_headers`: security headers for Cloudflare Pages)                         |
-| `pnpm start`                        | Serves `out/` like Cloudflare Pages would, `_headers` included (port 3000)                                |
-| `pnpm lint`                         | ESLint (also blocks hard-coded UI text in JSX)                                                            |
-| `pnpm typecheck`                    | Generates route types, then `tsc --noEmit`                                                                |
-| `pnpm format` / `pnpm format:check` | Prettier                                                                                                  |
-| `pnpm test`                         | Unit tests (Vitest)                                                                                       |
-| `pnpm test:e2e`                     | End-to-end tests (Playwright, desktop + mobile), against the built static export (needs Supabase running) |
-| `pnpm test:db`                      | Database tests (pgTAP: RLS, RPCs)                                                                         |
-| `pnpm supabase start`               | Local Supabase stack (needs Docker)                                                                       |
-| `pnpm supabase db reset`            | Re-applies migrations + seed data                                                                         |
-| `pnpm icons`                        | Regenerates map pin icons after changing the category → icon mapping                                      |
-| `pnpm supabase stop`                | Stops the local stack                                                                                     |
+| Command                             | What it does                                                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                          | Dev server                                                                                                    |
+| `pnpm build`                        | Static export to `out/` (+ `out/_headers`: security headers for Cloudflare Pages)                             |
+| `pnpm start`                        | Serves `out/` like Cloudflare Pages would, `_headers` included (port 3000)                                    |
+| `pnpm lint`                         | ESLint (also blocks hard-coded UI text in JSX)                                                                |
+| `pnpm typecheck`                    | Generates route types, then `tsc --noEmit`                                                                    |
+| `pnpm format` / `pnpm format:check` | Prettier                                                                                                      |
+| `pnpm test`                         | Unit tests (Vitest)                                                                                           |
+| `pnpm test:e2e`                     | End-to-end tests (Playwright, desktop + mobile), against the built static export (needs Supabase running)     |
+| `pnpm test:db`                      | Database tests (pgTAP: RLS, RPCs)                                                                             |
+| `pnpm supabase start`               | Local Supabase stack (needs Docker)                                                                           |
+| `pnpm supabase db reset`            | Re-applies migrations + seed data                                                                             |
+| `pnpm icons`                        | Regenerates map pin icons after changing the category → icon mapping                                          |
+| `pnpm supabase stop`                | Stops the local stack                                                                                         |
+| `pnpm import:osm`                   | Writes `osm-strasbourg.csv` from OpenStreetMap (`--city Kehl --country DE` for others); upload it on `/admin` |
 
 First-time Playwright setup: `pnpm exec playwright install chromium`.
 
@@ -85,9 +86,19 @@ tests/unit, tests/e2e      Vitest and Playwright tests
 - `/{locale}/city/{slug}` pages are built from the `city` field of places; `sitemap.xml`, `robots.txt`, hreflang links and JSON-LD are generated at build time too.
 - A GitHub Actions workflow (`.github/workflows/nightly-build.yml`) rebuilds the site every night at 03:00 Paris time through a Cloudflare deploy hook.
 
+## Importing real places
+
+1. `pnpm import:osm` fetches Muslim places of worship of one municipality from OpenStreetMap (Overpass API) and writes a CSV file. It never writes to the database.
+2. Sign in as admin, open `/admin`, choose the file under "Bulk import (CSV)". The preview lists rows that will be skipped (already imported, possible duplicate within 50 m, errors).
+3. Confirm. Imported places are `unverified`, have no author, and their card credits OpenStreetMap.
+
+The field team can use the same screen with their own CSV (`name, category, lat, lng` required; see SPEC 14, Faz 8 notes).
+
 ## License
 
 [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html). If you run a modified version for others, you must share its source code.
+
+The place database is open data under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Part of it comes from OpenStreetMap (© OpenStreetMap contributors).
 
 ## Supabase free plan note
 

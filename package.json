@@ -17,7 +17,8 @@
     "supabase": "supabase",
     "test:db": "supabase test db",
     "icons": "node scripts/gen-category-icons.mjs",
-    "gen:icons": "node scripts/gen-icons.mjs"
+    "gen:icons": "node scripts/gen-icons.mjs",
+    "import:osm": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-osm.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

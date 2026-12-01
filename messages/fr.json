@@ -110,7 +110,8 @@
     "photos": "Photos",
     "addedBy": "Ajouté par : {name}",
     "volunteer": "Bénévole",
-    "lastUpdate": "Dernière mise à jour : {date}"
+    "lastUpdate": "Dernière mise à jour : {date}",
+    "sourceOsm": "Source : <link>contributeurs OpenStreetMap</link> (ODbL)"
   },
   "PlaceDetail": {
     "loading": "Chargement…",
@@ -563,6 +564,10 @@
         "title": "Comment contribuer ?",
         "body": "Ajoutez un lieu que vous connaissez, confirmez ceux où vous passez (« Toujours valable »), ajoutez une photo. Chaque contribution facilite la route du prochain voyageur."
       },
+      "data": {
+        "title": "Données et licence",
+        "body": "Les informations sur les lieux sont des données ouvertes : la base de lieux de Sabil est publiée sous Open Database License (ODbL 1.0). Une partie des premiers lieux provient d’OpenStreetMap (© contributeurs OpenStreetMap).\n\nVous pouvez demander une copie de la base à l’adresse de contact."
+      },
       "contact": {
         "title": "Contact",
         "body": "Une question, une idée, une erreur ? {email}"
@@ -596,6 +601,10 @@
       "moderation": {
         "title": "Modération",
         "body": "Les modérateurs sont bénévoles. Ils examinent les signalements, les propositions de modification et les photos, et peuvent fermer ou masquer un lieu. Chaque action de modération est enregistrée."
+      },
+      "license": {
+        "title": "Licence des contributions",
+        "body": "Les informations que vous ajoutez ou modifiez rejoignent la base ouverte de Sabil et sont partagées sous Open Database License (ODbL 1.0). Ne copiez donc pas d’informations depuis d’autres cartes ou sites : écrivez ce que vous savez ou avez vu."
       }
     }
   },
@@ -682,6 +691,43 @@
     "not_found": "Aucun compte avec cet e-mail. Demandez-lui de se connecter une fois d’abord.",
     "is_admin": "Un administrateur ne peut pas être modifié ici.",
     "not_allowed": "Vous ne pouvez pas faire cela.",
+    "invalid_rows": "Le fichier n’a pas pu être lu.",
+    "too_many_rows": "500 lignes au maximum par envoi. Découpez le fichier.",
     "generic": "Une erreur s’est produite. Réessayez."
+  },
+  "AdminImport": {
+    "title": "Import groupé (CSV)",
+    "intro": "Envoyez la liste de l’équipe de terrain ou le fichier produit par le script OpenStreetMap (pnpm import:osm). Vous verrez d’abord un aperçu : rien n’est enregistré sans votre confirmation.",
+    "columns": "Colonnes obligatoires : name, category, lat, lng. Facultatives : address, city, country_code, wudu, women_section, capacity, notes, osm_ref. Séparateur virgule ou point-virgule. {max} lignes au maximum.",
+    "license": "Les lieux dont la colonne osm_ref est remplie viennent d’OpenStreetMap (ODbL). Leur fiche affiche un lien vers la source.",
+    "fileLabel": "Fichier CSV",
+    "checking": "Vérification du fichier…",
+    "summary": "{add} lieux à ajouter · {exists} déjà présents · {duplicate} doublons possibles · {invalid} en erreur",
+    "confirm": "Importer {count} lieux",
+    "cancel": "Annuler",
+    "importing": "Import en cours…",
+    "done": "{count} lieux ajoutés. Ils apparaissent sur la carte comme « non vérifiés ».",
+    "nothingToAdd": "Aucun nouveau lieu à ajouter.",
+    "skippedTitle": "Lignes non ajoutées",
+    "line": "Ligne {line}",
+    "outcome": {
+      "exists": "Déjà importé : {match}",
+      "duplicate": "Un lieu du même type existe à moins de 50 m : {match}",
+      "invalid": "Erreur : {reason}"
+    },
+    "reason": {
+      "invalid_name": "le nom doit faire 2 à 120 caractères",
+      "invalid_category": "catégorie inconnue",
+      "invalid_location": "coordonnées invalides",
+      "invalid_osm_ref": "osm_ref invalide",
+      "contains_link": "contient un lien",
+      "invalid_value": "valeur invalide (wudu, women_section ou capacity)"
+    },
+    "fileErrors": {
+      "empty": "Le fichier ne contient aucune ligne.",
+      "missing_columns": "Colonnes manquantes : {columns}",
+      "too_many_rows": "{max} lignes au maximum par envoi. Découpez le fichier.",
+      "unreadable": "Le fichier n’a pas pu être lu."
+    }
   }
 }

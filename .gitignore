@@ -53,3 +53,6 @@ next-env.d.ts
 # Supabase Studio saved queries (personal, may contain emails)
 /supabase/snippets/
 /public/manifest-*.webmanifest
+
+# OSM import output (scripts/import-osm.ts)
+/osm-*.csv

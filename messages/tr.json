@@ -110,7 +110,8 @@
     "photos": "Fotoğraflar",
     "addedBy": "Ekleyen: {name}",
     "volunteer": "Gönüllü",
-    "lastUpdate": "Son güncelleme: {date}"
+    "lastUpdate": "Son güncelleme: {date}",
+    "sourceOsm": "Kaynak: <link>OpenStreetMap katkıcıları</link> (ODbL)"
   },
   "PlaceDetail": {
     "loading": "Yükleniyor…",
@@ -563,6 +564,10 @@
         "title": "Nasıl katkı verebilirim?",
         "body": "Bildiğin bir yeri ekle, uğradığın yerleri “Hâlâ uygun” diyerek doğrula, fotoğraf ekle. Her katkı, bir sonraki yolcunun işini kolaylaştırır."
       },
+      "data": {
+        "title": "Veri ve lisans",
+        "body": "Yer bilgileri açık veridir: Sabil'in yer veritabanı Open Database License (ODbL 1.0) ile lisanslanır. Başlangıçtaki yerlerin bir kısmı OpenStreetMap'ten alınmıştır (© OpenStreetMap katkıcıları).\n\nVeritabanının bir kopyasını iletişim adresinden isteyebilirsin."
+      },
       "contact": {
         "title": "İletişim",
         "body": "Soru, öneri veya hata bildirimi için: {email}"
@@ -596,6 +601,10 @@
       "moderation": {
         "title": "Moderasyon",
         "body": "Moderatörler gönüllüdür. Şikayetleri, düzenleme önerilerini ve fotoğrafları inceler; gerekirse bir yeri kapatır veya gizler. Her moderasyon işlemi kayıt altına alınır."
+      },
+      "license": {
+        "title": "Katkıların lisansı",
+        "body": "Eklediğin ve düzenlediğin yer bilgileri Sabil'in açık veritabanının parçası olur ve Open Database License (ODbL 1.0) ile paylaşılır. Bu yüzden başka haritalardan veya sitelerden bilgi kopyalama; bildiğin veya gördüğün bilgiyi yaz."
       }
     }
   },
@@ -682,6 +691,43 @@
     "not_found": "Bu e-postayla bir hesap yok. Önce bir kez giriş yapmasını iste.",
     "is_admin": "Yöneticiler burada değiştirilemez.",
     "not_allowed": "Bunu yapamazsın.",
+    "invalid_rows": "Dosya okunamadı.",
+    "too_many_rows": "Bir seferde en çok 500 satır yüklenebilir. Dosyayı böl.",
     "generic": "Bir hata oluştu. Tekrar dene."
+  },
+  "AdminImport": {
+    "title": "Toplu içe aktarma (CSV)",
+    "intro": "Saha ekibinin listesini veya OpenStreetMap betiğinin (pnpm import:osm) ürettiği dosyayı yükle. Önce bir önizleme görürsün; onaylamadan hiçbir şey kaydedilmez.",
+    "columns": "Zorunlu sütunlar: name, category, lat, lng. İsteğe bağlı: address, city, country_code, wudu, women_section, capacity, notes, osm_ref. Ayraç virgül veya noktalı virgül olabilir. En çok {max} satır.",
+    "license": "osm_ref sütunu dolu olan yerler OpenStreetMap'ten gelir (ODbL). Kartlarında kaynak bağlantısı görünür.",
+    "fileLabel": "CSV dosyası",
+    "checking": "Dosya kontrol ediliyor…",
+    "summary": "{add} yer eklenecek · {exists} zaten var · {duplicate} olası mükerrer · {invalid} hatalı",
+    "confirm": "{count} yeri içe aktar",
+    "cancel": "Vazgeç",
+    "importing": "İçe aktarılıyor…",
+    "done": "{count} yer eklendi. Haritada “doğrulanmamış” olarak görünürler.",
+    "nothingToAdd": "Eklenecek yeni yer yok.",
+    "skippedTitle": "Eklenmeyecek satırlar",
+    "line": "Satır {line}",
+    "outcome": {
+      "exists": "Zaten içe aktarılmış: {match}",
+      "duplicate": "50 m içinde aynı türde bir yer var: {match}",
+      "invalid": "Hatalı: {reason}"
+    },
+    "reason": {
+      "invalid_name": "ad 2–120 karakter olmalı",
+      "invalid_category": "bilinmeyen kategori",
+      "invalid_location": "geçersiz koordinat",
+      "invalid_osm_ref": "geçersiz osm_ref",
+      "contains_link": "bağlantı içeriyor",
+      "invalid_value": "geçersiz değer (wudu, women_section veya capacity)"
+    },
+    "fileErrors": {
+      "empty": "Dosyada satır yok.",
+      "missing_columns": "Eksik sütunlar: {columns}",
+      "too_many_rows": "Bir seferde en çok {max} satır yüklenebilir. Dosyayı böl.",
+      "unreadable": "Dosya okunamadı."
+    }
   }
 }

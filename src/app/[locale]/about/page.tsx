@@ -29,7 +29,7 @@ export default async function AboutPage({
   setRequestLocale(locale);
   const t = await getTranslations("About");
   const s = (
-    key: "what" | "name" | "principles" | "contribute" | "contact",
+    key: "what" | "name" | "principles" | "contribute" | "data" | "contact",
   ) => (
     <Section
       id={key}
@@ -66,6 +66,7 @@ export default async function AboutPage({
       </figure>
       {s("principles")}
       {s("contribute")}
+      {s("data")}
       {s("contact")}
     </PageShell>
   );

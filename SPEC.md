@@ -546,6 +546,12 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 - (Açık karar 16.2'ye bağlı) OpenStreetMap'ten Strasbourg bölgesindeki ibadet yerlerini (`amenity=place_of_worship` + `religion=muslim`) Overpass API ile çeken bir **içe aktarma betiği** (`scripts/import-osm.ts`). İçe aktarılan yerler `unverified` durumunda ve `source = 'osm'` etiketiyle gelir.
 - Saha ekibi için toplu ekleme kolaylığı: CSV'den içe aktarma (yalnızca admin).
 
+**Uygulama notları (Faz 8):**
+- `places` tablosuna `source` (`community` / `osm` / `csv`) ve `osm_ref` (ör. `node/123`, tekil) alanları eklenir. İçe aktarılan yerlerin `created_by` alanı boştur; revizyon geçmişinde `source = 'import'` yazar. Günlük ekleme sınırı içe aktarmaya uygulanmaz.
+- `scripts/import-osm.ts` veritabanına doğrudan yazmaz: Overpass'tan bir belediyenin (`--city`, varsayılan Strasbourg) yerlerini çeker ve admin CSV biçiminde bir dosya üretir. Dosya `/admin` ekranından yüklenir; böylece servis anahtarı gerekmez ve yükleme öncesi önizleme yapılır.
+- CSV içe aktarma yalnızca admin içindir (`admin_import_places` RPC'si). Önce deneme çalıştırması her satır için sonucu gösterir (eklenecek / zaten var / olası mükerrer / hatalı), admin onaylayınca yazılır. Aynı kategoride 50 m içinde bir yer varsa satır "olası mükerrer" sayılır ve atlanır. Bir seferde en çok 500 satır.
+- CSV sütunları: `name, category, lat, lng, address, city, country_code, wudu, women_section, capacity, notes, osm_ref`. Ayraç virgül veya noktalı virgül olabilir (Excel'in Fransızca sürümü `;` kullanır).
+
 **Faz 9 – Mağaza uygulamaları (sonra)**
 - Capacitor ile iOS/Android sarmalayıcı, yerel konum izni, mağaza görselleri.
 - Apple ile giriş (Faz 2'den ertelendi; Apple Developer üyeliği gerekir).
@@ -568,7 +574,7 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 ## 16. Açık kararlar (proje sahibi karar verecek)
 
 1. **Alan adı ve marka kontrolü.** İsim **Sabil** olarak kararlaştırıldı. ~~Alan adı~~ → ilk yayın **`sabil.miraczor.dev`** (proje sahibinin mevcut alan adının alt alanı); proje büyüyünce **`sabil.app`** alınıp taşınacak (karar: 30 Kasım 2026). Taşımayı kolaylaştırmak için alan adı kodda tek bir ortam değişkeninde tutulur. Hâlâ yapılacak: TMview / INPI'de Nice sınıfı 9 ve 42 için marka araştırması.
-2. **Veri lisansı:** OSM verisi içe aktarılırsa veritabanının **ODbL** ile açık lisanslanması gerekir (vakıf ruhuna da uygun). İçe aktarılmazsa tüm veri elle toplanır.
+2. ~~**Veri lisansı**~~ → OSM verisi içe aktarılır, yer veritabanı **ODbL** ile açık lisanslanır (karar: 1 Aralık 2026). Haritada ve Hakkında sayfasında "© OpenStreetMap katkıcıları" yazar, OSM'den gelen yerin kartında kaynak bağlantısı görünür. Üyelerin eklediği bilgiler de ODbL kapsamındadır (Kurallar sayfasında yazar). Veritabanının bir kopyası iletişim adresinden istenebilir; ileride indirilebilir bir döküm eklenebilir.
 3. ~~**Kod lisansı**~~ → **AGPL-3.0** (türevler de açık kalır; karar: 30 Kasım 2026).
 4. ~~**Fransa için varsayılan vakit hesaplama yöntemi**~~ → **UOIF 12°** (karar: 30 Kasım 2026). Yerel camilerle konuşulunca gerekirse `DEFAULT_PRAYER_SETTINGS` tek satırla değiştirilir.
 5. **Dernek yapısı** (Alsace-Moselle yerel hukuku). ~~Veri sorumlusu~~ → şimdilik **proje sahibi (kişi olarak)**; ileride bir dernek kurulursa gizlilik politikasında dernekle değiştirilecek (karar: 30 Kasım 2026).

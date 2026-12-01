@@ -98,6 +98,9 @@ export const placeDetailSchema = z.object({
   created_at: z.string(),
   updated_at: z.string(),
   created_by_name: z.string().nullable(),
+  // Optional: cards saved offline before Phase 8 do not have them.
+  source: z.enum(["community", "osm", "csv"]).optional(),
+  osm_ref: z.string().nullable().optional(),
   is_open: z.boolean().nullable(),
   is_stale: z.boolean(),
   hours: z.array(openingRangeSchema),

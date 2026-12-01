@@ -110,7 +110,8 @@
     "photos": "Photos",
     "addedBy": "Added by: {name}",
     "volunteer": "Volunteer",
-    "lastUpdate": "Last updated: {date}"
+    "lastUpdate": "Last updated: {date}",
+    "sourceOsm": "Source: <link>OpenStreetMap contributors</link> (ODbL)"
   },
   "PlaceDetail": {
     "loading": "Loading…",
@@ -563,6 +564,10 @@
         "title": "How can I help?",
         "body": "Add a place you know, confirm the ones you visit (“Still valid”), add a photo. Every contribution makes the road easier for the next traveller."
       },
+      "data": {
+        "title": "Data and licence",
+        "body": "Place information is open data: Sabil’s place database is published under the Open Database License (ODbL 1.0). Some of the first places come from OpenStreetMap (© OpenStreetMap contributors).\n\nYou can ask for a copy of the database at the contact address."
+      },
       "contact": {
         "title": "Contact",
         "body": "A question, an idea, a mistake? {email}"
@@ -596,6 +601,10 @@
       "moderation": {
         "title": "Moderation",
         "body": "Moderators are volunteers. They review reports, edit suggestions and photos, and can close or hide a place. Every moderation action is logged."
+      },
+      "license": {
+        "title": "Licence of contributions",
+        "body": "The place information you add or edit becomes part of Sabil’s open database and is shared under the Open Database License (ODbL 1.0). So do not copy information from other maps or websites: write what you know or have seen."
       }
     }
   },
@@ -682,6 +691,43 @@
     "not_found": "No account with this email. Ask them to sign in once first.",
     "is_admin": "Administrators cannot be changed here.",
     "not_allowed": "You cannot do this.",
+    "invalid_rows": "The file could not be read.",
+    "too_many_rows": "At most 500 rows per upload. Split the file.",
     "generic": "Something went wrong. Try again."
+  },
+  "AdminImport": {
+    "title": "Bulk import (CSV)",
+    "intro": "Upload the field team’s list or the file made by the OpenStreetMap script (pnpm import:osm). You see a preview first: nothing is saved until you confirm.",
+    "columns": "Required columns: name, category, lat, lng. Optional: address, city, country_code, wudu, women_section, capacity, notes, osm_ref. Comma or semicolon separated. At most {max} rows.",
+    "license": "Places with an osm_ref come from OpenStreetMap (ODbL). Their card links to the source.",
+    "fileLabel": "CSV file",
+    "checking": "Checking the file…",
+    "summary": "{add} to add · {exists} already there · {duplicate} possible duplicates · {invalid} with errors",
+    "confirm": "Import {count} places",
+    "cancel": "Cancel",
+    "importing": "Importing…",
+    "done": "{count} places added. They show on the map as “unverified”.",
+    "nothingToAdd": "No new places to add.",
+    "skippedTitle": "Rows that will not be added",
+    "line": "Row {line}",
+    "outcome": {
+      "exists": "Already imported: {match}",
+      "duplicate": "A place of the same type is within 50 m: {match}",
+      "invalid": "Error: {reason}"
+    },
+    "reason": {
+      "invalid_name": "the name must be 2–120 characters",
+      "invalid_category": "unknown category",
+      "invalid_location": "invalid coordinates",
+      "invalid_osm_ref": "invalid osm_ref",
+      "contains_link": "contains a link",
+      "invalid_value": "invalid value (wudu, women_section or capacity)"
+    },
+    "fileErrors": {
+      "empty": "The file has no rows.",
+      "missing_columns": "Missing columns: {columns}",
+      "too_many_rows": "At most {max} rows per upload. Split the file.",
+      "unreadable": "The file could not be read."
+    }
   }
 }

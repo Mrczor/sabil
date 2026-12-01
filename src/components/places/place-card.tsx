@@ -305,7 +305,21 @@ export function PlaceCard({
       )}
 
       <footer className="border-t pt-3 text-xs text-muted-foreground">
-        {t("addedBy", { name: place.created_by_name ?? t("volunteer") })}
+        {place.source === "osm" && place.osm_ref
+          ? // ODbL attribution for places imported from OpenStreetMap (SPEC 16.2).
+            t.rich("sourceOsm", {
+              link: (chunks) => (
+                <a
+                  href={`https://www.openstreetmap.org/${place.osm_ref}`}
+                  rel="noopener"
+                  target="_blank"
+                  className="underline underline-offset-2"
+                >
+                  {chunks}
+                </a>
+              ),
+            })
+          : t("addedBy", { name: place.created_by_name ?? t("volunteer") })}
         {" · "}
         {t("lastUpdate", {
           date: format.dateTime(new Date(place.updated_at), {

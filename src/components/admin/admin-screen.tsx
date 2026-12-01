@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
+import { CsvImport } from "./csv-import";
 import {
   AdminError,
   fetchModerators,
@@ -13,7 +14,7 @@ import {
 } from "@/lib/admin/api";
 import { useAuth, useProfile } from "@/lib/auth/auth-provider";
 
-/** Admin screen (SPEC 3, 8.1): make members moderators or remove the role. */
+/** Admin screen (SPEC 3, 8.1): moderators, and bulk import of places (SPEC 14, Faz 8). */
 export function AdminScreen() {
   const t = useTranslations("Admin");
   const tErr = useTranslations("AdminErrors");
@@ -166,6 +167,8 @@ export function AdminScreen() {
           </ul>
         )}
       </section>
+
+      <CsvImport />
     </PageShell>
   );
 }
