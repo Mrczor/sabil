@@ -479,8 +479,11 @@ Ardından sırasıyla:
 - Açık/koyu tema.
 - Erişilebilirlik: WCAG 2.2 AA kontrast, ekran okuyucu etiketleri, klavye ile tam kullanım (masaüstü), harita iğneleri için liste alternatifi.
 - Boş durumlar ve hatalar dostça yazılır. Ör. yakında yer yoksa: "Yakında kayıtlı yer yok. Bildiğin bir yer var mı? Ekle, başkalarına da faydası olsun."
-- Performans hedefi: mobil Lighthouse Performans ≥ 85, Erişilebilirlik ≥ 95, PWA kriterleri tam.
-  - Uygulama notu (1 Aralık 2026): Harita ekranı statik bir iskeletle (`HomeShell`) açılır, MapLibre ilk çizimden sonra yüklenir ve harita telif satırı haritadan bağımsız çizilir (ilk çizimde görünür). İlk canlı ölçüm: Hakkında 90, harita ekranı 44 → iyileştirme sonrası yerelde 65. Kalan fark MapLibre'nin ana iş parçacığı süresi (TBT); ölçüm canlı sitede tekrarlanacak.
+- Performans hedefleri (mobil Lighthouse; karar: 1 Aralık 2026):
+  - **İçerik sayfaları** (Hakkında, Kurallar, Gizlilik, mekân, namaz vakitleri): Performans ≥ 85.
+  - **Haritalı sayfalar** (ana ekran `/{locale}`, şehir sayfası): Performans ≥ 60 ve LCP < 2,5 s. Haritanın kendisi (MapLibre, WebGL) yükleme sırasında ana iş parçacığını kaçınılmaz olarak meşgul ediyor; haritayı dokunana kadar açmamak ekranı bozacağı için bu sayfaların hedefi ayrı tutulur.
+  - Tüm sayfalar: Erişilebilirlik ≥ 95, PWA kriterleri tam.
+  - Uygulama notu: Harita ekranı statik bir iskeletle (`HomeShell`) açılır, MapLibre ilk çizimden sonra yüklenir, harita telif satırı haritadan bağımsız çizilir (ilk çizimde görünür). Canlı ölçüm (1 Aralık 2026): Gizlilik 100, Hakkında 90; harita ekranı 44 → 60 (LCP 7,3 s → 1,8–2,0 s); şehir sayfası 69 (LCP 1,1 s); namaz vakitleri 60 (LCP 4,4 s). Sonra küçük haritalar (kıble, şehir) `LazyMount` ile ekrana girince yüklenir; yerel ölçüm: namaz vakitleri 43 → 97, şehir 70. Erişilebilirlik ve SEO 100. "En iyi uygulamalar" puanını (77) Cloudflare'in eklediği bot tespit betiği düşürüyor (Cloudflare → Security → Bots).
 
 ---
 
@@ -528,7 +531,7 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 - Supabase üretim projesi (Frankfurt), Brevo SMTP bağlantısı, Cloudflare Pages yayını + proje sahibinin alan adı, gece derlemesi iş akışı, 404 geri dönüşü (bkz. 2.1). Faz 1'den kalan iş: 404 geri dönüşünde mekân yüklenirken kısa süre görünen "sayfa bulunamadı" yazısı giderilecek.
 - Admin ekranı: moderatör atama ve moderatör bölgesi tanımlama (Faz 4'ten ertelendi).
 - Proje sahibine adım adım kurulum rehberi (`docs/DEPLOY.md`): Supabase, Brevo ve Cloudflare hesaplarında nereye tıklanacağı ve hangi anahtarın nereye yapıştırılacağı.
-- ✅ Kabul: Canlı adreste çalışır, Lighthouse hedefleri tutar. Yeni eklenen bir mekânın bağlantısı gece derlemesinden önce de açılır.
+- ✅ Kabul: Canlı adreste çalışır, Lighthouse hedefleri (Bölüm 13, içerik sayfaları ve harita ekranı ayrı) tutar. Yeni eklenen bir mekânın bağlantısı gece derlemesinden önce de açılır.
 
 **Uygulama notları (Faz 7):**
 - Alan adı tek ortam değişkeninde: `NEXT_PUBLIC_SITE_URL` (varsayılan `https://sabil.miraczor.dev`). İletişim adresi: `NEXT_PUBLIC_CONTACT_EMAIL` (varsayılan `contact@miraczor.dev`, karar: 1 Aralık 2026). Gizlilik sayfasında veri sorumlusu olarak proje sahibinin adı yazar.

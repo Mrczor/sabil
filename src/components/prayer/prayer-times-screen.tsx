@@ -18,6 +18,7 @@ import {
 } from "@/lib/prayer/times";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
+import { LazyMount } from "@/components/lazy-mount";
 import { QiblaCompass } from "./qibla-compass";
 import { usePrayerFormat } from "./use-prayer-format";
 
@@ -136,19 +137,19 @@ export function PrayerTimesScreen() {
           <h2 id="today-title" className="text-lg font-semibold">
             {t("today")}
           </h2>
+          {/* Two short lines (also reads better on phones). The date only
+              exists in the browser, so it must not be the page's largest
+              text: the heading above, in the static HTML, stays the LCP. */}
           {now && (
-            <p className="text-sm text-muted-foreground">
-              {format.dateTime(now, { dateStyle: "full" })}
+            <div className="text-sm text-muted-foreground">
+              <p>{format.dateTime(now, { dateStyle: "full" })}</p>
               {hijri(now) && (
-                <>
-                  {" · "}
-                  <span>
-                    <span className="sr-only">{`${t("hijri")}: `}</span>
-                    {hijri(now)}
-                  </span>
-                </>
+                <p>
+                  <span className="sr-only">{`${t("hijri")}: `}</span>
+                  {hijri(now)}
+                </p>
               )}
-            </p>
+            </div>
           )}
         </div>
         {w ? (
@@ -212,7 +213,12 @@ export function PrayerTimesScreen() {
           {t("qibla")}
         </h2>
         <QiblaCompass bearing={bearing} />
-        <QiblaMap point={point} label={t("qiblaMap")} />
+        <LazyMount
+          rootMargin="0px"
+          placeholder={<div className="h-56 rounded-xl bg-muted" />}
+        >
+          <QiblaMap point={point} label={t("qiblaMap")} />
+        </LazyMount>
       </section>
 
       {/* Settings */}

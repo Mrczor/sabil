@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { MapPin } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
+import { LazyMount } from "@/components/lazy-mount";
 import { CATEGORY_ICONS } from "@/components/places/category-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -49,7 +50,9 @@ export function CityPlaces({
         {t("count", { count: places.length })}
       </p>
       {places.length > 0 && (
-        <CityMap label={t("mapLabel", { city })} places={places} />
+        <LazyMount placeholder={<div className="h-64 rounded-2xl bg-muted" />}>
+          <CityMap label={t("mapLabel", { city })} places={places} />
+        </LazyMount>
       )}
       <Link
         href="/"
