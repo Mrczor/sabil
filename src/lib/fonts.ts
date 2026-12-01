@@ -1,4 +1,4 @@
-import { Amiri, Inter } from "next/font/google";
+import { Amiri, Inter, Readex_Pro } from "next/font/google";
 
 // Self-hosted at build time by next/font: no request to Google at runtime.
 // latin-ext covers Turkish (ş ğ ı İ) and French (é è ç œ) characters.
@@ -8,11 +8,11 @@ export const inter = Inter({
   display: "swap",
 });
 
-// Wordmark only ("Sabil" next to the logo): a Naskh-inspired serif with
-// calligraphic contrast, so the name has character while the UI stays in Inter.
-export const amiri = Amiri({
-  variable: "--font-amiri",
-  weight: "700",
+// Wordmark only ("Sabil" next to the logo): a geometric sans from the Kufi
+// tradition (chosen 1 December 2026, SPEC 13), while the UI stays in Inter.
+export const readexPro = Readex_Pro({
+  variable: "--font-readex",
+  weight: "600",
   subsets: ["latin"],
   display: "swap",
 });

@@ -100,7 +100,7 @@ export function AppMenu({
         <div className="flex flex-col gap-3">
           <span className="flex items-center gap-3">
             <LogoMark className="size-9" />
-            <Wordmark className="pt-1.5 text-[2rem]" />
+            <Wordmark className="text-[1.75rem]" />
           </span>
           <span className="text-sm text-muted-foreground">{t("tagline")}</span>
         </div>

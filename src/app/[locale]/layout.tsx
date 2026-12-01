@@ -7,7 +7,7 @@ import { OfflineSync } from "@/components/pwa/offline";
 import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
 import { AuthProvider } from "@/lib/auth/auth-provider";
 import { routing } from "@/i18n/routing";
-import { amiri, inter } from "@/lib/fonts";
+import { inter, readexPro } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/constants";
 import { getDirection } from "@/lib/locale";
 
@@ -35,7 +35,6 @@ export async function generateMetadata({
     // One manifest per language, so the installed app opens in that language (SPEC 10).
     manifest: `/manifest-${hasLocale(routing.locales, locale) ? locale : routing.defaultLocale}.webmanifest`,
     appleWebApp: { capable: true, title: "Sabil", statusBarStyle: "default" },
-    icons: { apple: "/icons/apple-touch-icon.png" },
   };
 }
 
@@ -51,7 +50,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={getDirection(locale)}
-      className={`${inter.variable} ${amiri.variable} h-full antialiased`}
+      className={`${inter.variable} ${readexPro.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

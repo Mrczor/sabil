@@ -24,11 +24,14 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-/** The name in the brand typeface (Amiri), for headers and the menu. */
+/** The name in the brand typeface (Readex Pro), for headers and the menu. */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span
-      className={cn("font-brand text-2xl leading-none font-bold", className)}
+      className={cn(
+        "font-brand text-2xl leading-none font-semibold tracking-tight",
+        className,
+      )}
     >
       {APP_NAME}
     </span>
@@ -40,7 +43,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
       <LogoMark className="size-7" />
-      <Wordmark className="pt-1" />
+      <Wordmark />
     </span>
   );
 }

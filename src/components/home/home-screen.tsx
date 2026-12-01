@@ -267,7 +267,7 @@ export function HomeScreen() {
             className="flex h-11 shrink-0 items-center gap-2 rounded-full ps-3 pe-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 md:pe-3"
           >
             <LogoMark className="size-7" />
-            <Wordmark className="hidden pt-1 text-xl md:inline" />
+            <Wordmark className="hidden text-xl md:inline" />
           </button>
           <span
             aria-hidden="true"

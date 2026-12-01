@@ -474,6 +474,7 @@ Ardından sırasıyla:
 - **Sakin, güven veren, sade.** Klişe süslemelerden (yeşil-altın cami silueti, hilal deseni) kaçınılır. Modern ve temiz bir harita uygulaması hissi verilir.
 - Renk: tek vurgu rengi (ör. derin yeşil-mavi `#0F766E` civarı), nötr griler. Durum renkleri: doğrulandı = yeşil, doğrulanmamış = gri, kapanmış olabilir = turuncu.
 - Yazı tipi: **Inter** veya sistem yazı tipi (Türkçe ve Fransızca karakterleri tam desteklemeli; `ş ğ ı İ é è ç œ`).
+- Logo yazısı ("Sabil"): **Readex Pro** 600, Kufi geleneğinden geometrik bir yazı tipi (karar: 1 Aralık 2026). Yalnızca logo için ve tek ağırlıkta yüklenir (`next/font`, kendi sunucumuzdan). Sekme simgeleri (`icon.svg`, `favicon.ico`, `apple-icon.png`) `scripts/gen-icons.mjs` ile üretilir.
 - Dokunma hedefleri ≥ 44×44 px. Tek elle kullanım için önemli butonlar ekranın alt yarısında olur.
 - Açık/koyu tema.
 - Erişilebilirlik: WCAG 2.2 AA kontrast, ekran okuyucu etiketleri, klavye ile tam kullanım (masaüstü), harita iğneleri için liste alternatifi.
