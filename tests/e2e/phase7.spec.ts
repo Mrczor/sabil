@@ -209,3 +209,21 @@ test("security headers are set and the map works under the CSP", async ({
   await page.waitForLoadState("networkidle");
   expect(violations).toEqual([]);
 });
+
+test("the map screen cannot slide up when a button gets focus", async ({
+  page,
+}) => {
+  await page.goto("/fr?place=00000000-0000-4000-8000-000000000001");
+  await expect(
+    page.getByRole("region", { name: messages.fr.Map.label }),
+  ).toBeVisible();
+  // The browser scrolls clipped-but-scrollable boxes to show focused elements;
+  // the map screen must stay put (it used to leave an empty band at the bottom).
+  const scrollTop = await page.evaluate(() => {
+    const root = document.querySelector<HTMLElement>("body > div.relative");
+    if (!root) return -1;
+    root.scrollTop = 250;
+    return root.scrollTop;
+  });
+  expect(scrollTop).toBe(0);
+});

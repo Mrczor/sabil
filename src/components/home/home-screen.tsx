@@ -218,7 +218,10 @@ export function HomeScreen() {
       : undefined;
 
   return (
-    <div className="relative h-dvh overflow-hidden">
+    // overflow-clip, not overflow-hidden: a hidden box can still be scrolled by
+    // the browser (e.g. to show a focused button), which slid the whole map
+    // screen up and left an empty band at the bottom.
+    <div className="relative h-dvh overflow-clip">
       <h1 className="sr-only">{APP_NAME}</h1>
 
       {/* The map fills the whole screen; everything else floats on it. */}
@@ -379,7 +382,7 @@ export function HomeScreen() {
             "pointer-events-auto fixed inset-x-0 bottom-0 flex flex-col rounded-t-3xl bg-background shadow-[0_-6px_24px_rgba(15,40,38,0.14)]",
             "pb-[env(safe-area-inset-bottom)]",
             selectedId ? "max-h-[85dvh]" : "max-h-[70dvh]",
-            "md:static md:max-h-none md:min-h-0 md:overflow-hidden md:rounded-3xl md:pb-0 md:shadow-md md:ring-1 md:ring-black/5",
+            "md:static md:max-h-none md:min-h-0 md:overflow-clip md:rounded-3xl md:pb-0 md:shadow-md md:ring-1 md:ring-black/5",
             !selectedId && !sheetExpanded && "md:hidden",
           )}
         >

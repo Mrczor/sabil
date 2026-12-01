@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export async function HomeShell({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
   return (
-    <div className="relative h-dvh overflow-hidden bg-muted" aria-busy="true">
+    <div className="relative h-dvh overflow-clip bg-muted" aria-busy="true">
       <div className="absolute end-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-end gap-3 md:end-4 md:bottom-8">
         <span
           aria-hidden="true"
