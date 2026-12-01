@@ -2,18 +2,27 @@
 
 ## Making someone a moderator
 
-Moderators work only inside their **region** (a map area). The pilot region
-"Strasbourg Eurométropole + Kehl" exists in the seed data.
+Moderators can act **everywhere** (decision of 1 December 2026: they are trusted
+people and may travel).
 
 1. The person signs in to Sabil once, so their account exists.
-2. Open the SQL editor (local: Supabase Studio http://127.0.0.1:54323 → SQL Editor;
-   production: Supabase dashboard → SQL Editor) and run:
+2. An admin opens **Administration** in the side menu (`/{locale}/admin`), types
+   their email and taps **Make moderator**. **Remove** takes the role back.
+3. They now see **Moderation panel** in the side menu (`/{locale}/moderation`).
 
-   ```sql
-   select public.admin_assign_moderator('their-email@example.com', 'Strasbourg Eurométropole + Kehl');
-   ```
+Becoming admin yourself: see `docs/DEPLOY.md` step 1.7.
 
-3. They now see **Moderation panel** on their profile page (`/{locale}/moderation`).
+### Optional: limiting a moderator to a region (SQL only)
+
+A moderator linked to one or more regions can only act inside them. There is no
+screen for this; it is kept in case the project grows. The pilot region
+"Strasbourg Eurométropole + Kehl" exists in the seed data:
+
+```sql
+select public.admin_assign_moderator('their-email@example.com', 'Strasbourg Eurométropole + Kehl');
+```
+
+Removing the moderator role on the Administration screen also removes their regions.
 
 ### A new region
 

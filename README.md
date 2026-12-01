@@ -29,7 +29,8 @@ The seed (`supabase/seed.sql`) adds 18 **fictional** places around Strasbourg an
 Local Supabase Studio (database browser): http://127.0.0.1:54323
 Local Mailpit (every sign-in email lands here, nothing is really sent): http://127.0.0.1:54324
 Sign-in setup (email, Google): [`docs/AUTH.md`](docs/AUTH.md)
-Moderation (making moderators, regions, the panel): [`docs/MODERATION.md`](docs/MODERATION.md)
+Moderation (making moderators, the panel): [`docs/MODERATION.md`](docs/MODERATION.md)
+Going live (Supabase, Brevo, Cloudflare Pages, nightly build): [`docs/DEPLOY.md`](docs/DEPLOY.md)
 
 After pulling new migrations, run `pnpm supabase db reset` (re-applies migrations + seed; local data is lost).
 Run `pnpm supabase db reset` before `pnpm test:db`: the database tests expect the plain seed data, and e2e runs add test places.
@@ -41,8 +42,8 @@ Daily jobs (pg_cron, UTC): `sabil-recompute-trust-levels` (02:15) gives or remov
 | Command                             | What it does                                                                                              |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `pnpm dev`                          | Dev server                                                                                                |
-| `pnpm build`                        | Static export to `out/`                                                                                   |
-| `pnpm start`                        | Serves `out/` like Cloudflare Pages would (port 3000)                                                     |
+| `pnpm build`                        | Static export to `out/` (+ `out/_headers`: security headers for Cloudflare Pages)                         |
+| `pnpm start`                        | Serves `out/` like Cloudflare Pages would, `_headers` included (port 3000)                                |
 | `pnpm lint`                         | ESLint (also blocks hard-coded UI text in JSX)                                                            |
 | `pnpm typecheck`                    | Generates route types, then `tsc --noEmit`                                                                |
 | `pnpm format` / `pnpm format:check` | Prettier                                                                                                  |
@@ -81,7 +82,13 @@ tests/unit, tests/e2e      Vitest and Playwright tests
 
 - `/{locale}/place/{id}-{slug}` pages are generated at build time from Supabase (SEO), then refreshed in the browser.
 - Places added after the last build have no file yet: the host serves `404.html`, which recognises the place URL and renders the same page in the browser. Shared links always work.
+- `/{locale}/city/{slug}` pages are built from the `city` field of places; `sitemap.xml`, `robots.txt`, hreflang links and JSON-LD are generated at build time too.
+- A GitHub Actions workflow (`.github/workflows/nightly-build.yml`) rebuilds the site every night at 03:00 Paris time through a Cloudflare deploy hook.
+
+## License
+
+[AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html). If you run a modified version for others, you must share its source code.
 
 ## Supabase free plan note
 
-Free Supabase projects pause after 7 days without activity. To resume one: Supabase dashboard → your project → **Restore project**. The nightly build (added in phase 7) keeps the project active.
+Free Supabase projects pause after 7 days without activity. To resume one: Supabase dashboard → your project → **Restore project**. The nightly build reads from Supabase, which keeps the project active.

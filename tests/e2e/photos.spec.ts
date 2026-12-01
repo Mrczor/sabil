@@ -113,7 +113,7 @@ test("moderators verify places and work only in their region", async ({
   page,
 }) => {
   test.slow();
-  const name = `Salle à modérer ${Date.now()}`;
+  const name = `Salle à modérer ${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
   const placeId = await createTestPlace(name);
 
   // Members never see the panel.

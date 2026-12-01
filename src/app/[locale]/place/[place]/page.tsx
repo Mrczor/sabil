@@ -1,16 +1,19 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { PlaceFromLocation } from "@/components/places/place-from-location";
 import { PlaceDetailView } from "@/components/places/place-detail-view";
 import { routing } from "@/i18n/routing";
-import { APP_NAME } from "@/lib/constants";
+import { fetchCityPages } from "@/lib/places/cities";
+import { pageMetadata } from "@/lib/metadata";
+import { publicPhotoUrl } from "@/lib/photos/upload";
 import {
   fetchPlaceDetail,
   fetchStaticPlacePaths,
   parsePlaceParam,
 } from "@/lib/places/api";
+import { placeJsonLd } from "@/lib/places/json-ld";
+import { jsonLdString, localizedUrl, slugify } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -23,6 +26,8 @@ const PLACEHOLDER = "new";
 // One request per build instead of one per page and locale.
 let pathsPromise: ReturnType<typeof fetchStaticPlacePaths> | undefined;
 const getPaths = () => (pathsPromise ??= fetchStaticPlacePaths());
+let citiesPromise: ReturnType<typeof fetchCityPages> | undefined;
+const getCities = () => (citiesPromise ??= fetchCityPages());
 
 export async function generateStaticParams() {
   const paths = await getPaths();
@@ -45,16 +50,20 @@ async function loadPlace(param: string) {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/place/[place]">): Promise<Metadata> {
-  const { place } = await params;
-  if (place === PLACEHOLDER) return { robots: { index: false } };
+}: PageProps<"/[locale]/place/[place]">) {
+  const { locale, place } = await params;
+  if (place === PLACEHOLDER || !hasLocale(routing.locales, locale))
+    return { robots: { index: false } };
   const detail = await loadPlace(place);
   if (!detail) return {};
-  return {
-    title: `${detail.name} · ${APP_NAME}`,
+  return pageMetadata({
+    locale,
+    // Canonical uses the current slug, even if the URL used an old one.
+    path: `/place/${detail.id}-${detail.slug}`,
+    title: detail.name,
     description:
       [detail.address, detail.city].filter(Boolean).join(", ") || undefined,
-  };
+  });
 }
 
 export default async function PlacePage({
@@ -69,5 +78,27 @@ export default async function PlacePage({
   const id = parsePlaceParam(place);
   if (!id) notFound();
   const detail = await loadPlace(place);
-  return <PlaceDetailView id={id} initialData={detail ?? undefined} />;
+  if (!detail) return <PlaceDetailView id={id} />;
+
+  // Link to the city page only if it exists in this build.
+  const citySlug = detail.city ? slugify(detail.city) : "";
+  const cityPage = (await getCities()).find((c) => c.slug === citySlug);
+  const url = localizedUrl(locale, `/place/${detail.id}-${detail.slug}`);
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(placeJsonLd(detail, url, publicPhotoUrl)),
+        }}
+      />
+      <PlaceDetailView
+        id={id}
+        initialData={detail}
+        city={
+          cityPage ? { slug: cityPage.slug, name: cityPage.city } : undefined
+        }
+      />
+    </>
+  );
 }

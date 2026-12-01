@@ -16,7 +16,8 @@ const messages = { fr, tr, en } as const;
 
 function NotFoundMessage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
+    // Hidden by globals.css while a place URL is loading (see app/not-found.tsx).
+    <main className="not-found-message flex flex-1 flex-col items-center justify-center gap-6 p-6">
       {routing.locales.map((locale) => (
         <section key={locale} lang={locale} className="text-center">
           <h1 className="text-2xl font-semibold">

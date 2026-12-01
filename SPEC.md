@@ -3,7 +3,7 @@
 > **Uygulama adı:** **Sabil** (kodda `APP_NAME` sabitinden okunur).
 > **Slogan:** FR **« Sabil — une halte pour la prière »** · TR **"Sabil — namaz için bir mola"** · EN **"Sabil — a stop for prayer"**
 > **Mağaza başlıkları (≤ 30 karakter):** "Sabil – Lieux de prière" · "Sabil – Namaz yerleri" · "Sabil – Prayer places"
-> **Belge sürümü:** 0.3 — 30 Kasım 2026 (Faz 1 kararları işlendi)
+> **Belge sürümü:** 0.4 — 1 Aralık 2026 (Faz 7 kararları işlendi)
 > **Hedef okuyucu:** Claude Code (uygulamayı geliştirecek yapay zekâ) ve proje sahibi.
 
 ---
@@ -30,7 +30,7 @@ Namaz kılınabilecek **her** noktayı tek bir haritada toplayan, topluluk taraf
 - **Sabil / sebil:** *İbnü's-sebîl* (yolcu). Osmanlı ve İslam şehirlerinde, yoldan geçenlere vakıf olarak su veren çeşmelerin adı.
 - Esin kaynağı olan hadis (Tirmizî, İbn Mâce): *"Benim dünyayla ne işim var? Ben dünyada, bir ağacın altında gölgelenip sonra onu bırakıp yoluna devam eden bir yolcu gibiyim."*
 - Sabil, yoldaki her Müslümana o kısa molayı, yani namaz için bir gölgeyi bulmasında yardım etmek ister.
-- ⚠️ Hadis metinleri ve kaynakları yayından önce bir hoca tarafından teyit edilecek. Metinler `messages/*.json` içinde, kod dışında tutulur.
+- ✅ Hadis metni ve kaynakları proje sahibi tarafından teyit edildi (30 Kasım 2026). Arapça aslı: «مَا لِي وَلِلدُّنْيَا، مَا أَنَا فِي الدُّنْيَا إِلَّا كَرَاكِبٍ اسْتَظَلَّ تَحْتَ شَجَرَةٍ ثُمَّ رَاحَ وَتَرَكَهَا» (Tirmizî, Zühd 44, no. 2377; İbn Mâce, Zühd 3, no. 4109). Metinler `messages/*.json` içinde, kod dışında tutulur.
 
 ### 1.3 Değişmez ilkeler (vakıf ruhu)
 Bu ilkeler her teknik kararda önceliklidir:
@@ -38,7 +38,7 @@ Bu ilkeler her teknik kararda önceliklidir:
 - **Veri satılmaz, paylaşılmaz.** Üçüncü taraf reklam veya takip SDK'sı (Google Analytics, Facebook Pixel vb.) **kesinlikle kullanılmaz**.
 - **Minimum veri.** Haritayı görmek için hesap gerekmez. Kullanıcının konumu sunucuda **saklanmaz** ve loglanmaz.
 - **Sürdürülebilirlik.** Gönüllülerle yürüyeceği için az bakım isteyen, az parçalı ve ücretsiz katmanlarda çalışabilen bir mimari seçilir.
-- **Açıklık.** Kod açık kaynak olacak (lisans: Bölüm 16'daki açık kararlara bakınız).
+- **Açıklık.** Kod açık kaynak olacak, lisans **AGPL-3.0** (bkz. 16.3).
 
 ### 1.4 Pilot
 İlk bölge **Strasbourg (Fransa)**. Varsayılan harita merkezi: `48.5734, 7.7521`, zoom 13. Sınırın hemen karşısındaki Kehl (Almanya) de doğal olarak kapsamda.
@@ -92,11 +92,12 @@ Bu ilkeler her teknik kararda önceliklidir:
 | **Ziyaretçi** | Hesapsız | Harita, liste, mekân kartı, namaz vakitleri, yol tarifi bağlantısı, dil seçimi |
 | **Üye** (`member`) | Giriş yaparak | + Yer ekleme, doğrulama ("hâlâ uygun"), puanlama, fotoğraf yükleme (moderasyonlu), düzenleme **önerisi**, şikayet/bildirim |
 | **Güvenilir üye** (`trusted`) | Otomatik: ≥ 10 kabul edilmiş katkı **ve** hesap ≥ 30 günlük **ve** son 90 günde reddedilen katkı oranı < %20 | + Düzenlemeleri doğrudan yayına girer (geçmişe kaydedilir), eklediği yer 1 doğrulama sayılır |
-| **Şehir moderatörü** (`moderator`) | Admin atar, bir veya birden fazla **bölgeye** bağlıdır | Kendi bölgesinde: fotoğraf onay/ret, yer onayı, şikayet çözme, düzenleme onayı, yeri kapatma/gizleme, kullanıcıyı geçici susturma |
+| **Moderatör** (`moderator`) | Admin atar (Yönetim ekranı). Varsayılan olarak **her yerde** yetkilidir; istenirse SQL ile bir veya birden fazla bölgeye sınırlanabilir | Fotoğraf onay/ret, yer onayı, şikayet çözme, düzenleme onayı, yeri kapatma/gizleme, kullanıcıyı geçici susturma |
 | **Admin** (`admin`) | Proje sahibi | Her şey + moderatör atama, bölge tanımlama, kalıcı silme, kullanıcı engelleme |
 
 - Rol, `profiles.role` alanında tutulur. "Güvenilir" seviyesi bir veritabanı fonksiyonu ile hesaplanır ve günlük çalışan bir işle (Supabase `pg_cron`) güncellenir.
 - Moderatör bölgeleri `moderator_regions` tablosunda, PostGIS poligonu olarak tutulur.
+- **Karar (1 Aralık 2026):** Moderatörler güvenilen kişiler olduğu ve seyahat edebileceği için bölgeye bağlı değildir. Hiç bölgesi olmayan moderatör her yerde işlem yapar. Bölge bağlantısı olan moderatör yalnızca o bölgelerde işlem yapar (proje büyürse diye korunur, ekranı yoktur, SQL ile yapılır).
 
 ---
 
@@ -303,7 +304,7 @@ create type moderation_status as enum ('pending','approved','rejected');
 - Moderatör kapak fotoğrafını seçer ve fotoğrafları "öne al / sona al" butonlarıyla sıralar (sürükle-bırak yerine: tek elle ve ekran okuyucuyla daha kolay).
 - Sihirbazda seçilen fotoğraflar taslağa kaydedilmez; yer kaydedilince gönderilir.
 - Onaylanan fotoğraflar "kabul edilmiş katkı" sayılır, reddedilenler "reddedilen".
-- Moderatör atama ve bölge tanımlama şimdilik SQL ile yapılır (`docs/MODERATION.md`); **admin ekranı Faz 7'de** (canlıya geçerken) yapılır.
+- Moderatör atama ve bölge tanımlama şimdilik SQL ile yapılır (`docs/MODERATION.md`); **admin ekranı Faz 7'de** (canlıya geçerken) yapılır. → Faz 7'de yapıldı: `/{locale}/admin` moderatör atar/kaldırır; bölge ekranı yok (bkz. 3).
 
 ---
 
@@ -322,6 +323,7 @@ Tasarım **mobil önceliklidir** (360 px genişlikten başlar). Masaüstünde ha
 | `/{locale}/prayer-times` | Günün vakitleri + ayarlar | İstemci |
 | `/{locale}/profile` | Katkılarım, ayarlar, hesabı sil | Giriş gerekir |
 | `/{locale}/moderation` | Moderasyon paneli (sekmeler: Fotoğraflar, Şikayetler, Öneriler, Doğrulanmamış yerler, Kapanmış olabilir) | Moderatör/admin |
+| `/{locale}/admin` | Yönetim: moderatör atama/kaldırma (e-postayla) | Yalnızca admin |
 | `/{locale}/about` | Proje hakkında, vakıf ilkeleri, iletişim | Statik |
 | `/{locale}/guidelines` | Topluluk kuralları | Statik |
 | `/{locale}/privacy` | Gizlilik politikası (GDPR) | Statik |
@@ -380,7 +382,7 @@ Ardından sırasıyla:
 
 ### 8.7 Moderasyon paneli
 - Sekmeli kuyruklar. Her öğe için tek tıkla Onayla / Reddet (+ sebep) seçenekleri.
-- Moderatör yalnızca kendi bölgesindeki öğeleri görür.
+- Moderatör tüm öğeleri görür (bölgeye sınırlanmışsa yalnızca o bölgedekileri, bkz. 3).
 - Her moderasyon eylemi bir `moderation_log` tablosuna yazılır (kim, ne, ne zaman).
 - Mobilde de kullanılabilir olmalıdır (gönüllüler telefonla moderasyon yapacak).
 
@@ -526,6 +528,15 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 - Proje sahibine adım adım kurulum rehberi (`docs/DEPLOY.md`): Supabase, Brevo ve Cloudflare hesaplarında nereye tıklanacağı ve hangi anahtarın nereye yapıştırılacağı.
 - ✅ Kabul: Canlı adreste çalışır, Lighthouse hedefleri tutar. Yeni eklenen bir mekânın bağlantısı gece derlemesinden önce de açılır.
 
+**Uygulama notları (Faz 7):**
+- Alan adı tek ortam değişkeninde: `NEXT_PUBLIC_SITE_URL` (varsayılan `https://sabil.miraczor.dev`). İletişim adresi: `NEXT_PUBLIC_CONTACT_EMAIL` (varsayılan `contact@miraczor.dev`, karar: 1 Aralık 2026). Gizlilik sayfasında veri sorumlusu olarak proje sahibinin adı yazar.
+- Uzun sayfa metinleri `messages/*.json` içinde; boş satır paragraf, `- ` ile başlayan satırlar madde listesi olur.
+- Şehir sayfaları `places.city` alanından otomatik üretilir (kapalı ve gizli yerler hariç). Pilot şehir Strasbourg'un sayfası veri olmasa da vardır. Şehir sayfasının bağlantısı mekân sayfasında yalnızca o şehrin sayfası derlemede varsa gösterilir.
+- JSON-LD: camiler için `Mosque`, diğer her şey için `PlaceOfWorship`. Open Graph görseli tek ve dilden bağımsızdır (`public/og.png`, `scripts/gen-icons.mjs` üretir).
+- Güvenlik başlıkları `scripts/gen-headers.mjs` ile derlemede `out/_headers` dosyasına yazılır (izinli adresler ortam değişkenlerinden gelir). Statik dışa aktarım nonce kullanamadığı için CSP'de `script-src 'unsafe-inline'` vardır. Yerel sunucu (`scripts/serve-out.mjs`) aynı başlıkları uygular, böylece uçtan uca testler gerçek CSP altında çalışır.
+- 404 geri dönüşündeki "sayfa bulunamadı" yanıp sönmesi: `404.html` ilk boyamadan önce küçük bir satır içi betikle adresin mekân adresi olup olmadığına bakar ve öyleyse yazıyı gizler.
+- Gece derlemesi: GitHub Actions cron UTC çalıştığı için 01:00 ve 02:00 UTC'de iki iş tanımlıdır; yalnızca Paris saatiyle 03:xx'e denk gelen Cloudflare deploy hook'unu tetikler.
+
 **Faz 8 – Gerçek veri (Strasbourg)**
 - (Açık karar 16.2'ye bağlı) OpenStreetMap'ten Strasbourg bölgesindeki ibadet yerlerini (`amenity=place_of_worship` + `religion=muslim`) Overpass API ile çeken bir **içe aktarma betiği** (`scripts/import-osm.ts`). İçe aktarılan yerler `unverified` durumunda ve `source = 'osm'` etiketiyle gelir.
 - Saha ekibi için toplu ekleme kolaylığı: CSV'den içe aktarma (yalnızca admin).
@@ -551,9 +562,9 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 
 ## 16. Açık kararlar (proje sahibi karar verecek)
 
-1. **Alan adı ve marka kontrolü.** İsim **Sabil** olarak kararlaştırıldı. Hâlâ yapılacaklar: alan adı (mevcut alan adının alt alanı veya ör. `sabil-priere.fr`) ve TMview / INPI'de Nice sınıfı 9 ve 42 için marka araştırması.
+1. **Alan adı ve marka kontrolü.** İsim **Sabil** olarak kararlaştırıldı. ~~Alan adı~~ → ilk yayın **`sabil.miraczor.dev`** (proje sahibinin mevcut alan adının alt alanı); proje büyüyünce **`sabil.app`** alınıp taşınacak (karar: 30 Kasım 2026). Taşımayı kolaylaştırmak için alan adı kodda tek bir ortam değişkeninde tutulur. Hâlâ yapılacak: TMview / INPI'de Nice sınıfı 9 ve 42 için marka araştırması.
 2. **Veri lisansı:** OSM verisi içe aktarılırsa veritabanının **ODbL** ile açık lisanslanması gerekir (vakıf ruhuna da uygun). İçe aktarılmazsa tüm veri elle toplanır.
-3. **Kod lisansı:** AGPL-3.0 (türevler de açık kalır) veya MIT (en serbest).
+3. ~~**Kod lisansı**~~ → **AGPL-3.0** (türevler de açık kalır; karar: 30 Kasım 2026).
 4. ~~**Fransa için varsayılan vakit hesaplama yöntemi**~~ → **UOIF 12°** (karar: 30 Kasım 2026). Yerel camilerle konuşulunca gerekirse `DEFAULT_PRAYER_SETTINGS` tek satırla değiştirilir.
-5. **Dernek yapısı** (Alsace-Moselle yerel hukuku) ve gizlilik politikasındaki "veri sorumlusu" bilgisi.
+5. **Dernek yapısı** (Alsace-Moselle yerel hukuku). ~~Veri sorumlusu~~ → şimdilik **proje sahibi (kişi olarak)**; ileride bir dernek kurulursa gizlilik politikasında dernekle değiştirilecek (karar: 30 Kasım 2026).
 6. **MAWAQIT ile iş birliği:** Camiler için onların verisine bağlantı veya yönlendirme yapılıp yapılmayacağı.

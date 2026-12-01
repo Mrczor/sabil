@@ -16,3 +16,12 @@ export const amiri = Amiri({
   subsets: ["latin"],
   display: "swap",
 });
+
+// Arabic text of the hadith on the About page only. Not preloaded, so other
+// pages never download it.
+export const amiriArabic = Amiri({
+  weight: "400",
+  subsets: ["arabic"],
+  display: "swap",
+  preload: false,
+});

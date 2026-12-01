@@ -11,7 +11,7 @@ const config = {
     "index.html",
     "404.html",
     "{fr,tr,en}.html",
-    "{fr,tr,en}/{add,login,profile,moderation,prayer-times}.html",
+    "{fr,tr,en}/{add,login,profile,moderation,admin,prayer-times,about,guidelines,privacy}.html",
     "{fr,tr,en}/place/new.html",
     "{fr,tr,en}/auth/callback.html",
     "icons/*.png",

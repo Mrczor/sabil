@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Sabil — a stop for prayer",
-    "description": "A community map of places to pray: mosques, prayer halls, quiet rooms and more."
+    "description": "A community map of places to pray: mosques, prayer halls, quiet rooms and more.",
+    "ogAlt": "Sabil — a stop for prayer"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -115,7 +116,8 @@
     "notFound": "This place doesn’t exist or was removed.",
     "error": "Could not load this place. Check your connection.",
     "backToMap": "Back to the map",
-    "showOnMap": "Show on map"
+    "showOnMap": "Show on map",
+    "cityLink": "More places in {city}"
   },
   "Filters": {
     "button": "Filters",
@@ -524,6 +526,161 @@
     "title": "Menu",
     "tagline": "Find a place to pray, near you.",
     "promise": "Free, no ads, no tracking.",
-    "map": "Map"
+    "map": "Map",
+    "about": "About",
+    "guidelines": "Community guidelines",
+    "privacy": "Privacy"
+  },
+  "Footer": {
+    "label": "Site links",
+    "source": "Source code"
+  },
+  "StaticPage": {
+    "contact": "Write to {email}"
+  },
+  "About": {
+    "title": "About",
+    "description": "What Sabil is, where its name comes from and the principles it follows.",
+    "hadithTitle": "The hadith behind it",
+    "hadithArabic": "مَا لِي وَلِلدُّنْيَا، مَا أَنَا فِي الدُّنْيَا إِلَّا كَرَاكِبٍ اسْتَظَلَّ تَحْتَ شَجَرَةٍ ثُمَّ رَاحَ وَتَرَكَهَا",
+    "hadithTranslation": "“What have I to do with this world? I am in this world only like a rider who takes shade under a tree, then moves on and leaves it.”",
+    "hadithSource": "Tirmidhi, Zuhd 44 (no. 2377); Ibn Majah, Zuhd 3 (no. 4109)",
+    "sections": {
+      "what": {
+        "title": "What is Sabil?",
+        "body": "Sabil brings every place where you can pray onto one map: mosques, prayer halls, prayer corners in restaurants and malls, quiet rooms on campuses, motorway rest areas… Places are added and checked by volunteers.\n\nThe first region is Strasbourg and Kehl. More cities will follow as people contribute."
+      },
+      "name": {
+        "title": "What the name means",
+        "body": "A sabil (sebil in Turkish) is a public fountain, given as a waqf, that offers water to passers-by in Ottoman and Islamic cities. The word also means the road: ibn as-sabil is the traveller.\n\nSabil wants to help every Muslim on the road find that short stop: some shade for prayer."
+      },
+      "principles": {
+        "title": "The waqf spirit",
+        "body": "- Free and ad-free. No sponsored listings, no paid promotion.\n- Your data is never sold or shared. No analytics or tracking tools.\n- No account needed to see the map. Your location is never sent to our server.\n- The code is open source (AGPL-3.0 licence)."
+      },
+      "contribute": {
+        "title": "How can I help?",
+        "body": "Add a place you know, confirm the ones you visit (“Still valid”), add a photo. Every contribution makes the road easier for the next traveller."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "A question, an idea, a mistake? {email}"
+      }
+    }
+  },
+  "Guidelines": {
+    "title": "Community guidelines",
+    "description": "What can be added to Sabil and how to keep the map reliable.",
+    "sections": {
+      "what": {
+        "title": "What can be added?",
+        "body": "Any place open to the public where you can pray: mosques and prayer halls, prayer rooms in a restaurant, café or shop, quiet rooms in a school, hospital, station or workplace, motorway rest areas."
+      },
+      "homes": {
+        "title": "No private homes",
+        "body": "Every place on the map is public. For everyone's safety, never add a private home, a personal address or a place only open to friends and family. If you see one, use “Report”: moderators will hide it."
+      },
+      "accuracy": {
+        "title": "Accurate, up-to-date information",
+        "body": "- Write what you know or have seen; if unsure, choose “I don't know”.\n- Keep directions short and clear: floor, door, who to ask.\n- If a place has closed or something is wrong, say “No longer valid” or suggest an edit."
+      },
+      "photos": {
+        "title": "Photos",
+        "body": "Only upload photos of the prayer space, the entrance or the wudu area. Photos showing faces, personal information or number plates are rejected. Every photo is checked by a moderator before it is published."
+      },
+      "respect": {
+        "title": "Respect",
+        "body": "Sabil runs in the spirit of a waqf. Ads, links, hurtful or discriminatory content and sectarian arguments are removed. Accounts that repeatedly break the rules can be muted for a while."
+      },
+      "moderation": {
+        "title": "Moderation",
+        "body": "Moderators are volunteers. They review reports, edit suggestions and photos, and can close or hide a place. Every moderation action is logged."
+      }
+    }
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "description": "What data Sabil collects, what it does not collect, and your rights.",
+    "draftNotice": "This text is a draft. It will be reviewed by a lawyer before the public launch.",
+    "updated": "Last updated: 1 December 2026",
+    "sections": {
+      "controller": {
+        "title": "Data controller",
+        "body": "Sabil is a volunteer project run by {controller}. Contact: {email}"
+      },
+      "data": {
+        "title": "Data we collect",
+        "body": "- Account: your email address (or the one of your Google account) and, if you like, a display name.\n- Contributions: places you add, confirmations, ratings, edit suggestions, photos and reports. They are linked to your account.\n- Technical logs: our hosting providers may keep short-lived request logs (such as IP addresses) for security."
+      },
+      "notCollected": {
+        "title": "What we do not collect",
+        "body": "- Your location is never sent to our server or stored. Nearby places are sorted on your device; the map area we ask for is rounded to about 100 m.\n- Your prayer time settings and chosen city stay on your device.\n- No analytics, advertising or tracking tools. Your data is never sold or shared."
+      },
+      "sensitive": {
+        "title": "Why so careful?",
+        "body": "Using a prayer places app can indirectly reveal a religious belief, which is special category data under Article 9 of the GDPR. So we only collect the minimum the service needs to work."
+      },
+      "purpose": {
+        "title": "Purpose and legal basis",
+        "body": "Account data is used to provide the service: signing in, crediting your contributions, preventing abuse (GDPR Art. 6(1)(b) and 6(1)(f)). An account is optional: the map works without one."
+      },
+      "public": {
+        "title": "What is public",
+        "body": "Places you add, approved photos and your display name are public. Your email address is never shown."
+      },
+      "processors": {
+        "title": "Service providers",
+        "body": "- Supabase (database, sign-in, photos): servers in Frankfurt, Germany (EU).\n- Cloudflare: website hosting and security.\n- Brevo: sending sign-in emails (France, EU).\n- OpenFreeMap (map tiles) and OpenStreetMap Nominatim (address search): they receive the map area shown or the text you search for, never your location.\n- Google, only if you choose to sign in with Google."
+      },
+      "cookies": {
+        "title": "Cookies and local storage",
+        "body": "We only keep what is needed on your device: your sign-in session, language, settings and recently viewed places for offline use. With no tracking cookies, no consent banner is needed."
+      },
+      "retention": {
+        "title": "How long we keep data",
+        "body": "Your data is kept until you delete your account. Your personal data is then erased; places you added stay on the map, anonymised as “Volunteer”."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "From your profile you can download your data (JSON) and delete your account. For access, correction, erasure, objection and your other rights, write to us: {email}. You can also complain to the French data protection authority, the CNIL (cnil.fr)."
+      }
+    }
+  },
+  "City": {
+    "title": "Places to pray in {city}",
+    "description": "{count, plural, one {# place to pray} other {# places to pray}} in {city}: mosques, prayer halls, quiet rooms… with wudu, women's sections and opening hours.",
+    "count": "{count, plural, one {# place} other {# places}} added by the community",
+    "openMap": "Open on the map",
+    "empty": "No places recorded here yet.",
+    "otherCities": "Other cities",
+    "mapLabel": "Map of places in {city}"
+  },
+  "Admin": {
+    "title": "Administration",
+    "link": "Administration",
+    "notAllowed": "This page is for administrators only.",
+    "moderators": "Moderators",
+    "intro": "Moderators can act everywhere. They see the moderation panel in the menu.",
+    "emailLabel": "Email of the new moderator",
+    "emailHint": "The person must have signed in to Sabil once.",
+    "add": "Make moderator",
+    "remove": "Remove",
+    "removeLabel": "Remove {email} as moderator",
+    "confirmRemove": "Remove {email} as moderator?",
+    "role": {
+      "admin": "Admin",
+      "moderator": "Moderator"
+    },
+    "regions": "Limited to: {regions}",
+    "empty": "No moderators yet.",
+    "loading": "Loading…",
+    "error": "The list could not be loaded.",
+    "done": "Saved."
+  },
+  "AdminErrors": {
+    "not_found": "No account with this email. Ask them to sign in once first.",
+    "is_admin": "Administrators cannot be changed here.",
+    "not_allowed": "You cannot do this.",
+    "generic": "Something went wrong. Try again."
   }
 }

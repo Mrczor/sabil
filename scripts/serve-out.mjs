@@ -1,8 +1,10 @@
 // Tiny static server for the `out/` folder, mimicking Cloudflare Pages:
 // "/fr" -> out/fr.html, "/a/" -> out/a/index.html, unknown -> out/404.html (status 404).
+// Also applies out/_headers (written by scripts/gen-headers.mjs) like Cloudflare does,
+// so the e2e tests run under the real Content Security Policy.
 // Used by `pnpm start` and the Playwright tests. No dependencies on purpose.
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 
@@ -24,6 +26,42 @@ const TYPES = {
   ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json",
 };
+
+/** Cloudflare `_headers` format: a path pattern line, then indented "Name: value" lines. */
+async function loadHeaderRules() {
+  let text = "";
+  try {
+    text = await readFile(join(ROOT, "_headers"), "utf8");
+  } catch {
+    return [];
+  }
+  const rules = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim() || line.trim().startsWith("#")) continue;
+    if (!/^\s/.test(line)) {
+      // Only "*" is special in _headers paths; escape everything else.
+      const pattern = line
+        .trim()
+        .split("*")
+        .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
+        .join(".*");
+      rules.push({ test: new RegExp(`^${pattern}$`), headers: {} });
+    } else if (rules.length > 0) {
+      const index = line.indexOf(":");
+      rules.at(-1).headers[line.slice(0, index).trim()] = line
+        .slice(index + 1)
+        .trim();
+    }
+  }
+  return rules;
+}
+
+const headerRules = await loadHeaderRules();
+const headersFor = (pathname) =>
+  Object.assign(
+    {},
+    ...headerRules.filter((r) => r.test.test(pathname)).map((r) => r.headers),
+  );
 
 async function isFile(path) {
   try {
@@ -48,6 +86,7 @@ createServer(async (req, res) => {
   const file = await resolveFile(pathname);
   const target = file ?? join(ROOT, "404.html");
   res.writeHead(file ? 200 : 404, {
+    ...headersFor(pathname),
     "Content-Type": TYPES[extname(target)] ?? "application/octet-stream",
   });
   createReadStream(target).pipe(res);

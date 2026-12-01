@@ -3,9 +3,13 @@
 import {
   CircleUserRound,
   Clock,
+  Info,
+  KeyRound,
+  LockKeyhole,
   LogIn,
   Map as MapIcon,
   Plus,
+  ScrollText,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -64,6 +68,7 @@ export function AppMenu({
   const tAdd = useTranslations("Add");
   const tAuth = useTranslations("Auth");
   const tModeration = useTranslations("Moderation");
+  const tAdmin = useTranslations("Admin");
   const tLocale = useTranslations("LocaleSwitcher");
   const { user, loading } = useAuth();
   const profile = useProfile();
@@ -137,6 +142,27 @@ export function AppMenu({
               {tModeration("link")}
             </MenuLink>
           )}
+          {role === "admin" && (
+            <MenuLink href="/admin" icon={<KeyRound />} onNavigate={onClose}>
+              {tAdmin("link")}
+            </MenuLink>
+          )}
+        </ul>
+
+        <ul className="mt-4 flex flex-col gap-0.5 border-t pt-4">
+          <MenuLink href="/about" icon={<Info />} onNavigate={onClose}>
+            {t("about")}
+          </MenuLink>
+          <MenuLink
+            href="/guidelines"
+            icon={<ScrollText />}
+            onNavigate={onClose}
+          >
+            {t("guidelines")}
+          </MenuLink>
+          <MenuLink href="/privacy" icon={<LockKeyhole />} onNavigate={onClose}>
+            {t("privacy")}
+          </MenuLink>
         </ul>
 
         <section className="mt-4 border-t px-4 pt-4 pb-2">
