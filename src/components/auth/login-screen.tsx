@@ -60,29 +60,44 @@ export function LoginScreen() {
     }
     setBusy(true);
     setError(null);
-    const { error } = await getSupabase().auth.signInWithOtp({
-      email: email.trim(),
-      options: {
-        emailRedirectTo: authCallbackUrl(window.location.origin, locale, next),
-        shouldCreateUser: true,
-      },
-    });
-    setBusy(false);
-    if (error) setError(errorKey(error, "genericError"));
-    else setStep("code");
+    try {
+      const { error } = await getSupabase().auth.signInWithOtp({
+        email: email.trim(),
+        options: {
+          emailRedirectTo: authCallbackUrl(
+            window.location.origin,
+            locale,
+            next,
+          ),
+          shouldCreateUser: true,
+        },
+      });
+      if (error) setError(errorKey(error, "genericError"));
+      else setStep("code");
+    } catch {
+      // Network failure or missing Supabase config: never leave the button stuck.
+      setError("genericError");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function verifyCode(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError(null);
-    const { error } = await getSupabase().auth.verifyOtp({
-      email: email.trim(),
-      token: code.trim(),
-      type: "email",
-    });
-    setBusy(false);
-    if (error) setError(errorKey(error, "invalidCode"));
+    try {
+      const { error } = await getSupabase().auth.verifyOtp({
+        email: email.trim(),
+        token: code.trim(),
+        type: "email",
+      });
+      if (error) setError(errorKey(error, "invalidCode"));
+    } catch {
+      setError("genericError");
+    } finally {
+      setBusy(false);
+    }
     // On success the auth listener updates `user` and the effect above redirects.
   }
 

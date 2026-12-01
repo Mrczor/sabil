@@ -80,24 +80,61 @@ export function formatAddress(
   };
 }
 
+/**
+ * Main language of a country, for stored addresses. Unknown countries keep
+ * the first answer. Extend this list when the map grows to other countries.
+ */
+const COUNTRY_LANGUAGES: Record<string, string> = {
+  FR: "fr",
+  DE: "de",
+  BE: "fr",
+  LU: "fr",
+  CH: "de",
+  AT: "de",
+  NL: "nl",
+  IT: "it",
+  ES: "es",
+  GB: "en",
+  IE: "en",
+  TR: "tr",
+};
+
+export function countryLanguage(countryCode: string): string | null {
+  return COUNTRY_LANGUAGES[countryCode.toUpperCase()] ?? null;
+}
+
+/**
+ * Address of a place being added, in the language of the place's own country
+ * ("Strasbourg", not "Strazburg" for a Turkish-speaking user), so the stored
+ * address and city are the same whoever adds the place and city pages do not
+ * split. Asks in the user's language first; asks again only if the country's
+ * language differs.
+ */
 export async function reverseGeocode(
   point: LngLat,
   locale: string,
   signal?: AbortSignal,
 ): Promise<AddressSuggestion | null> {
-  const params = new URLSearchParams({
-    format: "jsonv2",
-    lat: point.lat.toFixed(6),
-    lon: point.lng.toFixed(6),
-    zoom: "18",
-    addressdetails: "1",
-    "accept-language": locale,
-  });
-  const result = await throttledJson<NominatimResult | { error: string }>(
-    `${BASE}/reverse?${params}`,
-    signal,
-  );
-  return "error" in result ? null : formatAddress(result.address);
+  const ask = async (language: string) => {
+    const params = new URLSearchParams({
+      format: "jsonv2",
+      lat: point.lat.toFixed(6),
+      lon: point.lng.toFixed(6),
+      zoom: "18",
+      addressdetails: "1",
+      "accept-language": language,
+    });
+    const result = await throttledJson<NominatimResult | { error: string }>(
+      `${BASE}/reverse?${params}`,
+      signal,
+    );
+    return "error" in result ? null : formatAddress(result.address);
+  };
+
+  const first = await ask(locale);
+  if (!first) return null;
+  const local = countryLanguage(first.countryCode);
+  return local && local !== locale ? ((await ask(local)) ?? first) : first;
 }
 
 export interface AddressHit {
