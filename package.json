@@ -2,9 +2,10 @@
   "name": "sabil",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "node scripts/copy-maplibre-worker.mjs && node scripts/gen-manifests.mjs && next dev",
-    "build": "node scripts/copy-maplibre-worker.mjs && node scripts/gen-manifests.mjs && next build && serwist build serwist.config.mjs",
+    "build": "node scripts/copy-maplibre-worker.mjs && node scripts/gen-manifests.mjs && next build && serwist build serwist.config.mjs && node scripts/gen-headers.mjs",
     "start": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p src/sw",

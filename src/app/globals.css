@@ -189,3 +189,8 @@
     inset-block-start: 4.75rem;
   }
 }
+
+/* 404.html on a place URL: no "page not found" flash before the place renders. */
+html[data-place-route] .not-found-message {
+  display: none;
+}

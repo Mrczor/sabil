@@ -8,6 +8,7 @@ import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
 import { AuthProvider } from "@/lib/auth/auth-provider";
 import { routing } from "@/i18n/routing";
 import { amiri, inter } from "@/lib/fonts";
+import { SITE_URL } from "@/lib/constants";
 import { getDirection } from "@/lib/locale";
 
 export const dynamicParams = false;
@@ -27,6 +28,8 @@ export async function generateMetadata({
     namespace: "Metadata",
   });
   return {
+    // Makes relative Open Graph image URLs absolute (SPEC 8.1).
+    metadataBase: new URL(SITE_URL),
     title: t("title"),
     description: t("description"),
     // One manifest per language, so the installed app opens in that language (SPEC 10).

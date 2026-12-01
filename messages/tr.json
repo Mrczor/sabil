@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Sabil — namaz için bir mola",
-    "description": "Namaz kılınabilecek yerlerin topluluk haritası: camiler, mescitler, sessiz odalar ve daha fazlası."
+    "description": "Namaz kılınabilecek yerlerin topluluk haritası: camiler, mescitler, sessiz odalar ve daha fazlası.",
+    "ogAlt": "Sabil — namaz için bir mola"
   },
   "LocaleSwitcher": {
     "label": "Dil",
@@ -115,7 +116,8 @@
     "notFound": "Bu yer bulunamadı veya kaldırıldı.",
     "error": "Bu yer yüklenemedi. İnternet bağlantını kontrol et.",
     "backToMap": "Haritaya dön",
-    "showOnMap": "Haritada göster"
+    "showOnMap": "Haritada göster",
+    "cityLink": "{city} içindeki diğer yerler"
   },
   "Filters": {
     "button": "Filtreler",
@@ -524,6 +526,161 @@
     "title": "Menü",
     "tagline": "Yakınında namaz kılacak bir yer bul.",
     "promise": "Ücretsiz, reklamsız, takip yok.",
-    "map": "Harita"
+    "map": "Harita",
+    "about": "Hakkında",
+    "guidelines": "Topluluk kuralları",
+    "privacy": "Gizlilik"
+  },
+  "Footer": {
+    "label": "Site bağlantıları",
+    "source": "Kaynak kod"
+  },
+  "StaticPage": {
+    "contact": "{email} adresine yaz"
+  },
+  "About": {
+    "title": "Hakkında",
+    "description": "Sabil nedir, adı nereden gelir ve hangi ilkelere bağlıdır.",
+    "hadithTitle": "İlham aldığı hadis",
+    "hadithArabic": "مَا لِي وَلِلدُّنْيَا، مَا أَنَا فِي الدُّنْيَا إِلَّا كَرَاكِبٍ اسْتَظَلَّ تَحْتَ شَجَرَةٍ ثُمَّ رَاحَ وَتَرَكَهَا",
+    "hadithTranslation": "“Benim dünyayla ne işim var? Ben dünyada, bir ağacın altında gölgelenip sonra onu bırakıp yoluna devam eden bir yolcu gibiyim.”",
+    "hadithSource": "Tirmizî, Zühd 44 (no. 2377); İbn Mâce, Zühd 3 (no. 4109)",
+    "sections": {
+      "what": {
+        "title": "Sabil nedir?",
+        "body": "Sabil, namaz kılınabilecek her yeri tek bir haritada toplar: camiler, mescitler, restoran ve AVM'lerdeki namaz odaları, kampüslerdeki sessiz odalar, dinlenme tesisleri… Yerleri gönüllüler ekler ve doğrular.\n\nİlk bölge Strasbourg ve Kehl. Katkılar arttıkça başka şehirler de gelecek."
+      },
+      "name": {
+        "title": "İsmin anlamı",
+        "body": "Sebil (Arapça sabîl), Osmanlı ve İslam şehirlerinde yoldan geçenlere vakıf olarak su veren çeşmelerin adıdır. Kelime aynı zamanda yolu anlatır: ibnü's-sebîl, yolcu demektir.\n\nSabil de yoldaki her Müslümana o kısa molayı, yani namaz için bir gölgeyi bulmasında yardım etmek ister."
+      },
+      "principles": {
+        "title": "Vakıf ruhu",
+        "body": "- Ücretsiz ve reklamsız. Sponsorlu listeleme veya ücretli öne çıkarma yok.\n- Verilerin satılmaz, paylaşılmaz. Analitik veya takip aracı kullanılmaz.\n- Haritayı görmek için hesap gerekmez. Konumun sunucumuza hiç gönderilmez.\n- Kod açık kaynaktır (AGPL-3.0 lisansı)."
+      },
+      "contribute": {
+        "title": "Nasıl katkı verebilirim?",
+        "body": "Bildiğin bir yeri ekle, uğradığın yerleri “Hâlâ uygun” diyerek doğrula, fotoğraf ekle. Her katkı, bir sonraki yolcunun işini kolaylaştırır."
+      },
+      "contact": {
+        "title": "İletişim",
+        "body": "Soru, öneri veya hata bildirimi için: {email}"
+      }
+    }
+  },
+  "Guidelines": {
+    "title": "Topluluk kuralları",
+    "description": "Sabil'e neler eklenebilir ve harita nasıl güvenilir tutulur.",
+    "sections": {
+      "what": {
+        "title": "Neler eklenebilir?",
+        "body": "Herkese açık ve namaz kılmaya uygun her yer: cami ve mescitler, restoran, kafe veya mağazalardaki namaz odaları, okul, hastane, istasyon ve iş yerlerindeki sessiz odalar, dinlenme tesisleri."
+      },
+      "homes": {
+        "title": "Özel evler eklenemez",
+        "body": "Haritadaki tüm konumlar herkese açıktır. Herkesin güvenliği için özel ev, kişisel adres veya yalnızca tanıdıklara açık yerler eklenmez. Böyle bir yer görürsen “Bildir” ile haber ver; moderatörler gizler."
+      },
+      "accuracy": {
+        "title": "Doğru ve güncel bilgi",
+        "body": "- Bildiğin veya gördüğün bilgiyi yaz; emin değilsen “Bilmiyorum”u seç.\n- Giriş tarifini kısa ve net tut: kat, kapı, kime sorulacağı.\n- Bir yer kapandıysa veya bilgisi yanlışsa “Artık uygun değil” de ya da düzenleme öner."
+      },
+      "photos": {
+        "title": "Fotoğraflar",
+        "body": "Yalnızca namaz alanını, girişi veya abdesthaneyi gösteren fotoğraflar yükle. İnsan yüzü, kişisel bilgi veya araç plakası içeren fotoğraflar kabul edilmez. Her fotoğraf yayından önce bir moderatör tarafından incelenir."
+      },
+      "respect": {
+        "title": "Saygı",
+        "body": "Sabil vakıf ruhuyla yürür. Reklam, bağlantı, kırıcı veya ayrımcı içerik ve mezhep tartışmaları kaldırılır. Kuralları tekrar tekrar çiğneyen hesaplar geçici olarak susturulabilir."
+      },
+      "moderation": {
+        "title": "Moderasyon",
+        "body": "Moderatörler gönüllüdür. Şikayetleri, düzenleme önerilerini ve fotoğrafları inceler; gerekirse bir yeri kapatır veya gizler. Her moderasyon işlemi kayıt altına alınır."
+      }
+    }
+  },
+  "Privacy": {
+    "title": "Gizlilik politikası",
+    "description": "Sabil hangi verileri toplar, hangilerini toplamaz ve hakların neler.",
+    "draftNotice": "Bu metin bir taslaktır. Herkese açık yayından önce bir hukukçu tarafından gözden geçirilecektir.",
+    "updated": "Son güncelleme: 1 Aralık 2026",
+    "sections": {
+      "controller": {
+        "title": "Veri sorumlusu",
+        "body": "Sabil, {controller} tarafından yürütülen gönüllü bir projedir. İletişim: {email}"
+      },
+      "data": {
+        "title": "Topladığımız veriler",
+        "body": "- Hesap: e-posta adresin (veya Google hesabının e-postası) ve istersen bir görünen ad.\n- Katkıların: eklediğin yerler, doğrulamalar, puanlar, düzenleme önerileri, fotoğraflar ve şikayetler. Bunlar hesabına bağlı tutulur.\n- Teknik kayıtlar: barındırma sağlayıcılarımız güvenlik için kısa süreli istek kayıtları (IP adresi gibi) tutabilir."
+      },
+      "notCollected": {
+        "title": "Toplamadıklarımız",
+        "body": "- Konumun sunucumuza gönderilmez ve saklanmaz. Yakındaki yerler cihazında sıralanır; istenen harita alanı yaklaşık 100 m'ye yuvarlanır.\n- Namaz vakti ayarların ve seçtiğin şehir yalnızca cihazında kalır.\n- Analitik, reklam veya takip aracı yoktur. Verilerin satılmaz, paylaşılmaz."
+      },
+      "sensitive": {
+        "title": "Neden bu kadar dikkatliyiz?",
+        "body": "Bir namaz yeri uygulaması kullanmak dinî inancını dolaylı olarak açığa vurabilir. Bu, GDPR madde 9'a göre özel nitelikli bir veridir. Bu yüzden yalnızca hizmetin çalışması için gereken en az veriyi topluyoruz."
+      },
+      "purpose": {
+        "title": "Amaç ve hukuki dayanak",
+        "body": "Hesap verilerin hizmeti sunmak için işlenir: giriş, katkılarının sana ait gösterilmesi, kötüye kullanımın önlenmesi (GDPR md. 6.1.b ve 6.1.f). Hesap açmak isteğe bağlıdır; harita hesapsız kullanılabilir."
+      },
+      "public": {
+        "title": "Herkese açık olanlar",
+        "body": "Eklediğin yerler, onaylanan fotoğraflar ve görünen adın herkese açıktır. E-posta adresin hiçbir zaman gösterilmez."
+      },
+      "processors": {
+        "title": "Hizmet sağlayıcılar",
+        "body": "- Supabase (veritabanı, giriş, fotoğraflar): sunucular Frankfurt, Almanya (AB).\n- Cloudflare: sitenin barındırılması ve güvenliği.\n- Brevo: giriş e-postalarının gönderimi (Fransa, AB).\n- OpenFreeMap (harita karoları) ve OpenStreetMap Nominatim (adres arama): yalnızca görüntülenen harita alanını veya aradığın metni alırlar, konumunu asla.\n- Google, yalnızca Google ile giriş yapmayı seçersen."
+      },
+      "cookies": {
+        "title": "Çerezler ve yerel depolama",
+        "body": "Cihazında yalnızca gerekenleri tutuyoruz: giriş oturumu, dil, ayarlar ve çevrimdışı kullanım için son baktığın yerler. Takip çerezi olmadığı için çerez onay bandına gerek yoktur."
+      },
+      "retention": {
+        "title": "Saklama süresi",
+        "body": "Verilerin hesabını silene kadar saklanır. Hesabını sildiğinde kişisel verilerin silinir; eklediğin yerler haritada kalır ama “Gönüllü” olarak anonimleşir."
+      },
+      "rights": {
+        "title": "Hakların",
+        "body": "Profil sayfandan verilerini indirebilir (JSON) ve hesabını silebilirsin. Erişim, düzeltme, silme, itiraz ve diğer hakların için bize yaz: {email}. Fransa'daki veri koruma otoritesi CNIL'e (cnil.fr) de başvurabilirsin."
+      }
+    }
+  },
+  "City": {
+    "title": "{city} namaz yerleri",
+    "description": "{city} içinde {count} namaz yeri: camiler, mescitler, sessiz odalar… abdest imkânı, kadınlar bölümü ve açılış saatleriyle.",
+    "count": "Topluluğun eklediği {count} yer",
+    "openMap": "Haritada aç",
+    "empty": "Burada henüz kayıtlı yer yok.",
+    "otherCities": "Diğer şehirler",
+    "mapLabel": "{city} namaz yerleri haritası"
+  },
+  "Admin": {
+    "title": "Yönetim",
+    "link": "Yönetim",
+    "notAllowed": "Bu sayfa yalnızca yöneticiler içindir.",
+    "moderators": "Moderatörler",
+    "intro": "Moderatörler her yerde işlem yapabilir. Menüde moderasyon panelini görürler.",
+    "emailLabel": "Yeni moderatörün e-postası",
+    "emailHint": "Kişinin Sabil'e en az bir kez giriş yapmış olması gerekir.",
+    "add": "Moderatör yap",
+    "remove": "Kaldır",
+    "removeLabel": "{email} moderatörlükten kaldır",
+    "confirmRemove": "{email} moderatörlükten kaldırılsın mı?",
+    "role": {
+      "admin": "Yönetici",
+      "moderator": "Moderatör"
+    },
+    "regions": "Sınırlı bölge: {regions}",
+    "empty": "Henüz moderatör yok.",
+    "loading": "Yükleniyor…",
+    "error": "Liste yüklenemedi.",
+    "done": "Kaydedildi."
+  },
+  "AdminErrors": {
+    "not_found": "Bu e-postayla bir hesap yok. Önce bir kez giriş yapmasını iste.",
+    "is_admin": "Yöneticiler burada değiştirilemez.",
+    "not_allowed": "Bunu yapamazsın.",
+    "generic": "Bir hata oluştu. Tekrar dene."
   }
 }

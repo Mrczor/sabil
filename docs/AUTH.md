@@ -12,7 +12,7 @@ Nothing is really sent. Supabase delivers every email to **Mailpit**: http://127
 
 The email template is in `supabase/templates/magic_link.html` (FR/TR/EN in one email).
 
-For production (phase 7), Supabase sends through Brevo SMTP. See `docs/DEPLOY.md` (written in phase 7).
+For production, Supabase sends through Brevo SMTP. See `docs/DEPLOY.md`.
 
 ## Turning on Google sign-in (local)
 
@@ -39,4 +39,4 @@ You need a Google account. Everything is free.
 
 The "Continue with Google" button then appears on the sign-in page.
 
-For production, the redirect URI becomes `https://<your-project>.supabase.co/auth/v1/callback` (phase 7).
+For production, the redirect URI becomes `https://<your-project>.supabase.co/auth/v1/callback` (see `docs/DEPLOY.md`).

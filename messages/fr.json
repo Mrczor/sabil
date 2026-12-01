@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Sabil — une halte pour la prière",
-    "description": "Carte collaborative des lieux où prier : mosquées, salles de prière, salles de recueillement et plus encore."
+    "description": "Carte collaborative des lieux où prier : mosquées, salles de prière, salles de recueillement et plus encore.",
+    "ogAlt": "Sabil — une halte pour la prière"
   },
   "LocaleSwitcher": {
     "label": "Langue",
@@ -115,7 +116,8 @@
     "notFound": "Ce lieu n’existe pas ou a été retiré.",
     "error": "Impossible de charger ce lieu. Vérifiez votre connexion.",
     "backToMap": "Retour à la carte",
-    "showOnMap": "Voir sur la carte"
+    "showOnMap": "Voir sur la carte",
+    "cityLink": "Autres lieux à {city}"
   },
   "Filters": {
     "button": "Filtres",
@@ -524,6 +526,161 @@
     "title": "Menu",
     "tagline": "Trouver un lieu pour prier, près de vous.",
     "promise": "Gratuit, sans publicité, sans pistage.",
-    "map": "Carte"
+    "map": "Carte",
+    "about": "À propos",
+    "guidelines": "Règles de la communauté",
+    "privacy": "Confidentialité"
+  },
+  "Footer": {
+    "label": "Liens du site",
+    "source": "Code source"
+  },
+  "StaticPage": {
+    "contact": "Écrire à {email}"
+  },
+  "About": {
+    "title": "À propos",
+    "description": "Ce qu’est Sabil, d’où vient son nom et les principes qu’il suit.",
+    "hadithTitle": "Le hadith qui l’inspire",
+    "hadithArabic": "مَا لِي وَلِلدُّنْيَا، مَا أَنَا فِي الدُّنْيَا إِلَّا كَرَاكِبٍ اسْتَظَلَّ تَحْتَ شَجَرَةٍ ثُمَّ رَاحَ وَتَرَكَهَا",
+    "hadithTranslation": "« Qu’ai-je à faire de ce bas monde ? Je ne suis en ce monde que comme un voyageur qui s’abrite à l’ombre d’un arbre, puis repart et le laisse. »",
+    "hadithSource": "Tirmidhî, Zuhd 44 (n° 2377) ; Ibn Mâja, Zuhd 3 (n° 4109)",
+    "sections": {
+      "what": {
+        "title": "Qu’est-ce que Sabil ?",
+        "body": "Sabil réunit sur une seule carte tous les lieux où l’on peut prier : mosquées, salles de prière, coins prière dans les restaurants et les centres commerciaux, salles de recueillement sur les campus, aires d’autoroute… Les lieux sont ajoutés et vérifiés par des bénévoles.\n\nLa première région est Strasbourg et Kehl. D’autres villes suivront au fil des contributions."
+      },
+      "name": {
+        "title": "Le sens du nom",
+        "body": "Un sabil (sebil en turc) est une fontaine publique, offerte en waqf, qui donne de l’eau aux passants dans les villes ottomanes et islamiques. Le mot désigne aussi le chemin : ibn as-sabîl, c’est le voyageur.\n\nSabil veut aider chaque musulman en route à trouver cette courte halte : une ombre pour la prière."
+      },
+      "principles": {
+        "title": "L’esprit du waqf",
+        "body": "- Gratuit et sans publicité. Pas de fiche sponsorisée ni de mise en avant payante.\n- Vos données ne sont ni vendues ni partagées. Aucun outil d’analyse ou de pistage.\n- Pas besoin de compte pour voir la carte. Votre position n’est jamais envoyée à notre serveur.\n- Le code est ouvert (licence AGPL-3.0)."
+      },
+      "contribute": {
+        "title": "Comment contribuer ?",
+        "body": "Ajoutez un lieu que vous connaissez, confirmez ceux où vous passez (« Toujours valable »), ajoutez une photo. Chaque contribution facilite la route du prochain voyageur."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Une question, une idée, une erreur ? {email}"
+      }
+    }
+  },
+  "Guidelines": {
+    "title": "Règles de la communauté",
+    "description": "Ce que l’on peut ajouter sur Sabil et comment garder la carte fiable.",
+    "sections": {
+      "what": {
+        "title": "Que peut-on ajouter ?",
+        "body": "Tout lieu accessible au public où l’on peut prier : mosquées et salles de prière, coins prière dans un restaurant, un café ou un magasin, salles calmes dans une école, un hôpital, une gare ou un lieu de travail, aires d’autoroute."
+      },
+      "homes": {
+        "title": "Pas de domicile privé",
+        "body": "Tous les lieux de la carte sont publics. Pour la sécurité de chacun, on n’ajoute jamais de domicile privé, d’adresse personnelle ni de lieu réservé à des proches. Si vous en voyez un, utilisez « Signaler » : les modérateurs le masqueront."
+      },
+      "accuracy": {
+        "title": "Des informations justes et à jour",
+        "body": "- Indiquez ce que vous savez ou avez vu ; en cas de doute, choisissez « Je ne sais pas ».\n- Gardez l’accès court et précis : étage, porte, à qui demander.\n- Si un lieu a fermé ou si une information est fausse, dites « Plus valable » ou proposez une modification."
+      },
+      "photos": {
+        "title": "Photos",
+        "body": "Ne publiez que des photos de l’espace de prière, de l’entrée ou des ablutions. Les photos montrant des visages, des informations personnelles ou des plaques d’immatriculation sont refusées. Chaque photo est vérifiée par un modérateur avant publication."
+      },
+      "respect": {
+        "title": "Respect",
+        "body": "Sabil fonctionne dans un esprit de waqf. Publicités, liens, propos blessants ou discriminatoires et polémiques entre écoles sont retirés. Un compte qui enfreint les règles de façon répétée peut être temporairement mis en sourdine."
+      },
+      "moderation": {
+        "title": "Modération",
+        "body": "Les modérateurs sont bénévoles. Ils examinent les signalements, les propositions de modification et les photos, et peuvent fermer ou masquer un lieu. Chaque action de modération est enregistrée."
+      }
+    }
+  },
+  "Privacy": {
+    "title": "Politique de confidentialité",
+    "description": "Quelles données Sabil collecte, lesquelles il ne collecte pas, et vos droits.",
+    "draftNotice": "Ce texte est un projet. Il sera relu par un juriste avant la mise en ligne publique.",
+    "updated": "Dernière mise à jour : 1er décembre 2026",
+    "sections": {
+      "controller": {
+        "title": "Responsable du traitement",
+        "body": "Sabil est un projet bénévole tenu par {controller}. Contact : {email}"
+      },
+      "data": {
+        "title": "Données collectées",
+        "body": "- Compte : votre adresse e-mail (ou celle de votre compte Google) et, si vous le souhaitez, un nom affiché.\n- Contributions : lieux ajoutés, confirmations, notes, propositions de modification, photos et signalements. Ils sont liés à votre compte.\n- Journaux techniques : nos hébergeurs peuvent garder pour une courte durée des journaux de requêtes (comme l’adresse IP) pour la sécurité."
+      },
+      "notCollected": {
+        "title": "Ce que nous ne collectons pas",
+        "body": "- Votre position n’est ni envoyée à notre serveur ni enregistrée. Les lieux proches sont triés sur votre appareil ; la zone de carte demandée est arrondie à environ 100 m.\n- Vos réglages d’heures de prière et la ville choisie restent sur votre appareil.\n- Aucun outil d’analyse, de publicité ou de pistage. Vos données ne sont ni vendues ni partagées."
+      },
+      "sensitive": {
+        "title": "Pourquoi tant de précautions ?",
+        "body": "Utiliser une application de lieux de prière peut révéler indirectement une conviction religieuse, une donnée sensible au sens de l’article 9 du RGPD. Nous ne collectons donc que le strict nécessaire au fonctionnement du service."
+      },
+      "purpose": {
+        "title": "Finalités et base légale",
+        "body": "Les données de compte servent à fournir le service : connexion, attribution de vos contributions, prévention des abus (RGPD art. 6.1.b et 6.1.f). Créer un compte est facultatif : la carte s’utilise sans compte."
+      },
+      "public": {
+        "title": "Ce qui est public",
+        "body": "Les lieux que vous ajoutez, les photos approuvées et votre nom affiché sont publics. Votre adresse e-mail n’est jamais affichée."
+      },
+      "processors": {
+        "title": "Prestataires",
+        "body": "- Supabase (base de données, connexion, photos) : serveurs à Francfort, Allemagne (UE).\n- Cloudflare : hébergement et sécurité du site.\n- Brevo : envoi des e-mails de connexion (France, UE).\n- OpenFreeMap (fonds de carte) et Nominatim d’OpenStreetMap (recherche d’adresse) : ils reçoivent la zone de carte affichée ou le texte recherché, jamais votre position.\n- Google, uniquement si vous choisissez de vous connecter avec Google."
+      },
+      "cookies": {
+        "title": "Cookies et stockage local",
+        "body": "Nous ne gardons sur votre appareil que le nécessaire : session de connexion, langue, réglages et derniers lieux consultés pour l’usage hors ligne. Sans cookie de pistage, aucun bandeau de consentement n’est nécessaire."
+      },
+      "retention": {
+        "title": "Durée de conservation",
+        "body": "Vos données sont conservées jusqu’à la suppression de votre compte. Vos données personnelles sont alors effacées ; les lieux ajoutés restent sur la carte, anonymisés en « Bénévole »."
+      },
+      "rights": {
+        "title": "Vos droits",
+        "body": "Depuis votre profil, vous pouvez télécharger vos données (JSON) et supprimer votre compte. Pour l’accès, la rectification, l’effacement, l’opposition et vos autres droits, écrivez-nous : {email}. Vous pouvez aussi saisir la CNIL (cnil.fr)."
+      }
+    }
+  },
+  "City": {
+    "title": "Lieux de prière à {city}",
+    "description": "{count, plural, one {# lieu de prière} other {# lieux de prière}} à {city} : mosquées, salles de prière, salles calmes… avec ablutions, espace femmes et horaires.",
+    "count": "{count, plural, one {# lieu} other {# lieux}} ajoutés par la communauté",
+    "openMap": "Voir sur la carte",
+    "empty": "Aucun lieu enregistré ici pour le moment.",
+    "otherCities": "Autres villes",
+    "mapLabel": "Carte des lieux à {city}"
+  },
+  "Admin": {
+    "title": "Administration",
+    "link": "Administration",
+    "notAllowed": "Cette page est réservée aux administrateurs.",
+    "moderators": "Modérateurs",
+    "intro": "Les modérateurs peuvent agir partout. Ils voient le panneau de modération dans le menu.",
+    "emailLabel": "E-mail du nouveau modérateur",
+    "emailHint": "La personne doit s’être connectée une fois à Sabil.",
+    "add": "Nommer modérateur",
+    "remove": "Retirer",
+    "removeLabel": "Retirer {email} des modérateurs",
+    "confirmRemove": "Retirer {email} des modérateurs ?",
+    "role": {
+      "admin": "Admin",
+      "moderator": "Modérateur"
+    },
+    "regions": "Limité à : {regions}",
+    "empty": "Aucun modérateur pour l’instant.",
+    "loading": "Chargement…",
+    "error": "La liste n’a pas pu être chargée.",
+    "done": "Enregistré."
+  },
+  "AdminErrors": {
+    "not_found": "Aucun compte avec cet e-mail. Demandez-lui de se connecter une fois d’abord.",
+    "is_admin": "Un administrateur ne peut pas être modifié ici.",
+    "not_allowed": "Vous ne pouvez pas faire cela.",
+    "generic": "Une erreur s’est produite. Réessayez."
   }
 }

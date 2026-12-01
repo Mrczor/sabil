@@ -18,9 +18,12 @@ import { PlaceCard } from "./place-card";
 export function PlaceDetailView({
   id,
   initialData,
+  city,
 }: {
   id: string;
   initialData?: PlaceDetail | null;
+  /** City page of this place, when it exists in the static build. */
+  city?: { slug: string; name: string };
 }) {
   const t = useTranslations("PlaceDetail");
   const tOffline = useTranslations("Offline");
@@ -59,6 +62,14 @@ export function PlaceDetailView({
               <MapPin aria-hidden="true" />
               {t("showOnMap")}
             </Link>
+            {city && (
+              <Link
+                href={`/city/${city.slug}`}
+                className="inline-flex min-h-11 items-center self-start text-primary underline-offset-4 hover:underline"
+              >
+                {t("cityLink", { city: city.name })}
+              </Link>
+            )}
           </>
         ) : query.isPending ? (
           <p className="text-muted-foreground">{t("loading")}</p>

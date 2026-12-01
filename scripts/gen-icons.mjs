@@ -43,4 +43,14 @@ for (const { file, size, maskable } of outputs) {
   await page.screenshot({ path: file, omitBackground: true });
   console.log(`Wrote ${file}`);
 }
+
+// Open Graph image (link previews, SPEC 8.1): icon + brand name, no language-specific text.
+await page.setViewportSize({ width: 1200, height: 630 });
+await page.setContent(`
+<html><body style="margin:0;width:1200px;height:630px;display:flex;align-items:center;justify-content:center;gap:56px;background:#f0fdfa;font-family:Georgia,serif">
+  <div style="width:240px;height:240px">${svg({ maskable: false })}</div>
+  <div style="font-size:168px;font-weight:700;color:${TEAL};letter-spacing:-2px">Sabil</div>
+</body></html>`);
+await page.screenshot({ path: "public/og.png" });
+console.log("Wrote public/og.png");
 await browser.close();
