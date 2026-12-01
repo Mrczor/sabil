@@ -84,6 +84,25 @@ export function HomeScreen() {
   } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [mapAvailable, setMapAvailable] = useState(true);
+  // MapLibre is the heaviest part of the app (~300 KB, WebGL setup). Start it
+  // only after the screen around it has painted, so text and buttons show and
+  // respond first (SPEC 13 performance target).
+  const [mapStarted, setMapStarted] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    const frame = requestAnimationFrame(() => {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(() => setMapStarted(true), {
+            timeout: 1500,
+          })
+        : window.setTimeout(() => setMapStarted(true), 200);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
+    };
+  }, []);
   const [sheetExpanded, setSheetExpanded] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -208,7 +227,7 @@ export function HomeScreen() {
         role="region"
         aria-label={tMap("label")}
       >
-        {mapAvailable && (
+        {mapAvailable && mapStarted && (
           <PlaceMap
             label={tMap("label")}
             pins={pins}

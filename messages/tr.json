@@ -77,7 +77,8 @@
     "dismiss": "Mesajı kapat",
     "loading": "Yerler yükleniyor…",
     "error": "Yerler yüklenemedi. İnternet bağlantını kontrol et.",
-    "tooMany": "Bu bölgedeki tüm yerleri görmek için yakınlaştır."
+    "tooMany": "Bu bölgedeki tüm yerleri görmek için yakınlaştır.",
+    "attributionData": "Veri:"
   },
   "List": {
     "title": "Yakındaki yerler",

@@ -176,7 +176,8 @@ export function PlaceMap({
         if (!mapRef.current?.loaded()) onUnavailable();
         console.warn("[map]", e.error);
       }}
-      attributionControl={{ compact: true }}
+      // Credits are drawn by MapAttribution on the map screen (first paint).
+      attributionControl={false}
       aria-label={label}
       maxZoom={19}
       minZoom={3}

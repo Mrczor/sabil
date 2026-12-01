@@ -77,7 +77,8 @@
     "dismiss": "Dismiss message",
     "loading": "Loading places…",
     "error": "Could not load places. Check your connection.",
-    "tooMany": "Zoom in to see every place in this area."
+    "tooMany": "Zoom in to see every place in this area.",
+    "attributionData": "Data from"
   },
   "List": {
     "title": "Nearby places",

@@ -77,7 +77,8 @@
     "dismiss": "Fermer le message",
     "loading": "Chargement des lieux…",
     "error": "Impossible de charger les lieux. Vérifiez votre connexion.",
-    "tooMany": "Zoomez pour voir tous les lieux de cette zone."
+    "tooMany": "Zoomez pour voir tous les lieux de cette zone.",
+    "attributionData": "Données"
   },
   "List": {
     "title": "Lieux à proximité",

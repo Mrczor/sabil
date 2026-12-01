@@ -480,6 +480,7 @@ Ardından sırasıyla:
 - Erişilebilirlik: WCAG 2.2 AA kontrast, ekran okuyucu etiketleri, klavye ile tam kullanım (masaüstü), harita iğneleri için liste alternatifi.
 - Boş durumlar ve hatalar dostça yazılır. Ör. yakında yer yoksa: "Yakında kayıtlı yer yok. Bildiğin bir yer var mı? Ekle, başkalarına da faydası olsun."
 - Performans hedefi: mobil Lighthouse Performans ≥ 85, Erişilebilirlik ≥ 95, PWA kriterleri tam.
+  - Uygulama notu (1 Aralık 2026): Harita ekranı statik bir iskeletle (`HomeShell`) açılır, MapLibre ilk çizimden sonra yüklenir ve harita telif satırı haritadan bağımsız çizilir (ilk çizimde görünür). İlk canlı ölçüm: Hakkında 90, harita ekranı 44 → iyileştirme sonrası yerelde 65. Kalan fark MapLibre'nin ana iş parçacığı süresi (TBT); ölçüm canlı sitede tekrarlanacak.
 
 ---
 
