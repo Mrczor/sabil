@@ -551,6 +551,7 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 - `scripts/import-osm.ts` veritabanına doğrudan yazmaz: Overpass'tan bir belediyenin (`--city`, varsayılan Strasbourg) yerlerini çeker ve admin CSV biçiminde bir dosya üretir. Dosya `/admin` ekranından yüklenir; böylece servis anahtarı gerekmez ve yükleme öncesi önizleme yapılır.
 - CSV içe aktarma yalnızca admin içindir (`admin_import_places` RPC'si). Önce deneme çalıştırması her satır için sonucu gösterir (eklenecek / zaten var / olası mükerrer / hatalı), admin onaylayınca yazılır. Aynı kategoride 50 m içinde bir yer varsa satır "olası mükerrer" sayılır ve atlanır. Bir seferde en çok 500 satır.
 - CSV sütunları: `name, category, lat, lng, address, city, country_code, wudu, women_section, capacity, notes, osm_ref`. Ayraç virgül veya noktalı virgül olabilir (Excel'in Fransızca sürümü `;` kullanır).
+- Fotoğraf ve açılış saati dış kaynaklardan otomatik alınmaz (karar: 1 Aralık 2026). Google verisi kullanım koşulları ve ODbL nedeniyle kullanılamaz. Strasbourg'daki OSM kayıtlarında `opening_hours` yok. Wikipedia'daki tek fotoğraf (Grande Mosquée, CC BY-SA 3.0) yazar/lisans gösterimi gerektirir; fotoğraflarda bu alanlar olmadığı için alınmadı. Fotoğrafları ve saatleri topluluk ve saha ekibi ekler. Başka şehirlerde çok sayıda özgür lisanslı fotoğraf çıkarsa fotoğraflara atıf alanı (yazar, lisans, kaynak) eklenmesi yeniden değerlendirilir.
 
 **Faz 9 – Mağaza uygulamaları (sonra)**
 - Capacitor ile iOS/Android sarmalayıcı, yerel konum izni, mağaza görselleri.
