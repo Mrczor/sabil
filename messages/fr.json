@@ -729,5 +729,13 @@
       "too_many_rows": "{max} lignes au maximum par envoi. Découpez le fichier.",
       "unreadable": "Le fichier n’a pas pu être lu."
     }
+  },
+  "PlaceModeration": {
+    "title": "Modération",
+    "current": "Statut : {status}",
+    "onlyModerators": "Seuls les modérateurs voient cette partie.",
+    "unhide": "Ne plus masquer",
+    "confirmHide": "Masquer ce lieu ? Il disparaît de la carte, de la recherche et de la page de la ville. Les modérateurs le voient toujours et peuvent le rétablir.",
+    "done": "Enregistré."
   }
 }

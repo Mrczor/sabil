@@ -729,5 +729,13 @@
       "too_many_rows": "At most {max} rows per upload. Split the file.",
       "unreadable": "The file could not be read."
     }
+  },
+  "PlaceModeration": {
+    "title": "Moderation",
+    "current": "Status: {status}",
+    "onlyModerators": "Only moderators see this part.",
+    "unhide": "Unhide",
+    "confirmHide": "Hide this place? It leaves the map, search and the city page. Moderators still see it and can bring it back.",
+    "done": "Saved."
   }
 }

@@ -23,6 +23,7 @@ import type { PlaceDetail } from "@/lib/places/schema";
 import { cn } from "@/lib/utils";
 import { PhotoUploader } from "@/components/photos/photo-uploader";
 import { enqueue } from "@/lib/offline/queue";
+import { ModeratorTools } from "./moderator-tools";
 import { PendingSuggestions } from "./pending-suggestions";
 
 const errorKey = (error: unknown): CommunityErrorKey =>
@@ -469,6 +470,7 @@ export function PlaceActions({ place }: { place: PlaceDetail }) {
         </p>
       )}
       <PendingSuggestions place={place} />
+      <ModeratorTools place={place} />
       <ReportDialog
         place={place}
         open={reporting}

@@ -729,5 +729,13 @@
       "too_many_rows": "Bir seferde en çok {max} satır yüklenebilir. Dosyayı böl.",
       "unreadable": "Dosya okunamadı."
     }
+  },
+  "PlaceModeration": {
+    "title": "Moderasyon",
+    "current": "Durum: {status}",
+    "onlyModerators": "Bu bölümü yalnızca moderatörler görür.",
+    "unhide": "Gizliliği kaldır",
+    "confirmHide": "Bu yer gizlensin mi? Haritadan, aramadan ve şehir sayfasından kalkar. Moderatörler görmeye devam eder ve geri açabilir.",
+    "done": "Kaydedildi."
   }
 }
