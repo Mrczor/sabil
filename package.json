@@ -18,7 +18,8 @@
     "test:db": "supabase test db",
     "icons": "node scripts/gen-category-icons.mjs",
     "gen:icons": "node scripts/gen-icons.mjs",
-    "import:osm": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-osm.ts"
+    "import:osm": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-osm.ts",
+    "import:osm:france": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-osm.ts --all --country FR --bbox 41.3,-5.2,51.1,9.6"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

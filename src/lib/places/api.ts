@@ -9,12 +9,11 @@ import {
   saveArea,
   saveDetail,
 } from "@/lib/offline/store";
-import { getSupabase, isSupabaseConfigured } from "@/lib/supabase/client";
+import { getSupabase } from "@/lib/supabase/client";
 import { toRpcFilters, type PlaceFilters } from "./filters";
 import {
   placeDetailSchema,
   placePinSchema,
-  staticPathSchema,
   type PlaceDetail,
   type PlacePin,
 } from "./schema";
@@ -84,22 +83,6 @@ export async function fetchPlaceDetail(
 export class OfflineUnavailableError extends Error {
   constructor() {
     super("offline_unavailable");
-  }
-}
-
-/**
- * Places to pre-render at build time. Returns [] when Supabase is not configured
- * or unreachable (e.g. CI lint jobs), so the build never fails because of data.
- */
-export async function fetchStaticPlacePaths() {
-  if (!isSupabaseConfigured()) return [];
-  try {
-    const { data, error } = await getSupabase().rpc("place_static_paths");
-    if (error) throw error;
-    return z.array(staticPathSchema).parse(data);
-  } catch (error) {
-    console.warn("[build] could not load places for static pages:", error);
-    return [];
   }
 }
 

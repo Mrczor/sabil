@@ -60,29 +60,19 @@ test("pages have canonical and hreflang links", async ({ page }) => {
   );
 });
 
-test("sitemap lists place pages, which carry JSON-LD", async ({
-  page,
+test("sitemap lists static and city pages, not place pages", async ({
   request,
 }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/fr/about");
   expect(sitemap).toContain("/en/city/strasbourg");
-  const placeUrl =
-    /<loc>[^<]*(\/fr\/place\/00000000-0000-4000-8000-000000000001-[^<]+)<\/loc>/.exec(
-      sitemap,
-    )?.[1];
-  expect(placeUrl).toBeTruthy();
+  // Place pages render in the browser (SPEC 2.1), so they are not listed.
+  expect(sitemap).not.toContain("/place/");
 
-  await page.goto(placeUrl as string);
-  const jsonLd = JSON.parse(
-    (await page
-      .locator('script[type="application/ld+json"]')
-      .textContent()) as string,
-  ) as Record<string, unknown>;
-  expect(jsonLd["@type"]).toBe("Mosque");
-  expect(jsonLd.name).toBe(GRANDE_MOSQUEE);
-  expect(jsonLd).toHaveProperty("geo");
-  expect(jsonLd).toHaveProperty("openingHoursSpecification");
+  const cities = (await (await request.get("/city-pages.json")).json()) as {
+    slug: string;
+  }[];
+  expect(cities.map((c) => c.slug)).toContain("strasbourg");
 
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap:");

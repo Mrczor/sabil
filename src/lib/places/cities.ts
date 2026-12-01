@@ -80,3 +80,12 @@ export function groupByCategory(places: readonly CityPlace[]) {
     places: places.filter((p) => p.category === category),
   })).filter((group) => group.places.length > 0);
 }
+
+const builtCitySchema = z.object({ slug: z.string(), city: z.string() });
+
+/** City pages of the current build (/city-pages.json), for links from place pages. */
+export async function fetchBuiltCities() {
+  const response = await fetch("/city-pages.json");
+  if (!response.ok) return [];
+  return z.array(builtCitySchema).parse(await response.json());
+}

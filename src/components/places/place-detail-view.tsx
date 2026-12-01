@@ -7,33 +7,33 @@ import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { APP_NAME } from "@/lib/constants";
 import { fetchPlaceDetail, OfflineUnavailableError } from "@/lib/places/api";
-import type { PlaceDetail } from "@/lib/places/schema";
+import { fetchBuiltCities } from "@/lib/places/cities";
+import { slugify } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { PlaceCard } from "./place-card";
 
 /**
- * Detail page body. `initialData` comes from the static build (good for SEO);
- * the browser then refreshes it from Supabase so new edits show up at once (SPEC 2.1).
+ * Detail page body, rendered in the browser from Supabase (place pages are not
+ * built one by one, SPEC 2.1).
  */
-export function PlaceDetailView({
-  id,
-  initialData,
-  city,
-}: {
-  id: string;
-  initialData?: PlaceDetail | null;
-  /** City page of this place, when it exists in the static build. */
-  city?: { slug: string; name: string };
-}) {
+export function PlaceDetailView({ id }: { id: string }) {
   const t = useTranslations("PlaceDetail");
   const tOffline = useTranslations("Offline");
   const query = useQuery({
     queryKey: ["place", id],
     queryFn: () => fetchPlaceDetail(id),
-    initialData,
-    // Built data can be a day old: refresh right away in the browser.
-    initialDataUpdatedAt: 0,
   });
+  // Link to the city page only when that page exists in the current build.
+  const builtCities = useQuery({
+    queryKey: ["built-cities"],
+    queryFn: fetchBuiltCities,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const citySlug = query.data?.city ? slugify(query.data.city) : null;
+  const city = citySlug
+    ? builtCities.data?.find((c) => c.slug === citySlug)
+    : undefined;
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-4">
@@ -67,7 +67,7 @@ export function PlaceDetailView({
                 href={`/city/${city.slug}`}
                 className="inline-flex min-h-11 items-center self-start text-primary underline-offset-4 hover:underline"
               >
-                {t("cityLink", { city: city.name })}
+                {t("cityLink", { city: city.city })}
               </Link>
             )}
           </>

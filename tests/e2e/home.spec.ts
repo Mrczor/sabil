@@ -150,23 +150,22 @@ test("the side menu links to every page and closes with Escape", async ({
   await expect(page).toHaveURL(/\/tr\/prayer-times$/);
 });
 
-test("place detail page is pre-rendered", async ({ page }) => {
+test("place pages render in the browser through the 404 fallback", async ({
+  page,
+}) => {
+  // Place pages are not built one by one (SPEC 2.1).
   const response = await page.goto(
     "/fr/place/00000000-0000-4000-8000-000000000001-grande-mosquee-de-demo-heyritz",
   );
-  expect(response?.status()).toBe(200);
+  expect(response?.status()).toBe(404);
   await expect(
     page.getByRole("heading", { level: 1, name: GRANDE_MOSQUEE }),
   ).toBeVisible();
   await expect(page.getByText(fr.Card.hours)).toBeVisible();
-  // The static HTML already contains the name (SEO), before any JavaScript runs.
-  expect(await response?.text()).toContain(GRANDE_MOSQUEE);
 });
 
-test("a place missing from the build still opens via the 404 fallback", async ({
-  page,
-}) => {
-  // Same id, different slug: no static file exists for this URL.
+test("any slug of a place opens the place", async ({ page }) => {
+  // Same id, old slug: the id alone decides which place is shown.
   const response = await page.goto(
     "/tr/place/00000000-0000-4000-8000-000000000002-eski-ad",
   );

@@ -2,9 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   addressFromTags,
   categoryFromTags,
+  chunkRows,
   osmElementToRow,
+  overpassCountryQuery,
   overpassQuery,
   overpassToRows,
+  splitBbox,
+  withMunicipalities,
 } from "./osm.ts";
 
 describe("overpassQuery", () => {
@@ -91,6 +95,19 @@ describe("osmElementToRow", () => {
       "FR",
     );
     expect(result.ok && result.row.name).toBe("Mosquée – Rue du Jeu");
+
+    const blank = osmElementToRow(
+      {
+        type: "node",
+        id: 5,
+        lat: 46.2,
+        lon: 5.2,
+        tags: { religion: "muslim", name: " ", "name:fr": "Mosquée Ennour" },
+      },
+      "Bourg-en-Bresse",
+      "FR",
+    );
+    expect(blank.ok && blank.row.name).toBe("Mosquée Ennour");
   });
 
   it("skips private places, other religions and objects without a position", () => {
@@ -135,10 +152,102 @@ describe("overpassToRows", () => {
         },
         { type: "node", id: 3, tags: { religion: "muslim" } },
       ],
-      "Strasbourg",
-      "FR",
+      { countryCode: "FR", city: "Strasbourg" },
     );
     expect(rows.map((r) => r.name)).toEqual(["Annour", "Zaouia"]);
     expect(skipped).toEqual([{ ref: "node/3", reason: "no_location" }]);
+  });
+});
+
+describe("country import", () => {
+  it("asks for the municipality of every place, inside an optional box", () => {
+    const q = overpassCountryQuery("FR", [41, -5, 51, 9]);
+    expect(q).toContain("(area.country)(41,-5,51,9)->.all;");
+    expect(q).toContain("is_in");
+    expect(q).toContain('["admin_level"="8"]');
+  });
+
+  it("splits a box into a grid", () => {
+    const tiles = splitBbox([40, 0, 50, 9], 2, 3);
+    expect(tiles).toHaveLength(6);
+    expect(tiles[0]).toEqual([40, 0, 45, 3]);
+    expect(tiles[5]).toEqual([45, 6, 50, 9]);
+  });
+
+  it("reads each place's municipality and drops tile-border duplicates", () => {
+    const place = (id: number) => ({
+      type: "node" as const,
+      id,
+      lat: 48,
+      lon: 7,
+      tags: { religion: "muslim", name: `P${id}` },
+    });
+    const area = (name: string) => ({
+      type: "area" as const,
+      id: 1,
+      tags: { name },
+    });
+    const { elements, cityByRef } = withMunicipalities([
+      place(1),
+      area("Talence"),
+      area("Ignored"),
+      place(2),
+      place(1),
+      area("Talence"),
+    ]);
+    expect(elements.map((e) => e.id)).toEqual([1, 2]);
+    expect(cityByRef).toEqual(new Map([["node/1", "Talence"]]));
+  });
+
+  it("uses the municipality, else addr:city, and skips places outside the box", () => {
+    const { rows, skipped } = overpassToRows(
+      [
+        {
+          type: "node",
+          id: 1,
+          lat: 44.8,
+          lon: -0.6,
+          tags: { religion: "muslim", name: "Bb" },
+        },
+        {
+          type: "node",
+          id: 2,
+          lat: 44.8,
+          lon: -0.6,
+          tags: { religion: "muslim", name: "Aa", "addr:city": "Pessac" },
+        },
+        {
+          type: "node",
+          id: 3,
+          lat: 44.8,
+          lon: -0.6,
+          tags: { religion: "muslim", name: "Cc" },
+        },
+        {
+          type: "node",
+          id: 4,
+          lat: -21,
+          lon: 55.5,
+          tags: { religion: "muslim", name: "Réunion" },
+        },
+      ],
+      {
+        countryCode: "FR",
+        cityByRef: new Map([["node/1", "Bordeaux"]]),
+        bbox: [41.3, -5.2, 51.1, 9.6],
+      },
+    );
+    // Sorted by city, then name; no city sorts first.
+    expect(rows.map((r) => [r.city, r.name])).toEqual([
+      [undefined, "Cc"],
+      ["Bordeaux", "Bb"],
+      ["Pessac", "Aa"],
+    ]);
+    expect(skipped).toEqual([{ ref: "node/4", reason: "out_of_area" }]);
+  });
+
+  it("cuts rows into files of at most 500", () => {
+    const rows = Array.from({ length: 1001 }, (_, i) => ({ name: `P${i}` }));
+    expect(chunkRows(rows).map((c) => c.length)).toEqual([500, 500, 1]);
   });
 });

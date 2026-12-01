@@ -41,7 +41,7 @@ Bu ilkeler her teknik kararda önceliklidir:
 - **Açıklık.** Kod açık kaynak olacak, lisans **AGPL-3.0** (bkz. 16.3).
 
 ### 1.4 Pilot
-İlk bölge **Strasbourg (Fransa)**. Varsayılan harita merkezi: `48.5734, 7.7521`, zoom 13. Sınırın hemen karşısındaki Kehl (Almanya) de doğal olarak kapsamda.
+İlk bölge **Strasbourg (Fransa)**. Varsayılan harita merkezi: `48.5734, 7.7521`, zoom 13. Sınırın hemen karşısındaki Kehl (Almanya) de doğal olarak kapsamda. Topluluk Strasbourg'da başlar, ama veri olarak anakara Fransa'nın tamamı OpenStreetMap'ten içe aktarılır (karar: 1 Aralık 2026, bkz. Faz 8).
 
 ---
 
@@ -70,8 +70,8 @@ Bu ilkeler her teknik kararda önceliklidir:
 ### 2.1 Yayın mimarisi (maliyet: 0 €)
 - **Neden statik?** Cloudflare Workers ücretsiz planında istek başına 10 ms CPU ve 3 MB kod sınırı var. Next.js'in sunucu tarafı render'ı bu sınırları aşabilir. Statik dosyalar ise Cloudflare Pages'ta sınırsız ve ücretsiz sunulur.
 - **Veri akışı:** Tarayıcı verileri doğrudan Supabase'den çeker (anon anahtar + RLS). Yeni eklenen bir yer **anında** haritada görünür.
-- **SEO sayfaları:** Mekân ve şehir sayfaları derleme sırasında üretilir (`generateStaticParams`). Ziyaretçi açtığında içerik istemcide Supabase'den tazelenir.
-- **Gece derlemesi:** GitHub Actions zamanlanmış iş akışı (her gece 03:00 Europe/Paris) Cloudflare Pages *deploy hook*'unu tetikler. Böylece yeni mekânlar, sitemap ve JSON-LD en geç 1 gün içinde Google'a yansır.
+- **SEO sayfaları:** Şehir sayfaları derleme sırasında üretilir (`generateStaticParams`). **Mekân sayfaları tek tek üretilmez** (karar: 1 Aralık 2026): binlerce yerle statik dışa aktarım Cloudflare Pages'in 20.000 dosya sınırını aşar. Her mekân adresi `404.html` geri dönüşüyle tarayıcıda açılır; yerler haritada, aramada ve şehir sayfalarında bulunur. Bunun bedeli: mekân sayfaları Google'da tek tek çıkmaz.
+- **Gece derlemesi:** GitHub Actions zamanlanmış iş akışı (her gece 03:00 Europe/Paris) Cloudflare Pages *deploy hook*'unu tetikler. Böylece yeni şehir sayfaları ve sitemap en geç 1 gün içinde Google'a yansır.
 - **Henüz derlenmemiş yeni mekânlar:** `/{locale}/place/{id}-{slug}` adresi için statik dosya yoksa Cloudflare Pages `404.html` sunar. Bu sayfa URL'yi okur; adres bir mekân deseniyse aynı mekân bileşenini istemcide çizer (gerçek 404 ise normal "bulunamadı" ekranını gösterir). Paylaşılan bağlantılar böylece her zaman çalışır.
 - **Statik dışa aktarımın kısıtları:** Next.js API rotaları, Server Actions, middleware ve ISR **kullanılmaz**. Dil yönlendirmesi `/{locale}` önekiyle statik yapılır; kök `/` adresi tarayıcı diline göre istemci tarafında yönlendirir. Sunucu gerektiren her şey Supabase'de çalışır.
 - **Supabase duraklatma riski:** Ücretsiz projeler 7 gün hareketsiz kalırsa duraklatılır. Pilotun ilk haftalarında bunu önlemek için gece derlemesi Supabase'den veri çektiği için yeterli etkinlik oluşturur. Ayrıca README'de "Supabase panosundan nasıl yeniden başlatılır" notu bulunur.
@@ -230,7 +230,7 @@ create type moderation_status as enum ('pending','approved','rejected');
 - `places_in_bbox(min_lng, min_lat, max_lng, max_lat, categories place_category[] default null, filters jsonb default null)`: harita görünümü için. En fazla 500 sonuç döner. Hafif alanları döndürür: id, slug, name, category, lng, lat, status, wudu, women_section.
 - `nearby_places(lat, lng, radius_m int default 3000, result_limit int default 50, ...)`: mesafeye göre sıralar ve her sonuç için `distance_m` döner. (`limit` SQL'de ayrılmış kelime olduğu için parametre adı `result_limit`.) **Ana ekran listesi bu RPC'yi kullanmaz**, bkz. 8.2.
 - `place_detail(id)`: tüm alanlar + onaylı fotoğraflar + saatler.
-- `place_static_paths()`: derleme sırasında üretilecek mekân sayfalarının listesi (gizli olanlar hariç).
+- `place_static_paths()`: derleme sırasında üretilecek mekân sayfalarının listesi (gizli olanlar hariç). Mekân sayfaları artık derlenmediği için kullanılmıyor (veritabanında duruyor).
 - `place_is_open(place, at)` / `place_is_stale(place, at)`: "şu an açık" ve "180 günden eski" hesapları. Aynı kurallar istemcide `src/lib/places/hours.ts` içinde de vardır ve ikisi aynı senaryolarla test edilir.
 - `confirm_place(place_id, is_still_valid)`: doğrulama kurallarını uygular (Bölüm 6).
 - `recompute_trust_levels()`: günlük `pg_cron` işi.
@@ -316,7 +316,7 @@ Tasarım **mobil önceliklidir** (360 px genişlikten başlar). Masaüstünde ha
 | URL | Sayfa | Render |
 |---|---|---|
 | `/{locale}` | Ana ekran: harita + alt çekmece (liste) | İstemci |
-| `/{locale}/place/{id}-{slug}` | Mekân detay sayfası | **Derleme anında statik (SSG)** + istemcide tazeleme. Yeni mekânlar için 404 geri dönüşü (bkz. 2.1). Paylaşılabilir ve Google'da çıkar |
+| `/{locale}/place/{id}-{slug}` | Mekân detay sayfası | 404 geri dönüşüyle tarayıcıda çizilir (bkz. 2.1). Paylaşılabilir; Google'da tek tek çıkmaz |
 | `/{locale}/city/{city-slug}` | Şehir sayfası (ör. `strasbourg`): kategori bazında liste + mini harita | SSG (gece derlemesi), SEO |
 | `/{locale}/add` | Yer ekleme sihirbazı | Giriş gerekir |
 | `/{locale}/place/{id}/edit` | Düzenleme / öneri | Giriş gerekir |
@@ -329,7 +329,7 @@ Tasarım **mobil önceliklidir** (360 px genişlikten başlar). Masaüstünde ha
 | `/{locale}/privacy` | Gizlilik politikası (GDPR) | Statik |
 | `/{locale}/login` | Sihirli bağlantı / Google / Apple ile giriş | |
 
-Ek SEO gereksinimleri: `sitemap.xml` (tüm mekânlar × diller), `hreflang` etiketleri, mekân sayfalarında **JSON-LD** (`schema.org/PlaceOfWorship` veya uygun alt tip, `geo`, `address`, `openingHoursSpecification`) ve Open Graph görselleri.
+Ek SEO gereksinimleri: `sitemap.xml` (statik sayfalar ve şehir sayfaları × diller), `hreflang` etiketleri ve Open Graph görselleri. Mekân sayfalarındaki JSON-LD, sayfalar artık derlenmediği için kaldırıldı (karar: 1 Aralık 2026).
 
 ### 8.2 Ana ekran (harita)
 - Üstte: arama kutusu (yer adı veya adres) + filtre butonu + dil seçici.
@@ -536,14 +536,14 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 **Uygulama notları (Faz 7):**
 - Alan adı tek ortam değişkeninde: `NEXT_PUBLIC_SITE_URL` (varsayılan `https://sabil.miraczor.dev`). İletişim adresi: `NEXT_PUBLIC_CONTACT_EMAIL` (varsayılan `contact@miraczor.dev`, karar: 1 Aralık 2026). Gizlilik sayfasında veri sorumlusu olarak proje sahibinin adı yazar.
 - Uzun sayfa metinleri `messages/*.json` içinde; boş satır paragraf, `- ` ile başlayan satırlar madde listesi olur.
-- Şehir sayfaları `places.city` alanından otomatik üretilir (kapalı ve gizli yerler hariç). Pilot şehir Strasbourg'un sayfası veri olmasa da vardır. Şehir sayfasının bağlantısı mekân sayfasında yalnızca o şehrin sayfası derlemede varsa gösterilir.
-- JSON-LD: camiler için `Mosque`, diğer her şey için `PlaceOfWorship`. Open Graph görseli tek ve dilden bağımsızdır (`public/og.png`, `scripts/gen-icons.mjs` üretir).
+- Şehir sayfaları `places.city` alanından otomatik üretilir (kapalı ve gizli yerler hariç). Pilot şehir Strasbourg'un sayfası veri olmasa da vardır. Şehir sayfasının bağlantısı mekân sayfasında yalnızca o şehrin sayfası derlemede varsa gösterilir (derleme `/city-pages.json` listesini üretir, mekân sayfası onu okur).
+- ~~JSON-LD~~ (Faz 8'de kaldırıldı, bkz. 2.1). Open Graph görseli tek ve dilden bağımsızdır (`public/og.png`, `scripts/gen-icons.mjs` üretir).
 - Güvenlik başlıkları `scripts/gen-headers.mjs` ile derlemede `out/_headers` dosyasına yazılır (izinli adresler ortam değişkenlerinden gelir). Statik dışa aktarım nonce kullanamadığı için CSP'de `script-src 'unsafe-inline'` vardır. Yerel sunucu (`scripts/serve-out.mjs`) aynı başlıkları uygular, böylece uçtan uca testler gerçek CSP altında çalışır.
 - 404 geri dönüşündeki "sayfa bulunamadı" yanıp sönmesi: `404.html` ilk boyamadan önce küçük bir satır içi betikle adresin mekân adresi olup olmadığına bakar ve öyleyse yazıyı gizler.
 - Gece derlemesi: GitHub Actions cron UTC çalıştığı için 01:00 ve 02:00 UTC'de iki iş tanımlıdır; yalnızca Paris saatiyle 03:xx'e denk gelen Cloudflare deploy hook'unu tetikler.
 
 **Faz 8 – Gerçek veri (Strasbourg)**
-- (Açık karar 16.2'ye bağlı) OpenStreetMap'ten Strasbourg bölgesindeki ibadet yerlerini (`amenity=place_of_worship` + `religion=muslim`) Overpass API ile çeken bir **içe aktarma betiği** (`scripts/import-osm.ts`). İçe aktarılan yerler `unverified` durumunda ve `source = 'osm'` etiketiyle gelir.
+- (Açık karar 16.2'ye bağlı) OpenStreetMap'ten ibadet yerlerini (önce Strasbourg, sonra anakara Fransa'nın tamamı) (`amenity=place_of_worship` + `religion=muslim`) Overpass API ile çeken bir **içe aktarma betiği** (`scripts/import-osm.ts`). İçe aktarılan yerler `unverified` durumunda ve `source = 'osm'` etiketiyle gelir.
 - Saha ekibi için toplu ekleme kolaylığı: CSV'den içe aktarma (yalnızca admin).
 
 **Uygulama notları (Faz 8):**
@@ -551,6 +551,7 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 - `scripts/import-osm.ts` veritabanına doğrudan yazmaz: Overpass'tan bir belediyenin (`--city`, varsayılan Strasbourg) yerlerini çeker ve admin CSV biçiminde bir dosya üretir. Dosya `/admin` ekranından yüklenir; böylece servis anahtarı gerekmez ve yükleme öncesi önizleme yapılır.
 - CSV içe aktarma yalnızca admin içindir (`admin_import_places` RPC'si). Önce deneme çalıştırması her satır için sonucu gösterir (eklenecek / zaten var / olası mükerrer / hatalı), admin onaylayınca yazılır. Aynı kategoride 50 m içinde bir yer varsa satır "olası mükerrer" sayılır ve atlanır. Bir seferde en çok 500 satır.
 - CSV sütunları: `name, category, lat, lng, address, city, country_code, wudu, women_section, capacity, notes, osm_ref`. Ayraç virgül veya noktalı virgül olabilir (Excel'in Fransızca sürümü `;` kullanır).
+- Ülke içe aktarması: `pnpm import:osm:france` anakara Fransa'yı (Korsika dahil, kutu `41.3,-5.2,51.1,9.6`) 3×3 parçada sorgular. Her yerin belediyesi Overpass'ta `is_in` ile bulunur ve `city` alanına yazılır (OSM'de adresi olmasa da). Çıktı en çok 500 satırlık dosyalara bölünür (`osm-fr-1.csv`…), şehre göre sıralıdır. Denizaşırı bölgeler (Réunion, Mayotte, Antiller, Guyane…) şimdilik alınmaz: saat dilimleri ve vakit hesaplama yöntemleri ayrıca karara bağlanacak.
 - Fotoğraf ve açılış saati dış kaynaklardan otomatik alınmaz (karar: 1 Aralık 2026). Google verisi kullanım koşulları ve ODbL nedeniyle kullanılamaz. Strasbourg'daki OSM kayıtlarında `opening_hours` yok. Wikipedia'daki tek fotoğraf (Grande Mosquée, CC BY-SA 3.0) yazar/lisans gösterimi gerektirir; fotoğraflarda bu alanlar olmadığı için alınmadı. Fotoğrafları ve saatleri topluluk ve saha ekibi ekler. Başka şehirlerde çok sayıda özgür lisanslı fotoğraf çıkarsa fotoğraflara atıf alanı (yazar, lisans, kaynak) eklenmesi yeniden değerlendirilir.
 
 **Faz 9 – Mağaza uygulamaları (sonra)**

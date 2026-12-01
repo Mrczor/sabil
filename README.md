@@ -81,14 +81,13 @@ tests/unit, tests/e2e      Vitest and Playwright tests
 
 ## How place pages work (static export)
 
-- `/{locale}/place/{id}-{slug}` pages are generated at build time from Supabase (SEO), then refreshed in the browser.
-- Places added after the last build have no file yet: the host serves `404.html`, which recognises the place URL and renders the same page in the browser. Shared links always work.
-- `/{locale}/city/{slug}` pages are built from the `city` field of places; `sitemap.xml`, `robots.txt`, hreflang links and JSON-LD are generated at build time too.
+- `/{locale}/place/{id}-{slug}` pages are **not** generated one by one (thousands of places would pass Cloudflare Pages' 20,000-file limit). The host serves `404.html` for them, which recognises the place URL and renders the page in the browser from Supabase. Shared links always work; places are found through the map, search and city pages.
+- `/{locale}/city/{slug}` pages are built from the `city` field of places; `sitemap.xml` (static and city pages), `robots.txt`, hreflang links and `city-pages.json` (built city pages, read by place pages to link to their city) are generated at build time too.
 - A GitHub Actions workflow (`.github/workflows/nightly-build.yml`) rebuilds the site every night at 03:00 Paris time through a Cloudflare deploy hook.
 
 ## Importing real places
 
-1. `pnpm import:osm` fetches Muslim places of worship of one municipality from OpenStreetMap (Overpass API) and writes a CSV file. It never writes to the database.
+1. `pnpm import:osm` fetches Muslim places of worship of one municipality (`pnpm import:osm:france`: all of metropolitan France, split into files of 500 rows, a few minutes) from OpenStreetMap (Overpass API) and writes a CSV file. It never writes to the database.
 2. Sign in as admin, open `/admin`, choose the file under "Bulk import (CSV)". The preview lists rows that will be skipped (already imported, possible duplicate within 50 m, errors).
 3. Confirm. Imported places are `unverified`, have no author, and their card credits OpenStreetMap.
 

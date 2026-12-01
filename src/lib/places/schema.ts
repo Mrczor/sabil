@@ -116,10 +116,3 @@ export const placeDetailSchema = z.object({
   ),
 });
 export type PlaceDetail = z.infer<typeof placeDetailSchema>;
-
-export const staticPathSchema = z.object({
-  id: z.uuid(),
-  slug: z.string(),
-  name: z.string(),
-  updated_at: z.string(),
-});
