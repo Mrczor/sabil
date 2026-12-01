@@ -52,4 +52,11 @@ test("a moderator hides a verified place from its card, then brings it back", as
   await expect(tools).toContainText(m.Status.unverified);
   await visitor.reload();
   await expect(visitor.getByRole("heading", { level: 1, name })).toBeVisible();
+
+  // The same tools on the edit screen, so a moderator never has to go looking.
+  await page.goto(`/fr/place/${id}/edit`);
+  await expect(tools).toBeVisible();
+  await tools.getByRole("button", { name: m.Moderation.verify }).click();
+  await expect(tools.getByRole("status")).toHaveText(m.PlaceModeration.done);
+  await expect(tools).toContainText(m.Status.verified);
 });

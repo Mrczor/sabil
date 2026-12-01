@@ -13,6 +13,7 @@ import { PhotoOrderControls } from "@/components/photos/photo-order";
 import { publicPhotoUrl } from "@/lib/photos/upload";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
+import { ModeratorTools } from "./moderator-tools";
 import { PlaceActions } from "./place-actions";
 import { PlaceBadges, StatusLine } from "./place-badges";
 import { usePlaceFormat } from "./use-place-format";
@@ -154,6 +155,8 @@ export function PlaceCard({
           isStale={place.is_stale}
           lastConfirmedAt={place.last_confirmed_at}
         />
+        {/* Moderators act right here, without searching the panel queues. */}
+        <ModeratorTools place={place} />
       </header>
 
       <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">

@@ -27,6 +27,7 @@ import {
 import { draftSchema, type PlaceDraft } from "@/lib/places/create";
 import type { PlaceDetail } from "@/lib/places/schema";
 import { cn } from "@/lib/utils";
+import { ModeratorTools } from "./moderator-tools";
 
 /** /{locale}/place/{id}/edit (SPEC 8.1, 6.5). */
 export function EditPlaceScreen({ id }: { id: string }) {
@@ -132,6 +133,7 @@ function EditForm({ place }: { place: PlaceDetail }) {
       <p className="rounded-lg bg-muted px-3 py-2 text-sm">
         {trusted ? t("introTrusted") : t("introMember")}
       </p>
+      <ModeratorTools place={place} />
       <form onSubmit={submit} noValidate className="flex flex-col gap-8 pb-24">
         <BasicsFields form={form} showPrivateHome={false} />
         <LocationFields
