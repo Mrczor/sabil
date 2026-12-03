@@ -35,7 +35,7 @@ Namaz kılınabilecek **her** noktayı tek bir haritada toplayan, topluluk taraf
 ### 1.3 Değişmez ilkeler (vakıf ruhu)
 Bu ilkeler her teknik kararda önceliklidir:
 - **Ücretsiz ve reklamsız.** Hiçbir özellik ücretli olmayacak. Reklam, sponsorlu listeleme ya da ücretli öne çıkarma olmayacak.
-- **Veri satılmaz, paylaşılmaz.** Üçüncü taraf reklam veya takip SDK'sı (Google Analytics, Facebook Pixel vb.) **kesinlikle kullanılmaz**.
+- **Veri satılmaz, paylaşılmaz.** Üçüncü taraf reklam veya takip SDK'sı (Google Analytics, Facebook Pixel vb.) **kesinlikle kullanılmaz**. Tek istisna (karar: 2 Aralık 2026): giriş e-postalarını gönderen servisin (Brevo) açılma/tıklama kaydı. Bu veri kullanılmaz ve gizlilik sayfasında açıkça yazılır (bkz. 16.7).
 - **Minimum veri.** Haritayı görmek için hesap gerekmez. Kullanıcının konumu sunucuda **saklanmaz** ve loglanmaz.
 - **Sürdürülebilirlik.** Gönüllülerle yürüyeceği için az bakım isteyen, az parçalı ve ücretsiz katmanlarda çalışabilen bir mimari seçilir.
 - **Açıklık.** Kod açık kaynak olacak, lisans **AGPL-3.0** (bkz. 16.3).
@@ -465,7 +465,7 @@ Ardından sırasıyla:
 - Güvenlik başlıkları: CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (konum yalnızca kendi alan adı için).
 - Yalnızca servis anahtarı gerektiren işler (ör. fotoğrafı `public` klasörüne taşıma) Supabase **Edge Function** içinde, rol kontrolüyle yapılır. Hız sınırları da istemcide değil, veritabanında (RLS / trigger / RPC) uygulanır, çünkü istemci kodu atlatılabilir.
 - Güvenlik başlıkları Cloudflare Pages `_headers` dosyasıyla verilir.
-- Gizlilik politikası metni Claude Code tarafından **taslak** olarak yazılır. Yayından önce bir hukukçuya gösterilmesi gerektiği belirtilir.
+- Gizlilik politikası metni Claude Code tarafından yazıldı ve 2 Aralık 2026'da kodun davranışıyla karşılaştırılıp düzeltildi. Proje sahibinin kararıyla hukukçu incelemesi olmadan yayınlanır; "taslak" notu kaldırıldı. Metin hukuki onay almış sayılmaz. Veri akışı değişirse metin de güncellenir.
 
 ---
 
@@ -576,10 +576,10 @@ Her faz sonunda: testler geçer, `README.md` güncellenir, proje sahibine **"Nas
 
 ## 16. Açık kararlar (proje sahibi karar verecek)
 
-1. **Alan adı ve marka kontrolü.** İsim **Sabil** olarak kararlaştırıldı. ~~Alan adı~~ → ilk yayın **`sabil.miraczor.dev`** (proje sahibinin mevcut alan adının alt alanı); proje büyüyünce **`sabil.app`** alınıp taşınacak (karar: 30 Kasım 2026). Taşımayı kolaylaştırmak için alan adı kodda tek bir ortam değişkeninde tutulur. Hâlâ yapılacak: TMview / INPI'de Nice sınıfı 9 ve 42 için marka araştırması.
+1. **Alan adı ve marka kontrolü.** İsim **Sabil** olarak kararlaştırıldı. ~~Alan adı~~ → ilk yayın **`sabil.miraczor.dev`** (proje sahibinin mevcut alan adının alt alanı); proje büyüyünce **`sabil.app`** alınıp taşınacaktı (karar: 30 Kasım 2026), ancak bu alan adı başkası tarafından kullanılıyor (2 Aralık 2026). Taşımayı kolaylaştırmak için alan adı kodda tek bir ortam değişkeninde tutulur. Marka araştırması yapıldı (2 Aralık 2026, TMview): "SABIL" kelime markası INPI'de tescilli (no. 5285786; sınıflar 9, 16, 28, 35, 38, 41, 42). **Açık karar:** ismin korunup korunmayacağı.
 2. ~~**Veri lisansı**~~ → OSM verisi içe aktarılır, yer veritabanı **ODbL** ile açık lisanslanır (karar: 1 Aralık 2026). Haritada ve Hakkında sayfasında "© OpenStreetMap katkıcıları" yazar, OSM'den gelen yerin kartında kaynak bağlantısı görünür. Üyelerin eklediği bilgiler de ODbL kapsamındadır (Kurallar sayfasında yazar). Veritabanının bir kopyası iletişim adresinden istenebilir; ileride indirilebilir bir döküm eklenebilir.
 3. ~~**Kod lisansı**~~ → **AGPL-3.0** (türevler de açık kalır; karar: 30 Kasım 2026).
 4. ~~**Fransa için varsayılan vakit hesaplama yöntemi**~~ → **UOIF 12°** (karar: 30 Kasım 2026). Yerel camilerle konuşulunca gerekirse `DEFAULT_PRAYER_SETTINGS` tek satırla değiştirilir.
 5. **Dernek yapısı** (Alsace-Moselle yerel hukuku). ~~Veri sorumlusu~~ → şimdilik **proje sahibi (kişi olarak)**; ileride bir dernek kurulursa gizlilik politikasında dernekle değiştirilecek (karar: 30 Kasım 2026).
 6. **MAWAQIT ile iş birliği:** Camiler için onların verisine bağlantı veya yönlendirme yapılıp yapılmayacağı.
-7. **E-posta servisi ve tıklama takibi.** Brevo, giriş e-postalarındaki bağlantıları kendi takip sunucusundan (`sendibt…`) geçiriyor; ücretsiz hesapta kapatma ayarı yok. Bu, 1.3'teki "takip yok" ilkesiyle çelişiyor ve e-postaların spam'e düşme ihtimalini artırıyor. 6 haneli kod takipten geçmiyor. **Karar (1 Aralık 2026):** Pilotta şimdilik Brevo ile devam; yayını duyurmadan önce takipsiz bir SMTP servisine (ör. Resend) geçiş veya Brevo destek talebi yeniden değerlendirilecek.
+7. **E-posta servisi ve tıklama takibi.** Brevo, giriş e-postalarındaki bağlantıları kendi takip sunucusundan (`sendibt…`) geçiriyor; ücretsiz hesapta kapatma ayarı yok. Bu, 1.3'teki "takip yok" ilkesiyle çelişiyor ve e-postaların spam'e düşme ihtimalini artırıyor. 6 haneli kod takipten geçmiyor. **Karar (1 Aralık 2026):** Pilotta şimdilik Brevo ile devam; yayını duyurmadan önce takipsiz bir SMTP servisine (ör. Resend) geçiş veya Brevo destek talebi yeniden değerlendirilecek. **Güncelleme (2 Aralık 2026):** Brevo kalıyor; 1.3'e istisna yazıldı ve gizlilik sayfasında açıklandı.

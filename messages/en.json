@@ -159,7 +159,7 @@
     "verifying": "Checking…",
     "otherEmail": "Use another address",
     "resend": "Send the email again",
-    "privacy": "We only ask for your email. No ads, no tracking.",
+    "privacy": "We only ask for your email. No ads or tracking in the app.",
     "invalidEmail": "Invalid email address.",
     "invalidCode": "Wrong or expired code.",
     "tooMany": "Too many attempts. Try again in a few minutes.",
@@ -611,8 +611,7 @@
   "Privacy": {
     "title": "Privacy policy",
     "description": "What data Sabil collects, what it does not collect, and your rights.",
-    "draftNotice": "This text is a draft. It will be reviewed by a lawyer before the public launch.",
-    "updated": "Last updated: 1 December 2026",
+    "updated": "Last updated: 2 December 2026",
     "sections": {
       "controller": {
         "title": "Data controller",
@@ -624,7 +623,7 @@
       },
       "notCollected": {
         "title": "What we do not collect",
-        "body": "- Your location is never sent to our server or stored. Nearby places are sorted on your device; the map area we ask for is rounded to about 100 m.\n- Your prayer time settings and chosen city stay on your device.\n- No analytics, advertising or tracking tools. Your data is never sold or shared."
+        "body": "- Your location is never sent to our server or stored. Nearby places are sorted on your device; the map area we ask for is rounded to about 100 m.\n- Exception: when you add a place, the point you choose on the map is sent to save the place and find its address. If you allowed location access, the map opens where you are.\n- Your prayer time settings and chosen city stay on your device.\n- No analytics, advertising or tracking tools in the app (for sign-in emails, see “Service providers”). Your data is never sold or shared."
       },
       "sensitive": {
         "title": "Why so careful?",
@@ -640,15 +639,15 @@
       },
       "processors": {
         "title": "Service providers",
-        "body": "- Supabase (database, sign-in, photos): servers in Frankfurt, Germany (EU).\n- Cloudflare: website hosting and security.\n- Brevo: sending sign-in emails (France, EU).\n- OpenFreeMap (map tiles) and OpenStreetMap Nominatim (address search): they receive the map area shown or the text you search for, never your location.\n- Google, only if you choose to sign in with Google."
+        "body": "- Supabase (database, sign-in, photos): servers in Frankfurt, Germany (EU).\n- Cloudflare: website hosting and security.\n- Brevo: sending sign-in emails (France, EU). Brevo may record that the email was opened and its link clicked. We do not use this data for advertising or profiling. Instead of clicking, you can type the 6-digit code.\n- OpenFreeMap (map tiles) and OpenStreetMap Nominatim (address search): they receive the map area shown, the text you search for or the point you choose when adding a place. As with any request, they also see your IP address.\n- Google, only if you choose to sign in with Google.\n- Supabase, Cloudflare and Google are US companies; some technical data may be processed outside the EU."
       },
       "cookies": {
         "title": "Cookies and local storage",
-        "body": "We only keep what is needed on your device: your sign-in session, language, settings and recently viewed places for offline use. With no tracking cookies, no consent banner is needed."
+        "body": "We only keep what is needed on your device: your sign-in session, language, settings and recently viewed places for offline use. Cloudflare may set a security cookie to protect the site from bots. With no tracking cookies, no consent banner is needed."
       },
       "retention": {
         "title": "How long we keep data",
-        "body": "Your data is kept until you delete your account. Your personal data is then erased; places you added stay on the map, anonymised as “Volunteer”."
+        "body": "Your data is kept until you delete your account. Your personal data is then erased; places you added and your approved photos stay on the map without your name (“Volunteer”). Your edit suggestions and reports also stay, no longer linked to your account. To have a photo removed, write to us."
       },
       "rights": {
         "title": "Your rights",

@@ -34,13 +34,6 @@ export default async function PrivacyPage({
 
   return (
     <PageShell title={t("title")}>
-      {/* SPEC 12: drafted by Claude Code, to be reviewed by a lawyer. */}
-      <p
-        role="note"
-        className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
-      >
-        {t("draftNotice")}
-      </p>
       <p className="text-sm text-muted-foreground">{t("updated")}</p>
       {KEYS.map((key) => (
         <Section

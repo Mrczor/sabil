@@ -159,7 +159,7 @@
     "verifying": "Vérification…",
     "otherEmail": "Utiliser une autre adresse",
     "resend": "Renvoyer l’e-mail",
-    "privacy": "Nous ne demandons que votre e-mail. Aucune publicité, aucun suivi.",
+    "privacy": "Nous ne demandons que votre e-mail. Ni publicité ni suivi dans l’application.",
     "invalidEmail": "Adresse e-mail invalide.",
     "invalidCode": "Code incorrect ou expiré.",
     "tooMany": "Trop de tentatives. Réessayez dans quelques minutes.",
@@ -611,8 +611,7 @@
   "Privacy": {
     "title": "Politique de confidentialité",
     "description": "Quelles données Sabil collecte, lesquelles il ne collecte pas, et vos droits.",
-    "draftNotice": "Ce texte est un projet. Il sera relu par un juriste avant la mise en ligne publique.",
-    "updated": "Dernière mise à jour : 1er décembre 2026",
+    "updated": "Dernière mise à jour : 2 décembre 2026",
     "sections": {
       "controller": {
         "title": "Responsable du traitement",
@@ -624,7 +623,7 @@
       },
       "notCollected": {
         "title": "Ce que nous ne collectons pas",
-        "body": "- Votre position n’est ni envoyée à notre serveur ni enregistrée. Les lieux proches sont triés sur votre appareil ; la zone de carte demandée est arrondie à environ 100 m.\n- Vos réglages d’heures de prière et la ville choisie restent sur votre appareil.\n- Aucun outil d’analyse, de publicité ou de pistage. Vos données ne sont ni vendues ni partagées."
+        "body": "- Votre position n’est ni envoyée à notre serveur ni enregistrée. Les lieux proches sont triés sur votre appareil ; la zone de carte demandée est arrondie à environ 100 m.\n- Exception : quand vous ajoutez un lieu, le point choisi sur la carte est envoyé pour enregistrer le lieu et trouver son adresse. Si vous avez autorisé la localisation, la carte s’ouvre là où vous êtes.\n- Vos réglages d’heures de prière et la ville choisie restent sur votre appareil.\n- Aucun outil d’analyse, de publicité ou de pistage dans l’application (pour les e-mails de connexion, voir « Prestataires »). Vos données ne sont ni vendues ni partagées."
       },
       "sensitive": {
         "title": "Pourquoi tant de précautions ?",
@@ -640,15 +639,15 @@
       },
       "processors": {
         "title": "Prestataires",
-        "body": "- Supabase (base de données, connexion, photos) : serveurs à Francfort, Allemagne (UE).\n- Cloudflare : hébergement et sécurité du site.\n- Brevo : envoi des e-mails de connexion (France, UE).\n- OpenFreeMap (fonds de carte) et Nominatim d’OpenStreetMap (recherche d’adresse) : ils reçoivent la zone de carte affichée ou le texte recherché, jamais votre position.\n- Google, uniquement si vous choisissez de vous connecter avec Google."
+        "body": "- Supabase (base de données, connexion, photos) : serveurs à Francfort, Allemagne (UE).\n- Cloudflare : hébergement et sécurité du site.\n- Brevo : envoi des e-mails de connexion (France, UE). Brevo peut enregistrer l’ouverture de l’e-mail et le clic sur son lien. Nous n’utilisons pas ces données pour de la publicité ou du profilage. Au lieu de cliquer, vous pouvez saisir le code à 6 chiffres.\n- OpenFreeMap (fonds de carte) et Nominatim d’OpenStreetMap (recherche d’adresse) : ils reçoivent la zone de carte affichée, le texte recherché ou le point choisi pour ajouter un lieu. Comme pour toute requête, ils voient aussi votre adresse IP.\n- Google, uniquement si vous choisissez de vous connecter avec Google.\n- Supabase, Cloudflare et Google sont des sociétés américaines ; certaines données techniques peuvent être traitées hors de l’UE."
       },
       "cookies": {
         "title": "Cookies et stockage local",
-        "body": "Nous ne gardons sur votre appareil que le nécessaire : session de connexion, langue, réglages et derniers lieux consultés pour l’usage hors ligne. Sans cookie de pistage, aucun bandeau de consentement n’est nécessaire."
+        "body": "Nous ne gardons sur votre appareil que le nécessaire : session de connexion, langue, réglages et derniers lieux consultés pour l’usage hors ligne. Cloudflare peut déposer un cookie de sécurité pour protéger le site des robots. Sans cookie de pistage, aucun bandeau de consentement n’est nécessaire."
       },
       "retention": {
         "title": "Durée de conservation",
-        "body": "Vos données sont conservées jusqu’à la suppression de votre compte. Vos données personnelles sont alors effacées ; les lieux ajoutés restent sur la carte, anonymisés en « Bénévole »."
+        "body": "Vos données sont conservées jusqu’à la suppression de votre compte. Vos données personnelles sont alors effacées ; les lieux ajoutés et vos photos approuvées restent sur la carte, sans votre nom (« Bénévole »). Vos propositions de modification et signalements restent aussi, sans lien avec votre compte. Pour faire supprimer une photo, écrivez-nous."
       },
       "rights": {
         "title": "Vos droits",

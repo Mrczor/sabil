@@ -31,7 +31,7 @@ test("about, guidelines and privacy pages exist in every language", async ({
     await expect(
       page.getByRole("heading", { level: 1, name: m.Privacy.title }),
     ).toBeVisible();
-    await expect(page.getByText(m.Privacy.draftNotice)).toBeVisible();
+    await expect(page.getByText(m.Privacy.updated)).toBeVisible();
 
     await page
       .getByRole("navigation", { name: m.Footer.label })

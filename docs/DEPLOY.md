@@ -202,7 +202,7 @@ Follow `docs/AUTH.md`, with these production values:
       Accessibility ≥ 95 (SPEC 13).
 - [ ] https://securityheaders.com shows the CSP and HSTS headers.
 - [ ] Optional: add the site to Google Search Console and submit the sitemap.
-- [ ] Have a lawyer read the privacy policy (SPEC 12) before announcing the site.
+- [ ] The privacy policy still matches what the app does (SPEC 12).
 
 ## Moving to another domain later (sabil.app)
 

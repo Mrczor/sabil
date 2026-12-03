@@ -159,7 +159,7 @@
     "verifying": "Doğrulanıyor…",
     "otherEmail": "Başka bir adres kullan",
     "resend": "E-postayı tekrar gönder",
-    "privacy": "Yalnızca e-postanı istiyoruz. Reklam yok, takip yok.",
+    "privacy": "Yalnızca e-postanı istiyoruz. Uygulamada reklam ve takip yok.",
     "invalidEmail": "Geçersiz e-posta adresi.",
     "invalidCode": "Kod yanlış veya süresi dolmuş.",
     "tooMany": "Çok fazla deneme. Birkaç dakika sonra tekrar dene.",
@@ -611,8 +611,7 @@
   "Privacy": {
     "title": "Gizlilik politikası",
     "description": "Sabil hangi verileri toplar, hangilerini toplamaz ve hakların neler.",
-    "draftNotice": "Bu metin bir taslaktır. Herkese açık yayından önce bir hukukçu tarafından gözden geçirilecektir.",
-    "updated": "Son güncelleme: 1 Aralık 2026",
+    "updated": "Son güncelleme: 2 Aralık 2026",
     "sections": {
       "controller": {
         "title": "Veri sorumlusu",
@@ -624,7 +623,7 @@
       },
       "notCollected": {
         "title": "Toplamadıklarımız",
-        "body": "- Konumun sunucumuza gönderilmez ve saklanmaz. Yakındaki yerler cihazında sıralanır; istenen harita alanı yaklaşık 100 m'ye yuvarlanır.\n- Namaz vakti ayarların ve seçtiğin şehir yalnızca cihazında kalır.\n- Analitik, reklam veya takip aracı yoktur. Verilerin satılmaz, paylaşılmaz."
+        "body": "- Konumun sunucumuza gönderilmez ve saklanmaz. Yakındaki yerler cihazında sıralanır; istenen harita alanı yaklaşık 100 m'ye yuvarlanır.\n- İstisna: yer eklerken haritada seçtiğin nokta, yeri kaydetmek ve adresini bulmak için gönderilir. Konum izni verdiysen harita bulunduğun yerden başlar.\n- Namaz vakti ayarların ve seçtiğin şehir yalnızca cihazında kalır.\n- Uygulamada analitik, reklam veya takip aracı yoktur (giriş e-postaları için “Hizmet sağlayıcılar” bölümüne bak). Verilerin satılmaz, paylaşılmaz."
       },
       "sensitive": {
         "title": "Neden bu kadar dikkatliyiz?",
@@ -640,15 +639,15 @@
       },
       "processors": {
         "title": "Hizmet sağlayıcılar",
-        "body": "- Supabase (veritabanı, giriş, fotoğraflar): sunucular Frankfurt, Almanya (AB).\n- Cloudflare: sitenin barındırılması ve güvenliği.\n- Brevo: giriş e-postalarının gönderimi (Fransa, AB).\n- OpenFreeMap (harita karoları) ve OpenStreetMap Nominatim (adres arama): yalnızca görüntülenen harita alanını veya aradığın metni alırlar, konumunu asla.\n- Google, yalnızca Google ile giriş yapmayı seçersen."
+        "body": "- Supabase (veritabanı, giriş, fotoğraflar): sunucular Frankfurt, Almanya (AB).\n- Cloudflare: sitenin barındırılması ve güvenliği.\n- Brevo: giriş e-postalarının gönderimi (Fransa, AB). Brevo, e-postanın açıldığını ve içindeki bağlantıya tıklandığını kaydedebilir. Bu verileri reklam veya profil çıkarmak için kullanmıyoruz. Bağlantıya tıklamak yerine e-postadaki 6 haneli kodu yazabilirsin.\n- OpenFreeMap (harita karoları) ve OpenStreetMap Nominatim (adres arama): görüntülenen harita alanını, aradığın metni veya yer eklerken seçtiğin noktayı alırlar. Her istekte olduğu gibi IP adresini de görürler.\n- Google, yalnızca Google ile giriş yapmayı seçersen.\n- Supabase, Cloudflare ve Google ABD merkezli şirketlerdir; bazı teknik veriler AB dışında işlenebilir."
       },
       "cookies": {
         "title": "Çerezler ve yerel depolama",
-        "body": "Cihazında yalnızca gerekenleri tutuyoruz: giriş oturumu, dil, ayarlar ve çevrimdışı kullanım için son baktığın yerler. Takip çerezi olmadığı için çerez onay bandına gerek yoktur."
+        "body": "Cihazında yalnızca gerekenleri tutuyoruz: giriş oturumu, dil, ayarlar ve çevrimdışı kullanım için son baktığın yerler. Cloudflare, siteyi botlardan korumak için bir güvenlik çerezi koyabilir. Takip çerezi olmadığı için çerez onay bandına gerek yoktur."
       },
       "retention": {
         "title": "Saklama süresi",
-        "body": "Verilerin hesabını silene kadar saklanır. Hesabını sildiğinde kişisel verilerin silinir; eklediğin yerler haritada kalır ama “Gönüllü” olarak anonimleşir."
+        "body": "Verilerin hesabını silene kadar saklanır. Hesabını sildiğinde kişisel verilerin silinir; eklediğin yerler ve onaylanan fotoğrafların haritada kalır ama adın kaldırılır (“Gönüllü”). Düzenleme önerilerin ve şikayetlerin de hesabınla bağı kesilerek kalır. Bir fotoğrafının silinmesini istersen bize yaz."
       },
       "rights": {
         "title": "Hakların",
